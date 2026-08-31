@@ -29,7 +29,7 @@ export default function Navbar() {
             <RxMagnifyingGlass className="text-gray-400 text-xl" />
             <input type="search" placeholder="Search Goods ..." className="outline-0" />
           </div>
-          <Link href="" className="flex items-center gap-4">
+          <Link className="flex items-center gap-4">
             <MdPerson className="text-gray-400"/>
             <label>Account</label>
           </Link>
