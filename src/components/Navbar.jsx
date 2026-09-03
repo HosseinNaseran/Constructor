@@ -4,6 +4,7 @@ import { RxHamburgerMenu, RxMagnifyingGlass } from "react-icons/rx";
 import { Link } from "react-router-dom";
 import Brand from "./Brand";
 import NavItem from "./NavItem";
+import Sidebar from "./SideBar";
 
 export default function Navbar() {
     const categories = ["Electronics", "Fashion", "Phone", "Laptop"];
