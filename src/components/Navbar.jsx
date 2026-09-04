@@ -4,7 +4,7 @@ import { RxHamburgerMenu, RxMagnifyingGlass } from "react-icons/rx";
 import { Link } from "react-router-dom";
 import Brand from "./Brand";
 import NavItem from "./NavItem";
-import Sidebar from "./SideBar";
+import Account from "../pages/Account";
 
 export default function Navbar() {
     const categories = ["Electronics", "Fashion", "Phone", "Laptop"];
@@ -22,7 +22,7 @@ export default function Navbar() {
             <span className="flex items-end gap-4 cursor-pointer ">
               Todays Deals <IoIosArrowDown className="text-gray-400 text-lg" />
             </span>
-            <ul className="absolute invisible group-hover:visible transition-all duration-300  translate-y-2 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 bg-white shadow-lg p-2 mt-2 rounded min-w-37.5">
+            <ul className="absolute z-2 invisible group-hover:visible transition-all duration-300  translate-y-2 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 bg-white shadow-lg p-2 mt-2 rounded min-w-37.5">
              
                   {categories.map((category) => (
                 <NavItem key={category} label={category} />
@@ -34,7 +34,7 @@ export default function Navbar() {
               Best Sellers <IoIosArrowDown className="text-gray-400 text-lg " />
             </span>
             <ul
-              className="absolute invisible group-hover:visible transition-all duration-300  translate-y-2 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 bg-white shadow-lg p-2 mt-2 rounded min-w-37.5">
+              className="absolute z-2 invisible group-hover:visible transition-all duration-300  translate-y-2 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 bg-white shadow-lg p-2 mt-2 rounded min-w-37.5">
               {Sellers.map((seller) => (
                 <NavItem key={seller} label={seller} />
   ))}

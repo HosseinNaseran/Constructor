@@ -9,7 +9,7 @@ export default function SidebarItem({item }) {
 
     return (
         <li>
-            <Link to={item.path} className="flex gap-10 justify-between my-5">
+            <Link to={item.path} className="flex justify-between my-5">
             <Icon className = "text-gray-500 text-lg" />
             <span>{item.label}</span>
              <IoIosArrowForward className="text-gray-500 text-lg " />
