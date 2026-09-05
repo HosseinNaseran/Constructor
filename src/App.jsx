@@ -4,6 +4,7 @@ import Navbar from "./components/Navbar";
 import Sidebar from "./components/SideBar";
 import  Home  from "./pages/Home";
 import { Routes, Route } from 'react-router-dom';
+import ProductImages from "./pages/imgpr";
 
 function App() {
   return (
@@ -17,6 +18,7 @@ function App() {
          
         </Routes>
       </div>
+      <ProductImages/>
       <Footer />
     </>
   );

@@ -1,5 +1,9 @@
 import { MdMail } from "react-icons/md";
 import AdAirpod from "../assets/ad-Airpod.jpg"
+import AdGoogle from "../assets/ad-google.jpg"
+import AdSamsung from "../assets/ad-samsung.jpg"
+import AdIpad from "../assets/ad-ipad.jpg"
+import AdStadia from "../assets/ad-stadia.jpg"
 export default function Home(){
     return(
         <div className="w-290">
@@ -23,6 +27,10 @@ export default function Home(){
         </header>
         <main className="mt-20">
             <img src={AdAirpod} alt="" className="rounded-2xl" />
+            <img src={AdGoogle} alt="" className="rounded-2xl" />
+            <img src={AdSamsung} alt="" className="rounded-2xl" />
+            <img src={AdIpad} alt="" className="rounded-2xl" />
+            <img src={AdStadia} alt="" className="rounded-2xl" />
         </main>
         </div>
     )
