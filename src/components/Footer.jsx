@@ -17,8 +17,8 @@ export default function Footer() {
       </ul>
       <div className="text-gray-300 flex flex-col gap-5 text-sm ">
         <span>2026 Company. All Rights Reserved</span>
-        <Link to="">Terms & Conditions</Link>
-        <Link to="">Privacy Policy</Link>
+        <Link to="#">Terms & Conditions</Link>
+        <Link to="#">Privacy Policy</Link>
       </div>
     </footer>
   );

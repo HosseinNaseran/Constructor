@@ -4,21 +4,28 @@ import Navbar from "./components/Navbar";
 import Sidebar from "./components/SideBar";
 import  Home  from "./pages/Home";
 import { Routes, Route } from 'react-router-dom';
-import ProductImages from "./pages/imgpr";
+import ProductsCatalog from "./pages/ProductsCatalog";
+import { useState } from "react";
+import Account from "./pages/Account";
 
 function App() {
+   const [isOpen, setIsOpen] = useState(false);
+
+  const toggleMenu = () => setIsOpen(!isOpen);
+  const closeMenu = () => setIsOpen(false);
   return (
     <>
-      <Navbar />
-      <div className="flex gap-15">
-        <Sidebar/>
+      <Navbar onToggle={toggleMenu} />
+      <div className="flex justify-center">
+        {isOpen ? <Sidebar isOpen={isOpen} onClose={closeMenu}/> : "" }
+       
         <Routes>
   
           <Route path="/" element={<Home />} />
-         
+          <Route path="/ProductSCatalog" element={<ProductsCatalog/>} />
+          <Route path="/Account" element={<Account/>} />
         </Routes>
       </div>
-      <ProductImages/>
       <Footer />
     </>
   );

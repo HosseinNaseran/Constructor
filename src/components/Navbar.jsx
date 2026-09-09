@@ -4,16 +4,19 @@ import { RxHamburgerMenu, RxMagnifyingGlass } from "react-icons/rx";
 import { Link } from "react-router-dom";
 import Brand from "./Brand";
 import NavItem from "./NavItem";
-import Account from "../pages/Account";
 
-export default function Navbar() {
+export default function Navbar({onToggle}) {
     const categories = ["Electronics", "Fashion", "Phone", "Laptop"];
     const Sellers = ["Asus", "Hp", "Lenovo", "Apple"];
+      
+   
 
   return (
     <nav className="border-b-gray-300 w-full px-15 py-6 flex items-center justify-between text-gray-600 font-medium border-b">
       <div className="flex gap-4 items-center">
+        <button onClick={onToggle}>
         <RxHamburgerMenu className="text-gray-400" />
+        </button>
         <Brand />
       </div>
       <div>

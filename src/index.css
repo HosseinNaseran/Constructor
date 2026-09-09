@@ -1,1 +1,14 @@
 @import "tailwindcss";
+
+.product-card:nth-child(-n+4) {
+    @apply bg-black text-white overflow-hidden;
+}
+
+.product-card:nth-child(-n+4)::after {
+    content: "";
+    @apply absolute top-0 z-0 w-full h-30 bg-gradient-to-br from-amber-600 via-amber-500 to-amber-400 text-white text-xs font-bold px-3 py-1 rounded-b-full ;
+}
+.product-card:nth-child(3)::after {
+ content: "";
+ @apply bg-gradient-to-br from-purple-600 via-blue-500 to-indigo-400
+}
