@@ -1,0 +1,182 @@
+import React, { useState } from "react";
+
+const UserIcon = (props) => (
+  <svg
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    {...props}
+  >
+    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+    <circle cx="12" cy="7" r="4" />
+  </svg>
+);
+
+const MailIcon = (props) => (
+  <svg
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    {...props}
+  >
+    <rect x="2" y="4" width="20" height="16" rx="2" />
+    <path d="m22 6-10 7L2 6" />
+  </svg>
+);
+
+const LockIcon = (props) => (
+  <svg
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    {...props}
+  >
+    <rect x="3" y="11" width="18" height="11" rx="2" />
+    <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+  </svg>
+);
+
+export default function NeumorphicAuthCard() {
+  const [isFlipped, setIsFlipped] = useState(false);
+  const [remember, setRemember] = useState(false);
+
+  const raised = "shadow-[9px_9px_16px_#c7c7c7,-9px_-9px_16px_#ffffff]";
+  const pressed =
+    "shadow-[inset_5px_5px_10px_#c7c7c7,inset_-5px_-5px_10px_#ffffff]";
+
+  const InputField = ({ icon: Icon, ...props }) => (
+    <div
+      className={`w-full h-10 flex items-center gap-3 rounded-full px-5 py-3 mb-4 bg-[#e8e8e8] ${pressed}`}
+    >
+      <Icon className="text-gray-400 shrink-0 w-5 h-5" />
+      <input
+        {...props}
+        className="w-full h-10 bg-transparent outline-none text-sm text-gray-600 placeholder-gray-400"
+      />
+    </div>
+  );
+
+  return (
+    <div className="min-h-screen w-full flex items-center justify-center bg-[#e8e8e8]">
+      <div style={{ perspective: "1800px" }}>
+        <div
+          className="relative w-120 h-120 transition-transform duration-700 ease-in-out"
+          style={{
+            transformStyle: "preserve-3d",
+            transform: isFlipped ? "rotateY(180deg)" : "rotateY(0deg)",
+          }}
+        >
+          {/* ---------- Front: Login ---------- */}
+          <div
+            className={`absolute inset-0 rounded-full bg-[#e8e8e8] ${raised} flex flex-col items-center justify-center px-20`}
+            style={{ backfaceVisibility: "hidden" }}
+          >
+            <h2 className="text-3xl font-extrabold text-gray-700">Login</h2>
+            <p className="text-xs text-gray-400 mb-6">
+              Sign in to your account
+            </p>
+
+            <InputField icon={UserIcon} type="text" placeholder="Username" />
+            <InputField
+              icon={LockIcon}
+              type="password"
+              placeholder="Password"
+            />
+
+            <div className="w-full flex items-center justify-between mb-6 text-[11px]">
+              <button
+                type="button"
+                onClick={() => setRemember((r) => !r)}
+                className="flex items-center gap-2 text-gray-500"
+              >
+                <span
+                  className={`relative w-8 h-4 rounded-full transition-colors duration-200 ${
+                    remember ? "bg-red-400" : "bg-[#d3d3d3]"
+                  } ${pressed}`}
+                >
+                  <span
+                    className={`absolute top-0.5 left-0.5 w-3 h-3 rounded-full bg-white shadow transition-transform duration-200 ${
+                      remember ? "translate-x-4" : ""
+                    }`}
+                  />
+                </span>
+                Remember me
+              </button>
+              <a
+                href="#"
+                className="text-gray-400 hover:text-red-400 transition-colors"
+              >
+                Forgot password?
+              </a>
+            </div>
+
+            <button
+              type="button"
+              className={`w-full py-3 rounded-full bg-[#e8e8e8] text-gray-600 text-xs font-bold tracking-wider ${raised} active:${pressed} mb-4 transition-shadow`}
+            >
+              SIGN IN
+            </button>
+
+            <p className="text-[12px] text-gray-500">
+              Don&apos;t have an account?{" "}
+              <button
+                type="button"
+                onClick={() => setIsFlipped(true)}
+                className="text-red-500 font-semibold hover:underline"
+              >
+                Sign up
+              </button>
+            </p>
+          </div>
+
+          {/* ---------- Back: Sign Up ---------- */}
+          <div
+            className={`absolute inset-0 rounded-full bg-[#e8e8e8] ${raised} flex flex-col items-center justify-center px-11`}
+            style={{
+              backfaceVisibility: "hidden",
+              transform: "rotateY(180deg)",
+            }}
+          >
+            <h2 className="text-3xl font-extrabold text-gray-700">Sign Up</h2>
+            <p className="text-xs text-gray-400 mb-6">Create your account</p>
+
+            <InputField icon={UserIcon} type="text" placeholder="Full name" />
+            <InputField icon={MailIcon} type="email" placeholder="Email" />
+            <InputField
+              icon={LockIcon}
+              type="password"
+              placeholder="Password"
+            />
+
+            <button
+              type="button"
+              className={`w-full py-3 rounded-full bg-[#e8e8e8] text-gray-600 text-xs font-bold tracking-wider ${raised} active:${pressed} mb-4 mt-2 transition-shadow`}
+            >
+              CREATE ACCOUNT
+            </button>
+
+            <p className="text-[12px] text-gray-500">
+              Already have an account?{" "}
+              <button
+                type="button"
+                onClick={() => setIsFlipped(false)}
+                className="text-red-500 font-semibold hover:underline"
+              >
+                Login
+              </button>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
