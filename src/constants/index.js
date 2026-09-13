@@ -98,3 +98,12 @@ export const product = [
   { id: 7, name: "Portable Speaker", img: PortableSpeaker, path: "/PortableSpeaker", class: "w-3/4 aspect-[4/3] object-cover rounded-2xl" },
   { id: 8, name: "Microsoft Surface Studio", img: MicrosoftSurfaceStudio, path: "/MicrosoftSurfaceStudio", class: "w-3/4 aspect-[4/3] object-cover rounded-2xl" },
 ]
+
+ export const InputFields = [
+     { label: "FirstName", type: "text", holder: "FirstName" },
+     { label: "LastName", type: "text", holder: "LastName" },
+     { label: "Email", type: "email", holder: "example@gmail.com" },
+     { label: "Tel", type: "tel", holder: "+1 000 000" },
+     { label: "Password", type: "password", holder: "1234?" },
+     { label: "NickName", type: "text", holder: "NickName" },
+  ]

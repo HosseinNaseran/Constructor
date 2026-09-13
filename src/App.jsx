@@ -7,6 +7,7 @@ import { Routes, Route } from 'react-router-dom';
 import ProductsCatalog from "./pages/ProductsCatalog";
 import { useState } from "react";
 import Account from "./pages/Account";
+import NeumorphicAuthCard from "./pages/login";
 
 function App() {
    const [isOpen, setIsOpen] = useState(false);
@@ -24,6 +25,7 @@ function App() {
           <Route path="/" element={<Home />} />
           <Route path="/ProductSCatalog" element={<ProductsCatalog/>} />
           <Route path="/Account" element={<Account/>} />
+          {/* <Route path="/login" element={<NeumorphicAuthCard/>} /> */}
         </Routes>
       </div>
       <Footer />
