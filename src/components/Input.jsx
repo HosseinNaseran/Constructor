@@ -1,12 +1,109 @@
-export default function Input({label , type , pHolder}){
-    
+export default function Input({
+  id,
+  label,
+  type,
+  placeholder,
+  options = [],
+  name,
+  suffix,
+  value,
+  defaultValue,
+  onChange,
+  required = false,
+  disabled = false,
+  className = "",
+}) {
+  
 
-    return(
-          <div className="grid gap-2">
-            <label className="text-gray-600">{label}</label>
-            <div className="border shadow border-gray-300 rounded-3xl px-10 py-2">
-              <input type={type} placeholder={pHolder} className="outline-0" />
-            </div>
+  const renderLabel = () => {
+    if (!label) return null;
+    return <label htmlFor={id} className="text-gray-600 font-medium">{label}</label>;
+  };
+
+  const renderInput = () => {
+    const commonProps = {
+      id,
+      name: name || id,
+      required,
+      disabled,
+      onChange,
+      value,
+      defaultValue,
+      className: "outline-0 bg-transparent w-full text-gray-700 disabled:opacity-50",
+    };
+
+    switch (type) {
+      case "select":
+        return (
+          <select {...commonProps}>
+            
+            {placeholder && (
+              <option value="" disabled>
+                {placeholder}
+              </option>
+            )}
+            {options.map((opt, index) => {
+              
+              const optValue = typeof opt === "object" ? opt.value : opt;
+              const optLabel = typeof opt === "object" ? opt.label : opt;
+              return (
+                <option key={index} value={optValue}>
+                  {optLabel}
+                </option>
+              );
+            })}
+          </select>
+        );
+
+      case "radio":
+        return (
+          <div className="flex gap-6 items-center">
+            {options.map((opt, index) => (
+              <label
+                key={index}
+                htmlFor={`${id}-${opt.value}`}
+                className="flex items-center gap-2 cursor-pointer text-gray-700"
+              >
+                <input
+                  type="radio"
+                  id={`${id}-${opt.value}`}
+                  name={name || id}
+                  value={opt.value}
+                  checked={value === opt.value}
+                  onChange={onChange}
+                  disabled={disabled}
+                  required={required}
+                  className="w-4 h-4 accent-blue-600 cursor-pointer"
+                />
+                <span>{opt.label}</span>
+              </label>
+            ))}
           </div>
-    )
+        );
+
+      case "number":
+        return (
+          <div className="flex items-center justify-between w-full">
+            <input type="number" placeholder={placeholder} {...commonProps} />
+            {suffix && (
+              <span className="text-gray-500 font-semibold ml-2 whitespace-nowrap">
+                {suffix}
+              </span>
+            )}
+          </div>
+        );
+
+      default:
+        return <input type={type} placeholder={placeholder} {...commonProps} />;
+    }
+  };
+
+  return (
+    <div className={`grid gap-2 ${className}`}>
+      {renderLabel()}
+      <div className="border shadow-sm border-gray-300 rounded-3xl px-6 py-2.5 flex items-center focus-within:border-blue-400 transition-colors">
+        {renderInput()}
+      </div>
+    </div>
+  );
 }

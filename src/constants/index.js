@@ -98,12 +98,98 @@ export const product = [
   { id: 7, name: "Portable Speaker", img: PortableSpeaker, path: "/PortableSpeaker", class: "w-3/4 aspect-[4/3] object-cover rounded-2xl" },
   { id: 8, name: "Microsoft Surface Studio", img: MicrosoftSurfaceStudio, path: "/MicrosoftSurfaceStudio", class: "w-3/4 aspect-[4/3] object-cover rounded-2xl" },
 ]
+export const InputFields = [
+  { id: "firstName", label: "FirstName", type: "text", placeholder: "FirstName" },
+  { id: "lastName", label: "LastName", type: "text", placeholder: "LastName" },
+  { id: "email", label: "Email", type: "email", placeholder: "example@gmail.com" },
+  { id: "tel", label: "Tel", type: "tel", placeholder: "+1 000 000" },
+  { id: "password", label: "Password", type: "password", placeholder: "1234?" },
+  { id: "nickName", label: "NickName", type: "text", placeholder: "NickName" },
+];
 
- export const InputFields = [
-     { label: "FirstName", type: "text", holder: "FirstName" },
-     { label: "LastName", type: "text", holder: "LastName" },
-     { label: "Email", type: "email", holder: "example@gmail.com" },
-     { label: "Tel", type: "tel", holder: "+1 000 000" },
-     { label: "Password", type: "password", holder: "1234?" },
-     { label: "NickName", type: "text", holder: "NickName" },
-  ]
+export const AtributesFeilds = [
+  {
+    id: "unitHeight",
+    label: "Unit Height",
+    type: "select",
+    placeholder: "Feet / Inches",
+    options: ["Feet / Inches", "Centimeters"],
+  },
+  {
+    id: "height",
+    label: "Height",
+    type: "select",
+    placeholder: "4' 5\"",
+    options: ["4' 0\"", "4' 1\"", "4' 2\""],
+  },
+  {
+    id: "unitWeight",
+    label: "Unit Weight",
+    type: "select",
+    placeholder: "Pounds",
+    options: ["Pounds", "Kilograms"],
+  },
+  {
+    id: "weight",
+    label: "Weight",
+    type: "number",
+    placeholder: "Weight",
+    suffix: "LBS",
+  },
+  {
+    id: "dateOfBirth",
+    label: "Date of Birth",
+    type: "group",
+    fields: [
+      { id: "day", name: "day", type: "select", placeholder: "12", options: Array.from({ length: 31 }, (_, i) => i + 1) },
+      { id: "month", name: "month", type: "select", placeholder: "Month", options: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"] },
+      { id: "year", name: "year", type: "select", placeholder: "Year", options: Array.from({ length: 50 }, (_, i) => 2024 - i) },
+    ],
+  },
+  {
+    id: "gender",
+    label: "Gender",
+    type: "radio",
+    options: [
+      { label: "Male", value: "male" },
+      { label: "Female", value: "female" },
+    ],
+  },
+];
+
+export const LocationFields = [
+  {
+    id: "country",
+    label: "Country / Region",
+    type: "select",
+    placeholder: "United States",
+    options: ["United States", "Canada", "Iran", "UK"],
+  },
+  {
+    id: "state",
+    label: "State",
+    type: "select",
+    placeholder: "Alabama",
+    options: ["Alabama", "California", "New York", "Texas"],
+  },
+  {
+    id: "city",
+    label: "City",
+    type: "select",
+    placeholder: "Adamsville",
+    options: ["Adamsville", "Los Angeles", "New York", "Houston"],
+  },
+  {
+    id: "zipCode",
+    label: "Zip Code",
+    type: "text",
+    placeholder: "72217",
+  },
+  {
+    id: "address",
+    label: "Address",
+    type: "text",
+    placeholder: "121 Blue Hill Rd, Hopewell Junction, NY 12533",
+    colSpan: 2,
+  },
+];
