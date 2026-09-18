@@ -112,36 +112,33 @@ export const AtributesFeilds = [
     id: "unitHeight",
     label: "Unit Height",
     type: "select",
-    placeholder: "Feet / Inches",
     options: ["Feet / Inches", "Centimeters"],
   },
   {
     id: "height",
     label: "Height",
     type: "select",
-    placeholder: "4' 5\"",
     options: ["4' 0\"", "4' 1\"", "4' 2\""],
   },
   {
     id: "unitWeight",
     label: "Unit Weight",
     type: "select",
-    placeholder: "Pounds",
-    options: ["Pounds", "Kilograms"],
+    options: ["Kilograms", "Pounds"],
   },
   {
     id: "weight",
     label: "Weight",
     type: "number",
     placeholder: "Weight",
-    suffix: "LBS",
+    suffix: "KG",
   },
   {
     id: "dateOfBirth",
     label: "Date of Birth",
     type: "group",
     fields: [
-      { id: "day", name: "day", type: "select", placeholder: "12", options: Array.from({ length: 31 }, (_, i) => i + 1) },
+      { id: "day", name: "day", type: "select", placeholder: "Day", options: Array.from({ length: 31 }, (_, i) => i + 1) },
       { id: "month", name: "month", type: "select", placeholder: "Month", options: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"] },
       { id: "year", name: "year", type: "select", placeholder: "Year", options: Array.from({ length: 50 }, (_, i) => 2024 - i) },
     ],
@@ -162,21 +159,18 @@ export const LocationFields = [
     id: "country",
     label: "Country / Region",
     type: "select",
-    placeholder: "United States",
     options: ["United States", "Canada", "Iran", "UK"],
   },
   {
     id: "state",
     label: "State",
     type: "select",
-    placeholder: "Alabama",
     options: ["Alabama", "California", "New York", "Texas"],
   },
   {
     id: "city",
     label: "City",
     type: "select",
-    placeholder: "Adamsville",
     options: ["Adamsville", "Los Angeles", "New York", "Houston"],
   },
   {
@@ -193,3 +187,34 @@ export const LocationFields = [
     colSpan: 2,
   },
 ];
+
+
+export const bagItems = [
+  {
+    id: 1,
+    name: "Orange Sports Dress",
+    image: "https://via.placeholder.com/100", // آدرس تصویر واقعی رو جایگزین کنید
+    size: "Size 10",
+    price: 32,
+    quantity: 1,
+  },
+  {
+    id: 2,
+    name: "Red Jacket with White Lines",
+    image: "https://via.placeholder.com/100",
+    size: "Size 10",
+    price: 78,
+    quantity: 2,
+  },
+  {
+    id: 3,
+    name: "Black Leather Jacket",
+    image: "https://via.placeholder.com/100",
+    size: "Size 10",
+    price: 78,
+    quantity: 1,
+  },
+];
+
+export const sizeOptions = ["Size 8", "Size 10", "Size 12", "Size 14"];
+export const quantityOptions = [1, 2, 3, 4, 5];

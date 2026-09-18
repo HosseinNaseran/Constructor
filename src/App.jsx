@@ -1,13 +1,13 @@
 import "./App.css";
 import Footer from "./components/Footer";
 import Navbar from "./components/Navbar";
-import Sidebar from "./components/SideBar";
+import Sidebar from "./components/Sidebar";
 import  Home  from "./pages/Home";
 import { Routes, Route } from 'react-router-dom';
 import ProductsCatalog from "./pages/ProductsCatalog";
 import { useState } from "react";
 import Account from "./pages/Account";
-import NeumorphicAuthCard from "./pages/login";
+import Bag from "./pages/Bag";
 
 function App() {
    const [isOpen, setIsOpen] = useState(false);
@@ -25,6 +25,7 @@ function App() {
           <Route path="/" element={<Home />} />
           <Route path="/ProductSCatalog" element={<ProductsCatalog/>} />
           <Route path="/Account" element={<Account/>} />
+          <Route path="/Bag" element={<Bag/>}/>
           {/* <Route path="/login" element={<NeumorphicAuthCard/>} /> */}
         </Routes>
       </div>

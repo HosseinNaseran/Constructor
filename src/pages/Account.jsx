@@ -1,47 +1,66 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import User from "../assets/User.png";
 import Input from "../components/Input";
+import Section from "../components/Section"; 
 import { AtributesFeilds, InputFields, LocationFields } from "../constants";
 
 export default function Account() {
   
-  const [weightUnit, setWeightUnit] = useState("Pounds");
-
-  
+  const [weightUnit, setWeightUnit] = useState("Kilograms");
   const [gender, setGender] = useState("");
 
-  
+  const uploadRef = useRef(null);
+  const [preview, setPreview] = useState(User);
+
+  function handleClick(e) {
+    if (e.target.tagName !== "INPUT") {
+      uploadRef.current.click();
+    }
+  }
+  function handleImageChange(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const url = URL.createObjectURL(file);
+    setPreview(url);
+  }
 
   const handleUnitChange = (e) => {
     setWeightUnit(e.target.value);
   };
 
-  
   const handleGenderChange = (e) => {
     setGender(e.target.value);
   };
 
-  
   const getWeightSuffix = () => {
     if (weightUnit === "Kilograms") return "KG";
     if (weightUnit === "Pounds") return "LBS";
-    return "LBS";
+    return "KG";
   };
 
   return (
     <div className="w-full flex flex-col items-center">
       <h1 className="text-2xl text-gray-600 font-bold mt-7">Account</h1>
 
-      <div className="shadow-2xl m-10 p-14 rounded-2xl w-full max-w-5xl">
+      
+      <Section title="Account Profile">
         <div className="mb-10">
-          <h2 className="mb-10 text-xl font-semibold text-gray-700">
-            Account Profile
-          </h2>
           <div className="flex gap-10 items-center">
             <div className="relative flex justify-center">
-              <img src={User} alt="User" className="w-40 object-contain" />
+              {preview && (
+                <img src={preview} alt="User" className="w-40 object-contain" />
+              )}
               <div className="absolute bottom-2 bg-black rounded-full py-2 px-4 text-white text-[12px]">
-                <button className="cursor-pointer">Change</button>
+                <button onClick={handleClick} className="cursor-pointer">
+                  Change
+                </button>
+                <input
+                  type="file"
+                  accept="image/*"
+                  className="hidden"
+                  ref={uploadRef}
+                  onChange={handleImageChange}
+                />
               </div>
             </div>
             <div className="flex gap-2 flex-col w-full">
@@ -66,13 +85,10 @@ export default function Account() {
             />
           ))}
         </div>
-      </div>
+      </Section>
 
-      <div className="shadow-2xl m-10 p-14 rounded-2xl w-full max-w-5xl">
-        <h2 className="mb-10 text-xl font-semibold text-gray-700">
-          Attributes
-        </h2>
-
+    
+      <Section title="Attributes">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-7">
           {AtributesFeilds.map((field) => {
             if (field.type === "group") {
@@ -129,28 +145,10 @@ export default function Account() {
             );
           })}
         </div>
-      </div>
-      <div className="shadow-2xl m-10 p-14 rounded-2xl w-full max-w-5xl">
-        <div className="flex justify-between items-center mb-10">
-          <h2 className="text-xl font-semibold text-gray-700">Location</h2>
-          <button className="text-gray-400 hover:text-gray-600 cursor-pointer">
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              className="h-6 w-6"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M5 15l7-7 7 7"
-              />
-            </svg>
-          </button>
-        </div>
+      </Section>
 
+      
+      <Section title="Location">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-7">
           {LocationFields.map((field) => (
             <div
@@ -167,7 +165,8 @@ export default function Account() {
             </div>
           ))}
         </div>
-      </div>
+      </Section>
+
     </div>
   );
 }
