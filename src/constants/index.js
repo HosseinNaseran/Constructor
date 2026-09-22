@@ -99,12 +99,12 @@ export const product = [
   { id: 8, name: "Microsoft Surface Studio", img: MicrosoftSurfaceStudio, path: "/MicrosoftSurfaceStudio", class: "w-3/4 aspect-[4/3] object-cover rounded-2xl" },
 ]
 export const InputFields = [
-  { id: "firstName", label: "FirstName", type: "text", placeholder: "FirstName" },
-  { id: "lastName", label: "LastName", type: "text", placeholder: "LastName" },
-  { id: "email", label: "Email", type: "email", placeholder: "example@gmail.com" },
-  { id: "tel", label: "Tel", type: "tel", placeholder: "+1 000 000" },
-  { id: "password", label: "Password", type: "password", placeholder: "1234?" },
-  { id: "nickName", label: "NickName", type: "text", placeholder: "NickName" },
+  { id: 1, label: "FirstName", type: "text", placeholder: "FirstName" , ShowInOrder : true },
+  { id: 2, label: "LastName", type: "text", placeholder: "LastName" ,ShowInOrder : true },
+  { id: 3, label: "Email", type: "email", placeholder: "example@gmail.com" , ShowInOrder : true },
+  { id: 4, label: "Tel", type: "tel", placeholder: "+1 000 000" , ShowInOrder : true },
+  { id: 5, label: "Password", type: "password", placeholder: "1234?" },
+  { id: 6, label: "NickName", type: "text", placeholder: "NickName" },
 ];
 
 export const AtributesFeilds = [
