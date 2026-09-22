@@ -8,6 +8,7 @@ import ProductsCatalog from "./pages/ProductsCatalog";
 import { useState } from "react";
 import Account from "./pages/Account";
 import Bag from "./pages/Bag";
+import { Demo } from "./pages/demo";
 
 function App() {
    const [isOpen, setIsOpen] = useState(false);
@@ -17,17 +18,20 @@ function App() {
   return (
     <>
       <Navbar onToggle={toggleMenu} />
-      <div className="flex justify-center">
-        {isOpen ? <Sidebar isOpen={isOpen} onClose={closeMenu}/> : "" }
-       
+      <div className="flex w-full">
+         <Sidebar isOpen={isOpen} onClose={closeMenu}/>
+        <div className="flex-1 transition-all justify-center flex duration-300">
+
         <Routes>
   
           <Route path="/" element={<Home />} />
           <Route path="/ProductSCatalog" element={<ProductsCatalog/>} />
           <Route path="/Account" element={<Account/>} />
           <Route path="/Bag" element={<Bag/>}/>
+          {/* <Route path="/demo" element={<Demo/>}/> */}
           {/* <Route path="/login" element={<NeumorphicAuthCard/>} /> */}
         </Routes>
+        </div>
       </div>
       <Footer />
     </>
