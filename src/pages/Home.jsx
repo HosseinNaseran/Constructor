@@ -13,8 +13,8 @@ export default function Home() {
 
 
   return (
-    <div className="w-290 mx-10">
-      <header className="flex flex-col md:flex-row justify-between  p-7 mt-20 gap-6">
+    <div className="w-fit mx-10 mt-20">
+      <header className="flex  flex-col md:flex-row justify-between  p-7 mt-20 gap-6">
         <div className="relative">
           <span className="absolute -top-12 md:-top-16 text-6xl md:text-9xl font-bold text-gray-100 select-none">
             New
