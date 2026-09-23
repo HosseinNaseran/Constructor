@@ -1,11 +1,10 @@
 import { useRef, useState } from "react";
-import User from "../assets/User.png";
-import Input from "../components/Input";
-import Section from "../components/Section"; 
-import { AtributesFeilds, InputFields, LocationFields } from "../constants";
+import User from "../../assets/User.png";
+import Input from "../../components/Input";
+import Section from "../../components/Section";
+import { AtributesFeilds, InputFields, LocationFields } from "../../constants";
 
 export default function Account() {
-  
   const [weightUnit, setWeightUnit] = useState("Kilograms");
   const [gender, setGender] = useState("");
 
@@ -42,7 +41,6 @@ export default function Account() {
     <div className="w-full flex flex-col items-center">
       <h1 className="text-2xl text-gray-600 font-bold mt-7">Account</h1>
 
-      
       <Section title="Account Profile">
         <div className="mb-10">
           <div className="flex gap-10 items-center">
@@ -87,7 +85,6 @@ export default function Account() {
         </div>
       </Section>
 
-    
       <Section title="Attributes">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-7">
           {AtributesFeilds.map((field) => {
@@ -147,7 +144,6 @@ export default function Account() {
         </div>
       </Section>
 
-      
       <Section title="Location">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-7">
           {LocationFields.map((field) => (
@@ -166,7 +162,6 @@ export default function Account() {
           ))}
         </div>
       </Section>
-
     </div>
   );
 }

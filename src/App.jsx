@@ -2,16 +2,20 @@ import "./App.css";
 import Footer from "./components/Footer";
 import Navbar from "./components/Navbar";
 import Sidebar from "./components/Sidebar";
-import  Home  from "./pages/Home";
-import { Routes, Route } from 'react-router-dom';
+import Home from "./pages/Home";
+import { Routes, Route } from "react-router-dom";
 import ProductsCatalog from "./pages/ProductsCatalog";
 import { useState } from "react";
-import Account from "./pages/Account";
+import Account from "./pages/Account/Account";
 import Bag from "./pages/Bag";
 import { Demo } from "./pages/demo";
+import AccountLayout from "./layout/AccountLayout";
+import Payment from "./pages/Account/Payment"
+import Privacy from "./pages/Account/Privacy"
+import Addresses from "./pages/Account/Addresses"
 
 function App() {
-   const [isOpen, setIsOpen] = useState(false);
+  const [isOpen, setIsOpen] = useState(false);
 
   const toggleMenu = () => setIsOpen(!isOpen);
   const closeMenu = () => setIsOpen(false);
@@ -19,18 +23,23 @@ function App() {
     <>
       <Navbar onToggle={toggleMenu} />
       <div className="flex w-full">
-         <Sidebar isOpen={isOpen} onClose={closeMenu}/>
+        <Sidebar isOpen={isOpen} onClose={closeMenu} />
         <div className="flex-1 transition-all justify-center flex duration-300">
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/ProductSCatalog" element={<ProductsCatalog />} />
 
-        <Routes>
-  
-          <Route path="/" element={<Home />} />
-          <Route path="/ProductSCatalog" element={<ProductsCatalog/>} />
-          <Route path="/Account" element={<Account/>} />
-          <Route path="/Bag" element={<Bag/>}/>
-          {/* <Route path="/demo" element={<Demo/>}/> */}
-          {/* <Route path="/login" element={<NeumorphicAuthCard/>} /> */}
-        </Routes>
+            <Route path="/account" element={<AccountLayout />}>
+              <Route index element={<Account />} />
+              <Route path="privacy" element={<Privacy />} />
+              <Route path="addresses" element={<Addresses />} />
+              <Route path="payment" element={<Payment/>} />
+            </Route>
+
+            <Route path="/Bag" element={<Bag />} />
+            {/* <Route path="/demo" element={<Demo/>}/> */}
+            {/* <Route path="/login" element={<NeumorphicAuthCard/>} /> */}
+          </Routes>
         </div>
       </div>
       <Footer />

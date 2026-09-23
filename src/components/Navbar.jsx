@@ -59,7 +59,7 @@ export default function Navbar({onToggle}) {
             className="outline-0"
           />
         </div>
-        <Link to="/Account" className="flex items-center gap-4">
+        <Link to="/account" className="flex items-center gap-4">
           <MdPerson className="text-gray-400" />
           <span>Account</span>
         </Link>

@@ -1,13 +1,10 @@
-import { BiData, BiLaptop, BiMouse, BiSolidVideoRecording, BiSpeaker, BiVideo, BiVideoRecording } from "react-icons/bi";
+import { BiData, BiLaptop, BiMouse, BiSpeaker} from "react-icons/bi";
 import { BsCpu, BsRouter, BsWatch } from "react-icons/bs";
-import { FaPhotoVideo } from "react-icons/fa";
-import { FaComputer, FaViadeo, FaVideo, FaVideoSlash } from "react-icons/fa6";
-import { FcAudioFile } from "react-icons/fc";
-import { FiSmartphone, FiVideo } from "react-icons/fi";
+import { FaComputer} from "react-icons/fa6";
+import { FiCreditCard, FiHome, FiLock, FiMail, FiSettings, FiSmartphone, FiUsers, FiVideo } from "react-icons/fi";
 import { LiaTabletSolid } from "react-icons/lia";
 import { MdAudiotrack } from "react-icons/md";
-import { PiTelevision, PiTelevisionDuotone, PiTelevisionSimple } from "react-icons/pi";
-import { TbVideo } from "react-icons/tb";
+import { PiTelevisionSimple } from "react-icons/pi";
 import AdAirpod from "../assets/ad-airpod.jpg";
 import AdIpad from "../assets/ad-ipad.jpg";
 import AdGoogle from "../assets/ad-google.jpg";
@@ -193,7 +190,7 @@ export const bagItems = [
   {
     id: 1,
     name: "Orange Sports Dress",
-    image: "https://via.placeholder.com/100", // آدرس تصویر واقعی رو جایگزین کنید
+    image: "https://via.placeholder.com/100", 
     size: "Size 10",
     price: 32,
     quantity: 1,
@@ -218,3 +215,13 @@ export const bagItems = [
 
 export const sizeOptions = ["Size 8", "Size 10", "Size 12", "Size 14"];
 export const quantityOptions = [1, 2, 3, 4, 5];
+
+export const AccountMenuItems = [
+   { id: 1, label: "Account", icon: FiSettings, path: "/account" },
+  { id: 2, label: "Privacy", icon: FiLock, path: "/account/privacy" },
+  { id: 3, label: "Addresses", icon: FiHome, path: "/account/addresses" },
+  { id: 4, label: "Payment Options", icon: FiCreditCard, path: "/account/payment" },
+  { id: 5, label: "Sharing", icon: FiUsers, path: "/account/sharing" },
+  { id: 6, label: "Notifications", icon: FiMail, path: "/account/notifications" },
+  { id: 7, label: "Applications", icon: FiSmartphone, path: "/account/applications" },
+]
