@@ -2,9 +2,9 @@ import { useRef, useState } from "react";
 import User from "../../assets/User.png";
 import Input from "../../components/Input";
 import Section from "../../components/Section";
-import { AtributesFeilds, InputFields, LocationFields } from "../../constants";
+import { AtributesFeilds, InputFields } from "../../constants";
 
-export default function Account() {
+export default function Account({defaultAddress}) {
   const [weightUnit, setWeightUnit] = useState("Kilograms");
   const [gender, setGender] = useState("");
 
@@ -144,24 +144,29 @@ export default function Account() {
         </div>
       </Section>
 
-      <Section title="Location">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-7">
-          {LocationFields.map((field) => (
-            <div
-              key={field.id}
-              className={field.colSpan === 2 ? "md:col-span-2" : ""}
-            >
-              <Input
-                id={field.id}
-                label={field.label}
-                type={field.type}
-                placeholder={field.placeholder}
-                options={field.options}
-              />
-            </div>
-          ))}
-        </div>
-      </Section>
+      <Section title="Default Address">
+  {defaultAddress ? (
+    <div className="border border-gray-200 rounded-2xl p-5">
+      <div className="flex items-center gap-2 mb-3">
+        <FiHome className="text-blue-600" />
+        <h3 className="font-semibold text-gray-800">{defaultAddress.title}</h3>
+        <span className="bg-green-100 text-green-700 text-[10px] 
+          font-bold px-2 py-0.5 rounded-full">DEFAULT</span>
+      </div>
+      <p className="text-sm text-gray-500">{defaultAddress.receiver}</p>
+      <p className="text-sm text-gray-500 whitespace-pre-line">{defaultAddress.address}</p>
+      <p className="text-sm text-gray-500">{defaultAddress.postalCode}</p>
+
+      <Link to="/account/addresses" 
+        className="inline-block mt-4 text-sm text-blue-600 
+          hover:text-blue-800 font-medium">
+        Manage Addresses →
+      </Link>
+    </div>
+  ) : (
+    <p className="text-gray-400 text-sm">No address saved yet.</p>
+  )}
+</Section>
     </div>
   );
 }

@@ -153,6 +153,18 @@ export const AtributesFeilds = [
 
 export const LocationFields = [
   {
+    id: "title",
+    label: "Title",
+    type: "text",
+    placeholder: "Home, Work, ...",
+  },
+  {
+    id: "receiver",
+    label: "Receiver Name",
+    type: "text",
+    placeholder: "Brent Cook",
+  },
+  {
     id: "country",
     label: "Country / Region",
     type: "select",
@@ -171,7 +183,7 @@ export const LocationFields = [
     options: ["Adamsville", "Los Angeles", "New York", "Houston"],
   },
   {
-    id: "zipCode",
+    id: "postalCode",
     label: "Zip Code",
     type: "text",
     placeholder: "72217",
@@ -184,7 +196,6 @@ export const LocationFields = [
     colSpan: 2,
   },
 ];
-
 
 export const bagItems = [
   {
@@ -225,3 +236,24 @@ export const AccountMenuItems = [
   { id: 6, label: "Notifications", icon: FiMail, path: "/account/notifications" },
   { id: 7, label: "Applications", icon: FiSmartphone, path: "/account/applications" },
 ]
+
+export const UserAddresses = [
+  {
+    id: 1,
+    type: "home",
+    title: "Hopewell Junction",
+    receiver: "Brent Cook",
+    address: "121 Blue Hill Rd\nHopewell Junction, NY 12533",
+    postalCode: "12533",
+    isDefault: true,
+  },
+  {
+    id: 2,
+    type: "work",
+    title: "Constructor Studio",
+    receiver: "Brent Cook",
+    address: "85 Mercer Street, Floor 4\nNew York, NY 10012",
+    postalCode: "10012",
+    isDefault: false,
+  },
+];
