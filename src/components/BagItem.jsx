@@ -4,7 +4,7 @@ export default function BagItem({ item, onQuantityChange, onSizeChange, onRemove
   return (
     <div className="flex items-center gap-6 py-6 border-b border-gray-100">
       
-      {/* تصویر محصول */}
+      
       <div className="w-20 h-24 rounded-xl overflow-hidden bg-gray-100 shrink-0">
         <img
           src={item.image}
@@ -13,7 +13,7 @@ export default function BagItem({ item, onQuantityChange, onSizeChange, onRemove
         />
       </div>
 
-      {/* نام و سایز */}
+      
       <div className="flex flex-col gap-2 flex-1">
         <h3 className="text-gray-700 font-medium">{item.name}</h3>
         <select
@@ -29,12 +29,12 @@ export default function BagItem({ item, onQuantityChange, onSizeChange, onRemove
         </select>
       </div>
 
-      {/* قیمت واحد */}
+      
       <div className="text-gray-700 font-medium w-16 text-center">
         ${item.price}
       </div>
 
-      {/* تعداد (Quantity) */}
+      
       <div className="border border-gray-300 rounded-full px-4 py-1.5 w-20 flex justify-center">
         <select
           value={item.quantity}
@@ -49,12 +49,12 @@ export default function BagItem({ item, onQuantityChange, onSizeChange, onRemove
         </select>
       </div>
 
-      {/* قیمت کل */}
+      
       <div className="text-gray-700 font-medium w-16 text-center">
         ${item.price * item.quantity}
       </div>
 
-      {/* دکمه حذف */}
+    
       <button
         onClick={() => onRemove(item.id)}
         className="text-gray-400 hover:text-red-500 transition-colors cursor-pointer text-xl"
