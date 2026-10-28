@@ -231,10 +231,10 @@ export const AccountMenuItems = [
    { id: 1, label: "Account", icon: FiSettings, path: "/account" },
   { id: 2, label: "Privacy", icon: FiLock, path: "/account/privacy" },
   { id: 3, label: "Addresses", icon: FiHome, path: "/account/addresses" },
-  { id: 4, label: "Payment Options", icon: FiCreditCard, path: "/account/payment" },
-  { id: 5, label: "Sharing", icon: FiUsers, path: "/account/sharing" },
+  // { id: 4, label: "Payment Options", icon: FiCreditCard, path: "/account/payment" },
+  // { id: 5, label: "Sharing", icon: FiUsers, path: "/account/sharing" },
   { id: 6, label: "Notifications", icon: FiMail, path: "/account/notifications" },
-  { id: 7, label: "Applications", icon: FiSmartphone, path: "/account/applications" },
+  // { id: 7, label: "Applications", icon: FiSmartphone, path: "/account/applications" },
 ]
 
 export const UserAddresses = [
@@ -257,3 +257,14 @@ export const UserAddresses = [
     isDefault: false,
   },
 ];
+
+export const UserNotifications =[
+
+  {id: 1 , type: "order" , title : "order shipped" , message: "your order is on the way" , isRead : false , createdAt:"2 hours ago"},
+  {id: 2 , type: "promo" , title : "50% OFF" , message: "special discount just for you" , isRead : true, createdAt:"1 day ago"},
+  
+
+]
+
+
+

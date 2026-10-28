@@ -13,8 +13,7 @@ export default function CheckoutButton() {
       className="w-full bg-blue-600 hover:bg-blue-700 
         text-white font-semibold py-4 px-6 rounded-full 
         transition-all duration-300 shadow-lg hover:shadow-xl 
-        cursor-pointer"
-    >
+        cursor-pointer">
       Pay
     </button>
   );

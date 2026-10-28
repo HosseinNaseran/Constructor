@@ -46,10 +46,10 @@ export default function Account({defaultAddress}) {
           <div className="flex gap-10 items-center">
             <div className="relative flex justify-center">
               {preview && (
-                <img src={preview} alt="User" className="w-40 object-contain" />
+                <img src={preview} alt="User" className="w-40 object-contain rounded-full" />
               )}
               <div className="absolute bottom-2 bg-black rounded-full py-2 px-4 text-white text-[12px]">
-                <button onClick={handleClick} className="cursor-pointer">
+                <button onClick={handleClick} className="cursor-pointer font-bold">
                   Change
                 </button>
                 <input
@@ -64,7 +64,8 @@ export default function Account({defaultAddress}) {
             <div className="flex gap-2 flex-col w-full">
               <h2 className="text-gray-600">About me</h2>
               <textarea
-                className="w-full max-h-40 border-gray-300 border rounded-2xl outline-0 p-4 focus:border-blue-400 transition-colors"
+                className="w-full max-h-40 border-gray-300 border rounded-2xl outline-0 p-4 focus:border-blue-400 transition-
+                colors"
                 name="aboutUser"
                 placeholder="Write something about yourself..."
               ></textarea>

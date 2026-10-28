@@ -100,10 +100,12 @@ export default function Input({
 
   return (
     <div className={`grid gap-2 ${className}`}>
-      {renderLabel()}
-      <div className="border shadow-sm border-gray-300 rounded-3xl px-6 py-2.5 flex items-center focus-within:border-blue-400 transition-colors">
-        {renderInput()}
-      </div>
+    {renderLabel()}
+    <div className="border shadow-sm border-gray-300 rounded-3xl px-6 py-2.5 
+      flex items-center gap-2 focus-within:border-blue-400 transition-colors">
+      {renderInput()}
+      
     </div>
+  </div>
   );
 }

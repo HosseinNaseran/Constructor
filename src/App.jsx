@@ -13,6 +13,7 @@ import AccountLayout from "./layout/AccountLayout";
 import Payment from "./pages/Account/Payment"
 import Privacy from "./pages/Account/Privacy"
 import Addresses from "./pages/Account/Addresses"
+import Notifications from "./pages/Account/Notifications";
 
 function App() {
   const [isOpen, setIsOpen] = useState(false);
@@ -34,6 +35,7 @@ function App() {
               <Route path="privacy" element={<Privacy />} />
               <Route path="addresses" element={<Addresses />} />
               <Route path="payment" element={<Payment/>} />
+              <Route path="notifications" element={<Notifications/>} />
             </Route>
 
             <Route path="/Bag" element={<Bag />} />
