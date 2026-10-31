@@ -1,13 +1,10 @@
-import { BiData, BiLaptop, BiMouse, BiSolidVideoRecording, BiSpeaker, BiVideo, BiVideoRecording } from "react-icons/bi";
+import { BiData, BiLaptop, BiMouse, BiSpeaker} from "react-icons/bi";
 import { BsCpu, BsRouter, BsWatch } from "react-icons/bs";
-import { FaPhotoVideo } from "react-icons/fa";
-import { FaComputer, FaViadeo, FaVideo, FaVideoSlash } from "react-icons/fa6";
-import { FcAudioFile } from "react-icons/fc";
-import { FiSmartphone, FiVideo } from "react-icons/fi";
+import { FaComputer} from "react-icons/fa6";
+import { FiCreditCard, FiHome, FiLock, FiMail, FiSettings, FiSmartphone, FiUsers, FiVideo } from "react-icons/fi";
 import { LiaTabletSolid } from "react-icons/lia";
 import { MdAudiotrack } from "react-icons/md";
-import { PiTelevision, PiTelevisionDuotone, PiTelevisionSimple } from "react-icons/pi";
-import { TbVideo } from "react-icons/tb";
+import { PiTelevisionSimple } from "react-icons/pi";
 import AdAirpod from "../assets/ad-airpod.jpg";
 import AdIpad from "../assets/ad-ipad.jpg";
 import AdGoogle from "../assets/ad-google.jpg";
@@ -98,12 +95,176 @@ export const product = [
   { id: 7, name: "Portable Speaker", img: PortableSpeaker, path: "/PortableSpeaker", class: "w-3/4 aspect-[4/3] object-cover rounded-2xl" },
   { id: 8, name: "Microsoft Surface Studio", img: MicrosoftSurfaceStudio, path: "/MicrosoftSurfaceStudio", class: "w-3/4 aspect-[4/3] object-cover rounded-2xl" },
 ]
+export const InputFields = [
+  { id: 1, label: "FirstName", type: "text", placeholder: "FirstName" , ShowInOrder : true },
+  { id: 2, label: "LastName", type: "text", placeholder: "LastName" ,ShowInOrder : true },
+  { id: 3, label: "Email", type: "email", placeholder: "example@gmail.com" , ShowInOrder : true },
+  { id: 4, label: "Tel", type: "tel", placeholder: "+1 000 000" , ShowInOrder : true },
+  { id: 5, label: "Password", type: "password", placeholder: "1234?" },
+  { id: 6, label: "NickName", type: "text", placeholder: "NickName" },
+];
 
- export const InputFields = [
-     { label: "FirstName", type: "text", holder: "FirstName" },
-     { label: "LastName", type: "text", holder: "LastName" },
-     { label: "Email", type: "email", holder: "example@gmail.com" },
-     { label: "Tel", type: "tel", holder: "+1 000 000" },
-     { label: "Password", type: "password", holder: "1234?" },
-     { label: "NickName", type: "text", holder: "NickName" },
-  ]
+export const AtributesFeilds = [
+  {
+    id: "unitHeight",
+    label: "Unit Height",
+    type: "select",
+    options: ["Feet / Inches", "Centimeters"],
+  },
+  {
+    id: "height",
+    label: "Height",
+    type: "select",
+    options: ["4' 0\"", "4' 1\"", "4' 2\""],
+  },
+  {
+    id: "unitWeight",
+    label: "Unit Weight",
+    type: "select",
+    options: ["Kilograms", "Pounds"],
+  },
+  {
+    id: "weight",
+    label: "Weight",
+    type: "number",
+    placeholder: "Weight",
+    suffix: "KG",
+  },
+  {
+    id: "dateOfBirth",
+    label: "Date of Birth",
+    type: "group",
+    fields: [
+      { id: "day", name: "day", type: "select", placeholder: "Day", options: Array.from({ length: 31 }, (_, i) => i + 1) },
+      { id: "month", name: "month", type: "select", placeholder: "Month", options: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"] },
+      { id: "year", name: "year", type: "select", placeholder: "Year", options: Array.from({ length: 50 }, (_, i) => 2024 - i) },
+    ],
+  },
+  {
+    id: "gender",
+    label: "Gender",
+    type: "radio",
+    options: [
+      { label: "Male", value: "male" },
+      { label: "Female", value: "female" },
+    ],
+  },
+];
+
+export const LocationFields = [
+  {
+    id: "title",
+    label: "Title",
+    type: "text",
+    placeholder: "Home, Work, ...",
+  },
+  {
+    id: "receiver",
+    label: "Receiver Name",
+    type: "text",
+    placeholder: "Brent Cook",
+  },
+  {
+    id: "country",
+    label: "Country / Region",
+    type: "select",
+    options: ["United States", "Canada", "Iran", "UK"],
+  },
+  {
+    id: "state",
+    label: "State",
+    type: "select",
+    options: ["Alabama", "California", "New York", "Texas"],
+  },
+  {
+    id: "city",
+    label: "City",
+    type: "select",
+    options: ["Adamsville", "Los Angeles", "New York", "Houston"],
+  },
+  {
+    id: "postalCode",
+    label: "Zip Code",
+    type: "text",
+    placeholder: "72217",
+  },
+  {
+    id: "address",
+    label: "Address",
+    type: "text",
+    placeholder: "121 Blue Hill Rd, Hopewell Junction, NY 12533",
+    colSpan: 2,
+  },
+];
+
+export const bagItems = [
+  {
+    id: 1,
+    name: "Orange Sports Dress",
+    image: "https://via.placeholder.com/100", 
+    size: "Size 10",
+    price: 32,
+    quantity: 1,
+  },
+  {
+    id: 2,
+    name: "Red Jacket with White Lines",
+    image: "https://via.placeholder.com/100",
+    size: "Size 10",
+    price: 78,
+    quantity: 2,
+  },
+  {
+    id: 3,
+    name: "Black Leather Jacket",
+    image: "https://via.placeholder.com/100",
+    size: "Size 10",
+    price: 78,
+    quantity: 1,
+  },
+];
+
+export const sizeOptions = ["Size 8", "Size 10", "Size 12", "Size 14"];
+export const quantityOptions = [1, 2, 3, 4, 5];
+
+export const AccountMenuItems = [
+   { id: 1, label: "Account", icon: FiSettings, path: "/account" },
+  { id: 2, label: "Privacy", icon: FiLock, path: "/account/privacy" },
+  { id: 3, label: "Addresses", icon: FiHome, path: "/account/addresses" },
+  // { id: 4, label: "Payment Options", icon: FiCreditCard, path: "/account/payment" },
+  // { id: 5, label: "Sharing", icon: FiUsers, path: "/account/sharing" },
+  { id: 6, label: "Notifications", icon: FiMail, path: "/account/notifications" },
+  // { id: 7, label: "Applications", icon: FiSmartphone, path: "/account/applications" },
+]
+
+export const UserAddresses = [
+  {
+    id: 1,
+    type: "home",
+    title: "Hopewell Junction",
+    receiver: "Brent Cook",
+    address: "121 Blue Hill Rd\nHopewell Junction, NY 12533",
+    postalCode: "12533",
+    isDefault: true,
+  },
+  {
+    id: 2,
+    type: "work",
+    title: "Constructor Studio",
+    receiver: "Brent Cook",
+    address: "85 Mercer Street, Floor 4\nNew York, NY 10012",
+    postalCode: "10012",
+    isDefault: false,
+  },
+];
+
+export const UserNotifications =[
+
+  {id: 1 , type: "order" , title : "order shipped" , message: "your order is on the way" , isRead : false , createdAt:"2 hours ago"},
+  {id: 2 , type: "promo" , title : "50% OFF" , message: "special discount just for you" , isRead : true, createdAt:"1 day ago"},
+  
+
+]
+
+
+
