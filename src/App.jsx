@@ -8,7 +8,6 @@ import ProductsCatalog from "./pages/ProductsCatalog";
 import { useState } from "react";
 import Account from "./pages/Account/Account";
 import Bag from "./pages/Bag";
-import { Demo } from "./pages/demo";
 import AccountLayout from "./layout/AccountLayout";
 import Payment from "./pages/Account/Payment"
 import Privacy from "./pages/Account/Privacy"
