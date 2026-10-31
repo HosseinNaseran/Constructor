@@ -14,14 +14,16 @@ import Payment from "./pages/Account/Payment"
 import Privacy from "./pages/Account/Privacy"
 import Addresses from "./pages/Account/Addresses"
 import Notifications from "./pages/Account/Notifications";
-
+import { AuthProvider } from "./context/authContext";
+import ProtectedRoute from "./components/ProtectedRoute"
+import NeumorphicAuthCard from "./pages/login";
 function App() {
   const [isOpen, setIsOpen] = useState(false);
 
   const toggleMenu = () => setIsOpen(!isOpen);
   const closeMenu = () => setIsOpen(false);
   return (
-    <>
+    <AuthProvider>
       <Navbar onToggle={toggleMenu} />
       <div className="flex w-full">
         <Sidebar isOpen={isOpen} onClose={closeMenu} />
@@ -29,6 +31,8 @@ function App() {
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/ProductSCatalog" element={<ProductsCatalog />} />
+            <Route path="/login" element={<NeumorphicAuthCard/>} />
+                <Route element={<ProtectedRoute/>}>
 
             <Route path="/account" element={<AccountLayout />}>
               <Route index element={<Account />} />
@@ -40,12 +44,12 @@ function App() {
 
             <Route path="/Bag" element={<Bag />} />
             {/* <Route path="/demo" element={<Demo/>}/> */}
-            {/* <Route path="/login" element={<NeumorphicAuthCard/>} /> */}
+                </Route>
           </Routes>
         </div>
       </div>
       <Footer />
-    </>
+    </AuthProvider>
   );
 }
 
