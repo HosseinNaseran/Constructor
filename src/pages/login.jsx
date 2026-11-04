@@ -47,18 +47,30 @@ const LockIcon = (props) => (
   </svg>
 );
 
-const raised = "shadow-[9px_9px_16px_#c7c7c7,-9px_-9px_16px_#ffffff]";
+/*
+  Neumorphism needs a surface that is NOT pure white, so the light shadow
+  (#ffffff) can actually show up. Surface: #ecf0f3
+  Dark shadow: #cbced1   Light shadow: #ffffff
+
+  NOTE: Tailwind only detects full, static class strings, so every class
+  below is written out in full (no string interpolation inside variants).
+*/
+const surface = "bg-[#ecf0f3]";
+
+const raised = "shadow-[9px_9px_16px_#cbced1,-9px_-9px_16px_#ffffff]";
 const pressed =
-  "shadow-[inset_5px_5px_10px_#c7c7c7,inset_-5px_-5px_10px_#ffffff]";
+  "shadow-[inset_5px_5px_10px_#cbced1,inset_-5px_-5px_10px_#ffffff]";
+const activePressed =
+  "active:shadow-[inset_5px_5px_10px_#cbced1,inset_-5px_-5px_10px_#ffffff]";
 
 const InputField = ({ icon: Icon, ...props }) => (
   <div
-    className={`w-full h-10 flex items-center gap-3 rounded-full px-5 py-3 mb-4 bg-[#e8e8e8] ${pressed}`}
+    className={`w-full h-10 flex items-center gap-3 rounded-full px-5 py-3 mb-4 ${surface} ${pressed}`}
   >
-    <Icon className="text-gray-400 shrink-0 w-5 h-5" />
+    <Icon className="text-gray-500 shrink-0 w-5 h-5" />
     <input
       {...props}
-      className="w-full h-10 bg-transparent outline-none text-sm text-gray-600 placeholder-gray-400"
+      className="w-full h-10 bg-transparent outline-none text-sm text-gray-700 placeholder-gray-500"
     />
   </div>
 );
@@ -68,6 +80,8 @@ export default function NeumorphicAuthCard() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isFlipped, setIsFlipped] = useState(false);
+  const [remember, setRemember] = useState(false);
 
   const { login } = useAuth();
   const navigate = useNavigate();
@@ -87,12 +101,9 @@ export default function NeumorphicAuthCard() {
     }
   };
 
-  const [isFlipped, setIsFlipped] = useState(false);
-  const [remember, setRemember] = useState(false);
-
   return (
-    <div className="min-h-screen w-full flex items-center justify-center bg-[#e8e8e8]">
-      <div style={{ perspective: "1800px" }}>
+    <div className={`w-full flex items-center justify-center ${surface}`}>
+      <div style={{ perspective: "500px" }}>
         <div
           className="relative w-120 h-120 transition-transform duration-700 ease-in-out"
           style={{
@@ -102,7 +113,7 @@ export default function NeumorphicAuthCard() {
         >
           {/* ---------- Front: Login ---------- */}
           <div
-            className={`absolute inset-0 rounded-full bg-[#e8e8e8] ${raised} flex flex-col items-center justify-center px-20`}
+            className={`absolute inset-0 rounded-full ${surface} ${raised} flex flex-col items-center justify-center px-20`}
             style={{ backfaceVisibility: "hidden" }}
           >
             <form
@@ -110,12 +121,12 @@ export default function NeumorphicAuthCard() {
               className="w-full flex flex-col items-center"
             >
               <h2 className="text-3xl font-extrabold text-gray-700">Login</h2>
-              <p className="text-xs text-gray-400 mb-6">
+              <p className="text-xs text-gray-500 mb-6">
                 Sign in to your account
               </p>
 
               <InputField
-                icon={UserIcon}
+                icon={MailIcon}
                 type="email"
                 placeholder="Email"
                 value={email}
@@ -133,11 +144,11 @@ export default function NeumorphicAuthCard() {
                 <button
                   type="button"
                   onClick={() => setRemember((r) => !r)}
-                  className="flex items-center gap-2 text-gray-500"
+                  className="flex items-center gap-2 text-gray-600"
                 >
                   <span
                     className={`relative w-8 h-4 rounded-full transition-colors duration-200 ${
-                      remember ? "bg-red-400" : "bg-[#d3d3d3]"
+                      remember ? "bg-red-500" : surface
                     } ${pressed}`}
                   >
                     <span
@@ -150,7 +161,7 @@ export default function NeumorphicAuthCard() {
                 </button>
                 <a
                   href="#"
-                  className="text-gray-400 hover:text-red-400 transition-colors"
+                  className="text-gray-500 hover:text-red-500 transition-colors"
                 >
                   Forgot password?
                 </a>
@@ -159,17 +170,15 @@ export default function NeumorphicAuthCard() {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className={`w-full py-3 rounded-full bg-[#e8e8e8] text-gray-600 text-xs font-bold tracking-wider ${raised} active:${pressed} mb-4 transition-shadow`}
+                className={`w-full py-3 rounded-full ${surface} text-red-500 text-xs font-bold tracking-wider ${raised} ${activePressed} disabled:opacity-60 mb-4 transition-shadow`}
               >
                 {isSubmitting ? "Logging in..." : "Login"}
               </button>
 
-              {error && (
-                <p className="text-red-500 text-xs mb-3">{error}</p>
-              )}
+              {error && <p className="text-red-500 text-xs mb-3">{error}</p>}
             </form>
 
-            <p className="text-[12px] text-gray-500 mt-2">
+            <p className="text-[12px] text-gray-600 mt-2">
               Don&apos;t have an account?{" "}
               <button
                 type="button"
@@ -183,14 +192,14 @@ export default function NeumorphicAuthCard() {
 
           {/* ---------- Back: Sign Up ---------- */}
           <div
-            className={`absolute inset-0 rounded-full bg-[#e8e8e8] ${raised} flex flex-col items-center justify-center px-11`}
+            className={`absolute inset-0 rounded-full ${surface} ${raised} flex flex-col items-center justify-center px-11`}
             style={{
               backfaceVisibility: "hidden",
               transform: "rotateY(180deg)",
             }}
           >
             <h2 className="text-3xl font-extrabold text-gray-700">Sign Up</h2>
-            <p className="text-xs text-gray-400 mb-6">Create your account</p>
+            <p className="text-xs text-gray-500 mb-6">Create your account</p>
 
             <InputField icon={UserIcon} type="text" placeholder="Full name" />
             <InputField icon={MailIcon} type="email" placeholder="Email" />
@@ -202,12 +211,12 @@ export default function NeumorphicAuthCard() {
 
             <button
               type="button"
-              className={`w-full py-3 rounded-full bg-[#e8e8e8] text-gray-600 text-xs font-bold tracking-wider ${raised} active:${pressed} mb-4 mt-2 transition-shadow`}
+              className={`w-full py-3 rounded-full ${surface} text-red-500 text-xs font-bold tracking-wider ${raised} ${activePressed} mb-4 mt-2 transition-shadow`}
             >
               CREATE ACCOUNT
             </button>
 
-            <p className="text-[12px] text-gray-500">
+            <p className="text-[12px] text-gray-600">
               Already have an account?{" "}
               <button
                 type="button"
