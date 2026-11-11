@@ -16,6 +16,7 @@ import Notifications from "./pages/Account/Notifications";
 import { AuthProvider } from "./context/authContext";
 import ProtectedRoute from "./components/ProtectedRoute"
 import NeumorphicAuthCard from "./pages/login";
+import ProductDetail from "./pages/ProductDetail";
 function App() {
   const [isOpen, setIsOpen] = useState(false);
 
@@ -30,6 +31,7 @@ function App() {
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/ProductSCatalog" element={<ProductsCatalog />} />
+            <Route path="/product/:id" element={<ProductDetail />} />
             <Route path="/login" element={<NeumorphicAuthCard/>} />
                 <Route element={<ProtectedRoute/>}>
 
@@ -42,7 +44,6 @@ function App() {
             </Route>
 
             <Route path="/Bag" element={<Bag />} />
-            {/* <Route path="/demo" element={<Demo/>}/> */}
                 </Route>
           </Routes>
         </div>

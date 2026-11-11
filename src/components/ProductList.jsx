@@ -25,9 +25,9 @@ export default function ProductList({productIds}){
     }, [productIds])
     if (isloading) return <p>Loading...</p>
     return(
-         <div className="grid grid-cols-2 md:grid-cols-4 gap-5 text-center w-fit py-10">
+         <div className="grid grid-cols-2 md:grid-cols-4 gap-5 text-center w-fit py-40">
         {products.map((p) => (
-          <div
+          <Link to={`/product/${p.id}`}
             key={p.id}
             className="py-10 gap-4  flex flex-col items-center shadow-lg rounded-2xl bg-white hover:scale-105 transition-transform duration-300"
           >
@@ -38,7 +38,7 @@ export default function ProductList({productIds}){
             />
             <span className="font-medium text-sm">{p.title}</span>
             <span className="text-gray-400">${p.price}</span>
-          </div>
+          </Link>
         ))}
       </div>
 
