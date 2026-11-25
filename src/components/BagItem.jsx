@@ -1,32 +1,26 @@
-import { sizeOptions, quantityOptions } from "../constants";
+import { quantityOptions } from "../constants";
 
-export default function BagItem({ item, onQuantityChange, onSizeChange, onRemove }) {
+export default function BagItem({ item, onQuantityChange, onRemove }) {
+
   return (
     <div className="flex items-center gap-6 py-6 border-b border-gray-100">
       
       
-      <div className="w-20 h-24 rounded-xl overflow-hidden bg-gray-100 shrink-0">
+      <div className="w-20 h-24 rounded-xl overflow-hidden bg-gray-100 shrink-0 p-2 flex-items-center justify-center">
         <img
-          src={item.image}
-          alt={item.name}
+          src={item.thumbnail}
+          alt={item.title}
           className="w-full h-full object-cover"
         />
       </div>
 
       
       <div className="flex flex-col gap-2 flex-1">
-        <h3 className="text-gray-700 font-medium">{item.name}</h3>
-        <select
-          value={item.size}
-          onChange={(e) => onSizeChange(item.id, e.target.value)}
-          className="text-sm text-gray-400 outline-0 bg-transparent cursor-pointer w-fit"
-        >
-          {sizeOptions.map((size) => (
-            <option key={size} value={size}>
-              {size}
-            </option>
-          ))}
-        </select>
+        <h3 className="text-gray-700 font-medium">{item.title}</h3>
+
+      
+
+        
       </div>
 
       
@@ -51,7 +45,7 @@ export default function BagItem({ item, onQuantityChange, onSizeChange, onRemove
 
       
       <div className="text-gray-700 font-medium w-16 text-center">
-        ${item.price * item.quantity}
+        ${(item.price * item.quantity).toFixed(2)}
       </div>
 
     

@@ -1,47 +1,64 @@
 import { useEffect, useState } from "react";
-import { getTechProducts } from "../api/product";
+import { getProductsByBrand, getProductsByCategory  } from "../api/product"; 
 import { Link } from "react-router-dom";
 
 
+export default function ProductList({ productIds, category = "" , query=""}) {
+  const [products, setProducts] = useState([]);
+  const [isLoading, setIsLoading] = useState(true);
 
-export default function ProductList({productIds}){
+  useEffect(() => {
+    const fetchProducts = async () => {
+      setIsLoading(true);
+      
+
+      let allProducts = []
+      if(query){
+        allProducts = await getProductsByBrand(query)
+      } else {
+        allProducts = await getProductsByCategory(category)  
+      }
+
+      if (productIds && productIds.length > 0) {
+        const filtered = allProducts.filter((p) => productIds.includes(p.id));
+        setProducts(filtered);
+      } else {
+        setProducts(allProducts);
+      }
+      
+      setIsLoading(false);
+    };
     
-    const [products, setProducts] = useState([])
-    const [isloading , setIsloading ] = useState(true)
+    fetchProducts();
+  }, [category, productIds , query]); 
 
-    useEffect(()=>{
-        const fetchProducts = async ()=>{
-            setIsloading(true)
-            const allProducts = await getTechProducts();
-            if (productIds && productIds.length > 0) {
-                const filtered = allProducts.filter(p=>productIds.includes(p.id))
-                setProducts(filtered)
-            } else{
-                setProducts(allProducts)
-            }
-            setIsloading(false)
-        }
-        fetchProducts()
-    }, [productIds])
-    if (isloading) return <p>Loading...</p>
-    return(
-         <div className="grid grid-cols-2 md:grid-cols-4 gap-5 text-center w-fit py-40">
-        {products.map((p) => (
-          <Link to={`/product/${p.id}`}
-            key={p.id}
-            className="py-10 gap-4  flex flex-col items-center shadow-lg rounded-2xl bg-white hover:scale-105 transition-transform duration-300"
-          >
+  if (isLoading) return <p className="text-center py-10">Loading...</p>;
+  
+  if (products.length === 0) {
+    return <p className="text-center py-10 text-gray-500">No products found in this category.</p>;
+  }
+
+  return (
+    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5 py-32 px-5 w-full">
+      {products.map((p) => (
+        <Link
+          to={`/product/${p.id}`}
+          key={p.id}
+          className="p-10 flex flex-col items-center min-w-3 shadow-sm border border-gray-100 rounded-2xl bg-white hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
+        >
+          <div className="w-36 h-36 mb-4 flex items-center justify-center">
             <img
               src={p.thumbnail}
               alt={p.title}
-              className="w-32 h-32 object-contain"
+              className="max-w-full max-h-full object-contain"
             />
-            <span className="font-medium text-sm">{p.title}</span>
-            <span className="text-gray-400">${p.price}</span>
-          </Link>
-        ))}
-      </div>
-
-
-    )
+          </div>
+          <span className="font-medium text-sm text-gray-800 text-center line-clamp-2 h-10 mb-2">
+            {p.title}
+          </span>
+          <span className="text-[#FF5C35] font-bold">${p.price}</span>
+        </Link>
+      ))}
+    </div>
+  );
 }

@@ -34,7 +34,7 @@ const login = async(email , password)=>{
 }
 
     const logout = ()=>{
-        localStorage.removeItem("tocken")
+        localStorage.removeItem("token")
         setUser(null)
         authService.logout()
     }

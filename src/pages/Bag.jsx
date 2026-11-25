@@ -1,47 +1,41 @@
-import { useState } from "react";
 import BagItem from "../components/BagItem";
-import { bagItems, bagItems as initialBagItems, InputFields } from "../constants";
+import { InputFields } from "../constants";
 import Section from "../components/Section";
 import Input from "../components/Input";
 import CheckoutButton from "../components/CheckBtn";
-
+import { useCart } from "../context/CartContext";
+import { Link } from "react-router-dom";
 export default function Bag() {
-  const [items, setItems] = useState(initialBagItems);
+  const { cartItems, removeFromCart, updateQuantity, updateSize } = useCart();
 
   const handleQuantityChange = (id, newQuantity) => {
-    setItems((prev) =>
-      prev.map((item) =>
-        item.id === id ? { ...item, quantity: newQuantity } : item,
-      ),
-    );
+    updateQuantity(id, newQuantity);
   };
 
   const handleSizeChange = (id, newSize) => {
-    setItems((prev) =>
-      prev.map((item) => (item.id === id ? { ...item, size: newSize } : item)),
-    );
+    updateSize(id, newSize);
   };
 
   const handleRemove = (id) => {
-    setItems((prev) => prev.filter((item) => item.id !== id));
+    removeFromCart(id);
   };
 
-  const totalAmount = items.reduce(
+  const totalAmount = cartItems.reduce(
     (sum, item) => sum + item.price * item.quantity,
     0,
   );
-    const OrderField = InputFields.filter((field)=>(field.ShowInOrder))
+  const OrderField = InputFields.filter((field) => field.ShowInOrder);
   return (
-    <div className="w-full flex flex-col items-center">
+    <div className="w-full flex flex-col items-center mt-15">
       <Section title="Your Bag">
         <div>
           <div className="flex flex-col">
-            {items.length === 0 ? (
+            {cartItems.length === 0 ? (
               <p className="text-center text-gray-400 py-10">
                 Your bag is empty.
               </p>
             ) : (
-              items.map((item) => (
+              cartItems.map((item) => (
                 <BagItem
                   key={item.id}
                   item={item}
@@ -56,18 +50,17 @@ export default function Bag() {
           <div className="flex justify-between items-center pt-8">
             <span className="text-gray-600 font-medium">Total Amount</span>
             <span className="text-gray-700 font-semibold text-lg">
-              ${totalAmount}
+              ${totalAmount.toFixed(2)}
             </span>
           </div>
           <div className="mt-10">
-
-            <CheckoutButton cartItems={bagItems}/>
-
-           {/* <button className="w-full bg-orange-600 hover:bg-orange-700 disabled:bg-orange-300 
-        text-white font-semibold py-4 px-6 rounded-full 
-        transition-all duration-300 shadow-lg hover:shadow-xl
-        cursor-pointer disabled:cursor-not-allowed">Pay</button> */}
-        </div>
+            <Link
+              to="/checkout"
+              className="block w-full text-center bg-blue-600 hover:bg-blue-700 text-white font-semibold py-4 rounded-full transition-all duration-300 shadow-lg hover:shadow-xl cursor-pointer"
+            >
+              Proceed to Checkout
+            </Link>
+          </div>
         </div>
       </Section>
       <Section title="Profile Customer">
@@ -79,14 +72,11 @@ export default function Bag() {
               label={field.label}
               type={field.type}
               placeholder={field.placeholder}
-              disabled ={true} 
-            
+              disabled={true}
             />
           ))}
         </div>
       </Section>
-
-    
     </div>
   );
 }

@@ -3,6 +3,8 @@ import User from "../../assets/User.png";
 import Input from "../../components/Input";
 import Section from "../../components/Section";
 import { AtributesFeilds, InputFields } from "../../constants";
+import { Link } from "react-router-dom";
+import { FiHome } from "react-icons/fi";
 
 export default function Account({defaultAddress}) {
   const [weightUnit, setWeightUnit] = useState("Kilograms");
@@ -144,6 +146,7 @@ export default function Account({defaultAddress}) {
           })}
         </div>
       </Section>
+      
 
       <Section title="Default Address">
   {defaultAddress ? (

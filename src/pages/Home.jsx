@@ -1,16 +1,20 @@
 import { MdMail } from "react-icons/md";
-import AdAirpod from "../assets/ad-Airpod.jpg";
-import AdGoogle from "../assets/ad-google.jpg";
-import AdSamsung from "../assets/ad-samsung.jpg";
-import AdIpad from "../assets/ad-ipad.jpg";
-import AdStadia from "../assets/ad-stadia.jpg";
 import { Link } from "react-router-dom";
-import { bannerItems, product } from "../constants";
+import { bannerItems } from "../constants";
+import { useEffect, useState } from "react";
+import { getTechProducts } from "../api/product";
 
 export default function Home() {
 
+  const [featuredProducts, setFeaturedProducts] = useState([]);
 
-
+  useEffect(() => {
+    const fetchFeatured = async () => {
+      const data = await getTechProducts();
+      setFeaturedProducts(data.slice(0, 4)); 
+    };
+    fetchFeatured();
+  }, []);
 
   return (
     <div className="w-fit mx-10 mt-20">
@@ -66,13 +70,13 @@ export default function Home() {
           </h1>
         </div>
         <div className="grid grid-cols-4 gap-7 text-center"> 
-          {product.map(product=>(
-            <div className="relative product-card py-10 gap-10 px-4 flex flex-col items-center shadow rounded-2xl items-cente" key={product.id}  >
-            <img src={product.img} alt={product.name} className={product.class} />
+          {featuredProducts.map(product=>(
+            <Link to={`/product/${product.id}`} className="relative product-card py-10 gap-10 px-4 flex flex-col items-center shadow rounded-2xl items-cente" key={product.id}  >
+            <img src={product.thumbnail} alt={product.title} className="w-35 h-35 object-contain mb-4 z-1" />
             
-            <span>{product.name}</span>
-            <span className="text-gray-400">$950.00</span>
-            </div>
+            <span>{product.title}</span>
+            <span className="text-gray-400">${product.price}</span>
+            </Link>
           ))}
         </div>
       </main>

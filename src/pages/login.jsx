@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/authContext";
 
 const UserIcon = (props) => (
@@ -84,7 +84,10 @@ export default function NeumorphicAuthCard() {
   const [remember, setRemember] = useState(false);
 
   const { login } = useAuth();
+  const location = useLocation()
   const navigate = useNavigate();
+
+  const from = location.state?.from?.pathname || "/account"
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -93,7 +96,7 @@ export default function NeumorphicAuthCard() {
 
     try {
       await login(email, password);
-      navigate("/account");
+      navigate(from , {replace: true});
     } catch (err) {
       setError(err.message);
     } finally {

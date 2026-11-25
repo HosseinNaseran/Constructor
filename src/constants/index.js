@@ -1,10 +1,10 @@
-import { BiData, BiLaptop, BiMouse, BiSpeaker} from "react-icons/bi";
+import { BiData, BiLaptop, BiMouse, BiSpeaker } from "react-icons/bi";
 import { BsCpu, BsRouter, BsWatch } from "react-icons/bs";
-import { FaComputer} from "react-icons/fa6";
-import { FiCreditCard, FiHome, FiLock, FiMail, FiSettings, FiSmartphone, FiUsers, FiVideo } from "react-icons/fi";
+import { FaComputer } from "react-icons/fa6";
+import { FiClock, FiCreditCard, FiHeart, FiHome, FiLock, FiMail, FiSettings, FiSmartphone, FiUsers, FiVideo } from "react-icons/fi";
 import { LiaTabletSolid } from "react-icons/lia";
 import { MdAudiotrack } from "react-icons/md";
-import { PiTelevisionSimple } from "react-icons/pi";
+import { PiClock, PiClockLight, PiTelevisionSimple } from "react-icons/pi";
 import AdAirpod from "../assets/ad-airpod.jpg";
 import AdIpad from "../assets/ad-ipad.jpg";
 import AdGoogle from "../assets/ad-google.jpg";
@@ -18,25 +18,29 @@ import Galaxys10 from "../assets/Galaxys10.png";
 import SamsungQled4K from "../assets/SamsungQled4K.jpg";
 import PortableSpeaker from "../assets/PortableSpeaker.jpg";
 import MicrosoftSurfaceStudio from "../assets/MicrosoftSurfaceStudio.jpg";
+import { RiFileHistoryFill, RiFileHistoryLine } from "react-icons/ri";
 
 export const brandName = "Constructor";
-
-
 export const sidebarItems = [
-  { id: 1, label: "SmartPhones", path: "", icon: FiSmartphone },
-  { id: 2, label: "Laptops", path: "", icon: BiLaptop },
-  { id: 3, label: "Computers", path: "", icon: FaComputer },
-  { id: 4, label: "Accessories", path: "", icon: BsCpu },
-  { id: 5, label: "Tablets", path: "", icon: LiaTabletSolid },
-  { id: 6, label: "Video Games", path: "", icon: FiVideo },
-  { id: 7, label: "Digital Watch", path: "", icon: BsWatch },
-  { id: 8, label: "Television Set", path: "", icon: PiTelevisionSimple },
-  { id: 9, label: "Appliances", path: "", icon: BiData },
-  { id: 10, label: "Audio", path: "", icon: MdAudiotrack },
-  { id: 11, label: "Controls", path: "", icon: BiMouse },
-  { id: 12, label: "Equipment", path: "", icon: BsRouter },
-  { id: 13, label: "Speakers", path: "", icon: BiSpeaker },
-]
+  
+  { id: "smartphones", label: "SmartPhones", path: "/catalog/smartphones", icon: FiSmartphone },
+  { id: "laptops", label: "Laptops", path: "/catalog/laptops", icon: BiLaptop },
+  { id: "tablets", label: "Tablets", path: "/catalog/tablets", icon: LiaTabletSolid },
+  { id: "mobile-accessories", label: "Accessories", path: "/catalog/mobile-accessories", icon: BsCpu },
+
+  
+  { id: "computers", label: "Computers", path: "#", icon: FaComputer },
+  { id: "video-games", label: "Video Games", path: "#", icon: FiVideo },
+  { id: "digital-watch", label: "Digital Watch", path: "/catalog/mobile-accessories", icon: BsWatch },
+  { id: "television", label: "Television Set", path: "#", icon: PiTelevisionSimple },
+  { id: "appliances", label: "Appliances", path: "#", icon: BiData },
+  { id: "audio", label: "Audio", path: "/catalog/mobile-accessories", icon: MdAudiotrack },
+  { id: "controls", label: "Controls", path: "/catalog/mobile-accessories", icon: BiMouse },
+  { id: "equipment", label: "Equipment", path: "/catalog/mobile-accessories", icon: BsRouter },
+  { id: "speakers", label: "Speakers", path: "/catalog/mobile-accessories", icon: BiSpeaker },
+];
+
+export const techCategories = sidebarItems.filter(item => item.path.startsWith("/catalog"));
 export const sidebarPromos = [
   {
     id: 'promo-1',
@@ -78,11 +82,11 @@ export const footerItems = [
 ]
 
 export const bannerItems = [
-  { id: 1, name: "Airpod", img: AdAirpod, path: "/airpod", span: "col-span-3" },
-  { id: 2, name: "iPad", img: AdIpad, path: "/ipad", span: "col-span-3" },
-  { id: 3, name: "Google", img: AdGoogle, path: "/google", span: "col-span-2" },
-  { id: 4, name: "Samsung", img: AdSamsung, path: "/samsung", span: "col-span-2" },
-  { id: 5, name: "Stadia", img: AdStadia, path: "/stadia", span: "col-span-2" },
+  { id: 1, name: "Airpod", img: AdAirpod, path: "/catalog/mobile-accessories", span: "col-span-3" },
+  { id: 2, name: "iPad", img: AdIpad, path: "/catalog/tablets", span: "col-span-3" },
+  { id: 3, name: "Google", img: AdGoogle, path: "/catalog/mobile-accessories", span: "col-span-2" },
+  { id: 4, name: "Samsung", img: AdSamsung, path: "/catalog/mobile-accessories", span: "col-span-2" },
+  { id: 5, name: "Stadia", img: AdStadia, path: "/catalog/mobile-accessories", span: "col-span-2" },
 ];
 
 export const product = [
@@ -96,10 +100,10 @@ export const product = [
   { id: 8, name: "Microsoft Surface Studio", img: MicrosoftSurfaceStudio, path: "/MicrosoftSurfaceStudio", class: "w-3/4 aspect-[4/3] object-cover rounded-2xl" },
 ]
 export const InputFields = [
-  { id: 1, label: "FirstName", type: "text", placeholder: "FirstName" , ShowInOrder : true },
-  { id: 2, label: "LastName", type: "text", placeholder: "LastName" ,ShowInOrder : true },
-  { id: 3, label: "Email", type: "email", placeholder: "example@gmail.com" , ShowInOrder : true },
-  { id: 4, label: "Tel", type: "tel", placeholder: "+1 000 000" , ShowInOrder : true },
+  { id: 1, label: "FirstName", type: "text", placeholder: "FirstName", ShowInOrder: true },
+  { id: 2, label: "LastName", type: "text", placeholder: "LastName", ShowInOrder: true },
+  { id: 3, label: "Email", type: "email", placeholder: "example@gmail.com", ShowInOrder: true },
+  { id: 4, label: "Tel", type: "tel", placeholder: "+1 000 000", ShowInOrder: true },
   { id: 5, label: "Password", type: "password", placeholder: "1234?" },
   { id: 6, label: "NickName", type: "text", placeholder: "NickName" },
 ];
@@ -201,7 +205,7 @@ export const bagItems = [
   {
     id: 1,
     name: "Orange Sports Dress",
-    image: "https://via.placeholder.com/100", 
+    image: "https://via.placeholder.com/100",
     size: "Size 10",
     price: 32,
     quantity: 1,
@@ -224,17 +228,18 @@ export const bagItems = [
   },
 ];
 
-export const sizeOptions = ["Size 8", "Size 10", "Size 12", "Size 14"];
 export const quantityOptions = [1, 2, 3, 4, 5];
 
 export const AccountMenuItems = [
-   { id: 1, label: "Account", icon: FiSettings, path: "/account" },
+  { id: 1, label: "Account", icon: FiSettings, path: "/account" },
   { id: 2, label: "Privacy", icon: FiLock, path: "/account/privacy" },
   { id: 3, label: "Addresses", icon: FiHome, path: "/account/addresses" },
   // { id: 4, label: "Payment Options", icon: FiCreditCard, path: "/account/payment" },
   // { id: 5, label: "Sharing", icon: FiUsers, path: "/account/sharing" },
   { id: 6, label: "Notifications", icon: FiMail, path: "/account/notifications" },
   // { id: 7, label: "Applications", icon: FiSmartphone, path: "/account/applications" },
+  {id : 8 , label : "Orders History" , icon : FiClock, path : "/account/orders"},
+  { id: 9, label: "Wishlist", icon: FiHeart, path: "/account/wishlist" }
 ]
 
 export const UserAddresses = [
@@ -258,11 +263,11 @@ export const UserAddresses = [
   },
 ];
 
-export const UserNotifications =[
+export const UserNotifications = [
 
-  {id: 1 , type: "order" , title : "order shipped" , message: "your order is on the way" , isRead : false , createdAt:"2 hours ago"},
-  {id: 2 , type: "promo" , title : "50% OFF" , message: "special discount just for you" , isRead : true, createdAt:"1 day ago"},
-  
+  { id: 1, type: "order", title: "order shipped", message: "your order is on the way", isRead: false, createdAt: "2 hours ago" },
+  { id: 2, type: "promo", title: "50% OFF", message: "special discount just for you", isRead: true, createdAt: "1 day ago" },
+
 
 ]
 

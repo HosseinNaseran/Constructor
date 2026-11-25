@@ -9,10 +9,13 @@ import LogoutContent from "../../components/modal/LogoutContent";
 import ConnectedServicesContent from "../../components/modal/ConnectedServicesContent";
 import ChangePasswordContent from "../../components/modal/ChangePasswordContent";
 import DeleteAccount from "../../components/modal/DeleteAccount";
+import { useAuth } from "../../context/authContext";
 
 export default function Privacy() {
   const [activeModal, setActiveModal] = useState(null);
   const closeModal = () => setActiveModal(null);
+  const {logout} = useAuth()
+
 
   return (
     <div className="w-full flex flex-col items-center">
@@ -69,7 +72,7 @@ export default function Privacy() {
         <LogoutContent
         onCancel={closeModal}
         onConfirm={()=>{
-
+          logout()
           alert("logget out")
           closeModal()
         }}
