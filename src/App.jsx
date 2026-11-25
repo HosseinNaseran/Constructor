@@ -9,14 +9,20 @@ import { useState } from "react";
 import Account from "./pages/Account/Account";
 import Bag from "./pages/Bag";
 import AccountLayout from "./layout/AccountLayout";
-import Payment from "./pages/Account/Payment"
-import Privacy from "./pages/Account/Privacy"
-import Addresses from "./pages/Account/Addresses"
+import Payment from "./pages/Account/Payment";
+import Privacy from "./pages/Account/Privacy";
+import Addresses from "./pages/Account/Addresses";
 import Notifications from "./pages/Account/Notifications";
 import { AuthProvider } from "./context/authContext";
-import ProtectedRoute from "./components/ProtectedRoute"
+import ProtectedRoute from "./components/ProtectedRoute";
 import NeumorphicAuthCard from "./pages/login";
 import ProductDetail from "./pages/ProductDetail";
+import { CartProvider } from "./context/CartContext";
+import Support from "./pages/Support";
+import Checkout from "./pages/Checkout";
+import Orders from "./pages/Account/Order";
+import { WishlistProvider } from "./context/WishlistContext";
+import Wishlist from "./pages/Account/Wishlist"; 
 function App() {
   const [isOpen, setIsOpen] = useState(false);
 
@@ -24,31 +30,40 @@ function App() {
   const closeMenu = () => setIsOpen(false);
   return (
     <AuthProvider>
-      <Navbar onToggle={toggleMenu} />
-      <div className="flex w-full">
-        <Sidebar isOpen={isOpen} onClose={closeMenu} />
-        <div className="flex-1 transition-all justify-center flex duration-300">
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/ProductSCatalog" element={<ProductsCatalog />} />
-            <Route path="/product/:id" element={<ProductDetail />} />
-            <Route path="/login" element={<NeumorphicAuthCard/>} />
-                <Route element={<ProtectedRoute/>}>
-
-            <Route path="/account" element={<AccountLayout />}>
-              <Route index element={<Account />} />
-              <Route path="privacy" element={<Privacy />} />
-              <Route path="addresses" element={<Addresses />} />
-              <Route path="payment" element={<Payment/>} />
-              <Route path="notifications" element={<Notifications/>} />
-            </Route>
-
-            <Route path="/Bag" element={<Bag />} />
+      <CartProvider>
+        <WishlistProvider>
+        <Navbar onToggle={toggleMenu} />
+        <div className="flex w-full">
+          <Sidebar isOpen={isOpen} onClose={closeMenu} />
+          <div className="flex-1 transition-all justify-center flex duration-300">
+            <Routes>
+              <Route path="/" element={<Home />} />
+              <Route path="/catalog" element={<ProductsCatalog />} />
+              <Route path="/catalog/:category" element={<ProductsCatalog />} />
+              <Route path="/product/:id" element={<ProductDetail />} />
+              <Route path="/search/:query" element={<ProductsCatalog />} />
+              <Route path="/login" element={<NeumorphicAuthCard />} />
+              <Route path="/support" element={<Support />} />
+              <Route path="/checkout" element={<Checkout />} />
+              <Route element={<ProtectedRoute />}>
+                <Route path="/account" element={<AccountLayout />}>
+                  <Route index element={<Account />} />
+                   <Route path="orders" element={<Orders />} />
+                  <Route path="privacy" element={<Privacy />} />
+                  <Route path="addresses" element={<Addresses />} />
+                  <Route path="payment" element={<Payment />} />
+                  <Route path="notifications" element={<Notifications />} />
+                  <Route path="wishlist" element={<Wishlist />} />
                 </Route>
-          </Routes>
+
+                <Route path="/Bag" element={<Bag />} />
+              </Route>
+            </Routes>
+          </div>
         </div>
-      </div>
-      <Footer />
+        <Footer />
+        </WishlistProvider>
+      </CartProvider>
     </AuthProvider>
   );
 }
