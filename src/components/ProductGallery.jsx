@@ -7,7 +7,7 @@ export default function ProductGallery({ images }) {
   return (
     <div className="flex flex-col w-full">
     
-      <div className="w-full h-[400px] md:h-[500px] flex items-center justify-center p-4">
+      <div className="w-full h-[330px] md:h-[500px] flex items-center justify-center">
         <img 
           src={selectedImage} 
           alt="Product" 
@@ -16,7 +16,7 @@ export default function ProductGallery({ images }) {
       </div>
 
       
-      <div className="flex justify-center gap-4 mt-6">
+      <div className="flex justify-center gap-4 mt-1">
         {displayImages.map((img, index) => (
           <button
             key={index}

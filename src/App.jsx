@@ -23,45 +23,54 @@ import Checkout from "./pages/Checkout";
 import Orders from "./pages/Account/Order";
 import { WishlistProvider } from "./context/WishlistContext";
 import Wishlist from "./pages/Account/Wishlist"; 
+import ScrollToTop from "./components/ScrollToTop";
+
 function App() {
   const [isOpen, setIsOpen] = useState(false);
 
   const toggleMenu = () => setIsOpen(!isOpen);
-  const closeMenu = () => setIsOpen(false);
+
+  
+  const closeMenu = () => {
+    if (window.innerWidth < 640) {
+      setIsOpen(false);
+    }
+  };
+
   return (
     <AuthProvider>
       <CartProvider>
         <WishlistProvider>
-        <Navbar onToggle={toggleMenu} />
-        <div className="flex w-full">
-          <Sidebar isOpen={isOpen} onClose={closeMenu} />
-          <div className="flex-1 transition-all justify-center flex duration-300">
-            <Routes>
-              <Route path="/" element={<Home />} />
-              <Route path="/catalog" element={<ProductsCatalog />} />
-              <Route path="/catalog/:category" element={<ProductsCatalog />} />
-              <Route path="/product/:id" element={<ProductDetail />} />
-              <Route path="/search/:query" element={<ProductsCatalog />} />
-              <Route path="/login" element={<NeumorphicAuthCard />} />
-              <Route path="/support" element={<Support />} />
-              <Route path="/checkout" element={<Checkout />} />
-              <Route element={<ProtectedRoute />}>
-                <Route path="/account" element={<AccountLayout />}>
-                  <Route index element={<Account />} />
-                   <Route path="orders" element={<Orders />} />
-                  <Route path="privacy" element={<Privacy />} />
-                  <Route path="addresses" element={<Addresses />} />
-                  <Route path="payment" element={<Payment />} />
-                  <Route path="notifications" element={<Notifications />} />
-                  <Route path="wishlist" element={<Wishlist />} />
+          <Navbar onToggle={toggleMenu} />
+          <div className="flex w-full">
+            <Sidebar isOpen={isOpen} onClose={closeMenu} />
+            <div className="flex-1 transition-all justify-center flex duration-300 overflow-hidden">
+              <ScrollToTop />
+              <Routes>
+                <Route path="/" element={<Home />} />
+                <Route path="/catalog" element={<ProductsCatalog />} />
+                <Route path="/catalog/:category" element={<ProductsCatalog />} />
+                <Route path="/product/:id" element={<ProductDetail />} />
+                <Route path="/search/:query" element={<ProductsCatalog />} />
+                <Route path="/login" element={<NeumorphicAuthCard />} />
+                <Route path="/support" element={<Support />} />
+                <Route path="/checkout" element={<Checkout />} />
+                <Route element={<ProtectedRoute />}>
+                  <Route path="/account" element={<AccountLayout />}>
+                    <Route index element={<Account />} />
+                    <Route path="orders" element={<Orders />} />
+                    <Route path="privacy" element={<Privacy />} />
+                    <Route path="addresses" element={<Addresses />} />
+                    <Route path="payment" element={<Payment />} />
+                    <Route path="notifications" element={<Notifications />} />
+                    <Route path="wishlist" element={<Wishlist />} />
+                  </Route>
+                  <Route path="/Bag" element={<Bag />} />
                 </Route>
-
-                <Route path="/Bag" element={<Bag />} />
-              </Route>
-            </Routes>
+              </Routes>
+            </div>
           </div>
-        </div>
-        <Footer />
+          <Footer />
         </WishlistProvider>
       </CartProvider>
     </AuthProvider>

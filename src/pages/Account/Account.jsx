@@ -6,7 +6,7 @@ import { AtributesFeilds, InputFields } from "../../constants";
 import { Link } from "react-router-dom";
 import { FiHome } from "react-icons/fi";
 
-export default function Account({defaultAddress}) {
+export default function Account({ defaultAddress }) {
   const [weightUnit, setWeightUnit] = useState("Kilograms");
   const [gender, setGender] = useState("");
 
@@ -44,14 +44,19 @@ export default function Account({defaultAddress}) {
       <h1 className="text-2xl text-gray-600 font-bold mt-7">Account</h1>
 
       <Section title="Account Profile">
-        <div className="mb-10">
-          <div className="flex gap-10 items-center">
+        <div className="mb-6 md:mb-10">
+          <div className="flex flex-col md:flex-row gap-6 md:gap-10 items-center">
             <div className="relative flex justify-center">
-              {preview && (
-                <img src={preview} alt="User" className="w-40 object-contain rounded-full" />
-              )}
-              <div className="absolute bottom-2 bg-black rounded-full py-2 px-4 text-white text-[12px]">
-                <button onClick={handleClick} className="cursor-pointer font-bold">
+              <img
+                src={preview}
+                alt="User"
+                className="w-28 h-28 md:w-40 md:h-33 object-cover rounded-full border-4 border-gray-50 shadow-sm"
+              />
+              <div className="absolute -bottom-2 bg-black rounded-full py-1.5 px-3 text-white text-[10px] md:text-[12px] shadow-md">
+                <button
+                  onClick={handleClick}
+                  className="cursor-pointer font-bold"
+                >
                   Change
                 </button>
                 <input
@@ -63,11 +68,13 @@ export default function Account({defaultAddress}) {
                 />
               </div>
             </div>
+
             <div className="flex gap-2 flex-col w-full">
-              <h2 className="text-gray-600">About me</h2>
+              <h2 className="text-sm md:text-base text-gray-600 font-medium">
+                About me
+              </h2>
               <textarea
-                className="w-full max-h-40 border-gray-300 border rounded-2xl outline-0 p-4 focus:border-blue-400 transition-
-                colors"
+                className="w-full max-h-40 border-gray-200 border rounded-xl md:rounded-2xl outline-0 p-3 md:p-4 text-sm focus:border-blue-400 transition-colors bg-gray-50 focus:bg-white"
                 name="aboutUser"
                 placeholder="Write something about yourself..."
               ></textarea>
@@ -75,7 +82,7 @@ export default function Account({defaultAddress}) {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-7">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-7">
           {InputFields.map((field) => (
             <Input
               key={field.id}
@@ -146,31 +153,40 @@ export default function Account({defaultAddress}) {
           })}
         </div>
       </Section>
-      
 
       <Section title="Default Address">
-  {defaultAddress ? (
-    <div className="border border-gray-200 rounded-2xl p-5">
-      <div className="flex items-center gap-2 mb-3">
-        <FiHome className="text-blue-600" />
-        <h3 className="font-semibold text-gray-800">{defaultAddress.title}</h3>
-        <span className="bg-green-100 text-green-700 text-[10px] 
-          font-bold px-2 py-0.5 rounded-full">DEFAULT</span>
-      </div>
-      <p className="text-sm text-gray-500">{defaultAddress.receiver}</p>
-      <p className="text-sm text-gray-500 whitespace-pre-line">{defaultAddress.address}</p>
-      <p className="text-sm text-gray-500">{defaultAddress.postalCode}</p>
+        {defaultAddress ? (
+          <div className="border border-gray-200 rounded-2xl p-5">
+            <div className="flex items-center gap-2 mb-3">
+              <FiHome className="text-blue-600" />
+              <h3 className="font-semibold text-gray-800">
+                {defaultAddress.title}
+              </h3>
+              <span
+                className="bg-green-100 text-green-700 text-[10px] 
+          font-bold px-2 py-0.5 rounded-full"
+              >
+                DEFAULT
+              </span>
+            </div>
+            <p className="text-sm text-gray-500">{defaultAddress.receiver}</p>
+            <p className="text-sm text-gray-500 whitespace-pre-line">
+              {defaultAddress.address}
+            </p>
+            <p className="text-sm text-gray-500">{defaultAddress.postalCode}</p>
 
-      <Link to="/account/addresses" 
-        className="inline-block mt-4 text-sm text-blue-600 
-          hover:text-blue-800 font-medium">
-        Manage Addresses →
-      </Link>
-    </div>
-  ) : (
-    <p className="text-gray-400 text-sm">No address saved yet.</p>
-  )}
-</Section>
+            <Link
+              to="/account/addresses"
+              className="inline-block mt-4 text-sm text-blue-600 
+          hover:text-blue-800 font-medium"
+            >
+              Manage Addresses →
+            </Link>
+          </div>
+        ) : (
+          <p className="text-gray-400 text-sm">No address saved yet.</p>
+        )}
+      </Section>
     </div>
   );
 }

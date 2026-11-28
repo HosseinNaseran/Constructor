@@ -67,7 +67,7 @@ export default function Checkout() {
           </div>
         </div>
 
-        {/* خلاصه سفارش */}
+        
         <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 h-fit">
           <h2 className="text-lg font-bold mb-4">Order Summary</h2>
           <div className="space-y-3 mb-6">

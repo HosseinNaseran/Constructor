@@ -26,7 +26,7 @@ const Sellers = ["Apple", "Samsung", "Asus", "Lenovo", "Dell"];
   }
   return (
 
-    <nav className="fixed bg-white z-50 border-b-gray-300 w-full px-14 py-6 flex items-center justify-between text-gray-600 font-medium border-b">
+    <nav className="fixed bg-white z-[60] border-b-gray-300 w-full px-4 md:px-14 py-6 flex items-center justify-between text-gray-600 font-medium border-b">
       <div className="flex gap-4 items-center">
         <button onClick={onToggle} aria-label="Toggle Menu">
           <RxHamburgerMenu className="text-gray-400 text-2xl" />
@@ -34,7 +34,7 @@ const Sellers = ["Apple", "Samsung", "Asus", "Lenovo", "Dell"];
         <Brand />
       </div>
       
-      <div>
+      <div className="hidden lg:block">
         <ul className="flex gap-12 ml-20">
           <li className="relative group">
             <span className="flex items-end gap-4 cursor-pointer">
@@ -66,12 +66,12 @@ const Sellers = ["Apple", "Samsung", "Asus", "Lenovo", "Dell"];
 
       <div className="flex gap-7 items-center">
         
-        <form onSubmit={handleSearch} className="flex items-center gap-4 mr-6 px-4 py-1.5 focus-within:border-gray-400 transition-colors">
+        <form onSubmit={handleSearch} className="hidden md:flex  items-center gap-4 mr-6 px-4 py-1.5 focus-within:border-gray-400 transition-colors">
           <RxMagnifyingGlass className="text-gray-400 text-xl" />
           <input
             type="search"
             placeholder="Search Goods ..."
-            className="outline-0 text-sm w-40"
+            className="outline-0 text-sm w-24 lg:w-40"
             value={searchTerm}
             onChange={(e)=>setSearchTerm(e.target.value)}
           />

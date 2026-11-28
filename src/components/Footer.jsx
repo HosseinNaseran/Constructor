@@ -6,7 +6,7 @@ export default function Footer() {
   return (
     <footer className="flex flex-col md:flex-row justify-between p-10 border-t border-gray-300 gap-8">
       <Brand />
-      <ul className="grid gap-x-20 gap-y-3 text-sm grid-cols-3 text-gray-500">
+      <ul className="grid sm:gap-x-20 gap-y-5 sm:gap-y-3  text-sm sm:grid-cols-3 text-gray-500">
         {footerItems.map((item) => (
           <li key={item.id}>
             <Link to={item.path} className="hover:text-blue-600 transition-colors duration-200" >
