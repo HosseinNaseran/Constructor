@@ -22,15 +22,15 @@ import Support from "./pages/Support";
 import Checkout from "./pages/Checkout";
 import Orders from "./pages/Account/Order";
 import { WishlistProvider } from "./context/WishlistContext";
-import Wishlist from "./pages/Account/Wishlist"; 
+import Wishlist from "./pages/Account/Wishlist";
 import ScrollToTop from "./components/ScrollToTop";
+import NotFound from "./pages/NotFound";
 
 function App() {
   const [isOpen, setIsOpen] = useState(false);
 
   const toggleMenu = () => setIsOpen(!isOpen);
 
-  
   const closeMenu = () => {
     if (window.innerWidth < 640) {
       setIsOpen(false);
@@ -49,7 +49,10 @@ function App() {
               <Routes>
                 <Route path="/" element={<Home />} />
                 <Route path="/catalog" element={<ProductsCatalog />} />
-                <Route path="/catalog/:category" element={<ProductsCatalog />} />
+                <Route
+                  path="/catalog/:category"
+                  element={<ProductsCatalog />}
+                />
                 <Route path="/product/:id" element={<ProductDetail />} />
                 <Route path="/search/:query" element={<ProductsCatalog />} />
                 <Route path="/login" element={<NeumorphicAuthCard />} />
@@ -67,6 +70,7 @@ function App() {
                   </Route>
                   <Route path="/Bag" element={<Bag />} />
                 </Route>
+                <Route path="*" element={<NotFound />} />
               </Routes>
             </div>
           </div>
