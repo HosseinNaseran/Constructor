@@ -7,6 +7,7 @@ import Accordion from '../components/Accordion';
 import { FaHeart } from 'react-icons/fa';
 import { useCart } from '../context/CartContext';
 import { useWishlist } from '../context/WishlistContext';
+import Spinner from '../components/Spinner';
 
 export default function ProductDetail() {
   const { id } = useParams()
@@ -29,7 +30,7 @@ export default function ProductDetail() {
     fetchProduct();
   }, [id])
 
-  if (isLoading) return <p className="text-center py-20">Loading...</p>;
+  if (isLoading) return <div className="flex justify-center py-20 text-blue-600"><Spinner size={32} /></div>;
   if (error) return <p className="text-center py-20 text-red-500">{error}</p>;
   if (!product) return null;
 

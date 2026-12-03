@@ -12,6 +12,7 @@ export default function Input({
   required = false,
   disabled = false,
   className = "",
+  autoComplete
 }) {
   
 
@@ -29,6 +30,7 @@ export default function Input({
       onChange,
       value,
       defaultValue,
+      autoComplete,
       className: "outline-0 bg-transparent w-full text-gray-700 disabled:opacity-50",
     };
 

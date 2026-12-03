@@ -100,48 +100,27 @@ export const product = [
   { id: 8, name: "Microsoft Surface Studio", img: MicrosoftSurfaceStudio, path: "/MicrosoftSurfaceStudio", class: "w-3/4 aspect-[4/3] object-cover rounded-2xl" },
 ]
 export const InputFields = [
-  { id: 1, label: "FirstName", type: "text", placeholder: "FirstName", ShowInOrder: true },
-  { id: 2, label: "LastName", type: "text", placeholder: "LastName", ShowInOrder: true },
-  { id: 3, label: "Email", type: "email", placeholder: "example@gmail.com", ShowInOrder: true },
-  { id: 4, label: "Tel", type: "tel", placeholder: "+1 000 000", ShowInOrder: true },
-  { id: 5, label: "Password", type: "password", placeholder: "1234?" },
-  { id: 6, label: "NickName", type: "text", placeholder: "NickName" },
+  { id: "first_name", label: "First Name", type: "text", placeholder: "First Name", ShowInOrder: true },
+  { id: "last_name", label: "Last Name", type: "text", placeholder: "Last Name", ShowInOrder: true },
+  { id: "email", label: "Email", type: "email", placeholder: "example@gmail.com", ShowInOrder: true, readOnly: true },
+  { id: "phone", label: "Tel", type: "tel", placeholder: "+1 000 000", ShowInOrder: true },
+  { id: "nickname", label: "Nick Name", type: "text", placeholder: "Nick Name" },
 ];
 
+
 export const AtributesFeilds = [
-  {
-    id: "unitHeight",
-    label: "Unit Height",
-    type: "select",
-    options: ["Feet / Inches", "Centimeters"],
-  },
-  {
-    id: "height",
-    label: "Height",
-    type: "select",
-    options: ["4' 0\"", "4' 1\"", "4' 2\""],
-  },
-  {
-    id: "unitWeight",
-    label: "Unit Weight",
-    type: "select",
-    options: ["Kilograms", "Pounds"],
-  },
-  {
-    id: "weight",
-    label: "Weight",
-    type: "number",
-    placeholder: "Weight",
-    suffix: "KG",
-  },
+  { id: "height_unit", label: "Unit Height", type: "select", options: ["Feet / Inches", "Centimeters"] },
+  { id: "height", label: "Height", type: "select", options: ["4' 0\"", "4' 1\"", "4' 2\""] },
+  { id: "weight_unit", label: "Unit Weight", type: "select", options: ["Kilograms", "Pounds"] },
+  { id: "weight", label: "Weight", type: "number", placeholder: "Weight", suffix: "KG" },
   {
     id: "dateOfBirth",
     label: "Date of Birth",
     type: "group",
     fields: [
-      { id: "day", name: "day", type: "select", placeholder: "Day", options: Array.from({ length: 31 }, (_, i) => i + 1) },
-      { id: "month", name: "month", type: "select", placeholder: "Month", options: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"] },
-      { id: "year", name: "year", type: "select", placeholder: "Year", options: Array.from({ length: 50 }, (_, i) => 2024 - i) },
+      { id: "birth_day", name: "birth_day", type: "select", placeholder: "Day", options: Array.from({ length: 31 }, (_, i) => i + 1) },
+      { id: "birth_month", name: "birth_month", type: "select", placeholder: "Month", options: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"] },
+      { id: "birth_year", name: "birth_year", type: "select", placeholder: "Year", options: Array.from({ length: 50 }, (_, i) => 2024 - i) },
     ],
   },
   {
@@ -154,7 +133,6 @@ export const AtributesFeilds = [
     ],
   },
 ];
-
 export const LocationFields = [
   {
     id: "title",

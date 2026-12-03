@@ -12,14 +12,53 @@ import DeleteAccount from "../../components/modal/DeleteAccount";
 import { useAuth } from "../../context/authContext";
 
 export default function Privacy() {
-  const [activeModal, setActiveModal] = useState(null);
-  const closeModal = () => setActiveModal(null);
-  const {logout} = useAuth()
+  const { logout, deleteAccount } = useAuth();
 
+  const [activeModal, setActiveModal] = useState(null);
+  const [isLoggingOut, setIsLoggingOut] = useState(false);
+  const [isDeleting, setIsDeleting] = useState(false);
+  const [deleteError, setDeleteError] = useState("");
+
+  const isBusy = isLoggingOut || isDeleting;
+
+  const closeModal = () => {
+    setActiveModal(null);
+    setDeleteError("");
+  };
+  
+  const guardedClose = () => {
+    if (!isBusy) closeModal();
+  };
+
+  const handleLogout = async () => {
+    setIsLoggingOut(true);
+    try {
+      await logout(); 
+      closeModal();
+    } catch (err) {
+      alert(err.message);
+    } finally {
+      setIsLoggingOut(false);
+    }
+  };
+
+  const handleDelete = async () => {
+    setIsDeleting(true);
+    setDeleteError("");
+    try {
+      await deleteAccount();
+      closeModal();
+    } catch (err) {
+      setDeleteError(err.message || "Something went wrong.");
+    } finally {
+      setIsDeleting(false);
+    }
+  };
 
   return (
     <div className="w-full flex flex-col items-center">
-       <h1 className="text-2xl text-gray-600 font-bold mt-7">Privacy</h1>
+      <h1 className="text-2xl text-gray-600 font-bold mt-7">Privacy</h1>
+
       <Section title="Password Management">
         <Div
           title="Password"
@@ -48,50 +87,24 @@ export default function Privacy() {
         />
       </Section>
 
-      <Modal
-        isOpen={activeModal === "password"}
-        onClose={closeModal}
-        title="Change Password"
-      >
-        <ChangePasswordContent/>
+      <Modal isOpen={activeModal === "password"} onClose={closeModal} title="Change Password">
+        <ChangePasswordContent onClose={closeModal} />
       </Modal>
 
-      <Modal
-        isOpen={activeModal === "services"}
-        onClose={closeModal}
-        title="Connected Services"
-      >
-        <ConnectedServicesContent/>
+      <Modal isOpen={activeModal === "services"} onClose={closeModal} title="Connected Services">
+        <ConnectedServicesContent />
       </Modal>
 
-      <Modal
-        isOpen={activeModal === "logout"}
-        onClose={closeModal}
-        title="Logout"
-        >
-        <LogoutContent
-        onCancel={closeModal}
-        onConfirm={()=>{
-          logout()
-          alert("logget out")
-          closeModal()
-        }}
-        />
+      <Modal isOpen={activeModal === "logout"} onClose={guardedClose} title="Logout">
+        <LogoutContent onCancel={closeModal} onConfirm={handleLogout} isLoading={isLoggingOut} />
       </Modal>
 
-      <Modal
-        isOpen={activeModal === "delete"}
-        onClose={closeModal}
-        title="Delete Account"
-      >
-        <DeleteAccount 
-                onCancel={closeModal}
-
-                  onConfirm={()=>{
-
-                    alert("account has been deleted")
-          closeModal()
-        }}
+      <Modal isOpen={activeModal === "delete"} onClose={guardedClose} title="Delete Account">
+        <DeleteAccount
+          onCancel={closeModal}
+          onConfirm={handleDelete}
+          isLoading={isDeleting}
+          error={deleteError}
         />
       </Modal>
     </div>

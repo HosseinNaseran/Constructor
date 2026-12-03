@@ -1,54 +1,37 @@
-import {createContext, useContext, useEffect, useState } from "react"
-import { authService } from "../services/authService"
+import { createContext, useContext, useEffect, useState } from "react";
+import { authService } from "../services/authService";
+import { supabase } from "../services/supabaseClient";
 
-    const AuthContext = createContext()
+const AuthContext = createContext();
 
-    export function AuthProvider({children}){
-        const [user , setUser] = useState(null)
-        const [isLoading , setIsLoading] = useState(true)
+export function AuthProvider({ children }) {
+  const [user, setUser] = useState(null);
+  const [isLoading, setIsLoading] = useState(true);
 
+  useEffect(() => {
+    supabase.auth.getSession().then(({ data }) => {
+      setUser(data.session?.user ?? null);
+      setIsLoading(false);
+    });
 
-        useEffect(()=>{
-        const  token = localStorage.getItem("token")
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
+      setUser(session?.user ?? null);
+    });
 
-            if(token){
-                setUser({id:1 , name:"Ali" , email:"admin@gmail.com"})
-            }
+    return () => subscription.unsubscribe();
+  }, []);
 
+  const login = (email, password) => authService.login(email, password);
+  const signUp = (email, password, fullName) => authService.signUp(email, password, fullName);
+  const logout = () => authService.logout();
+  const changePassword = (email, current, next) => authService.changePassword(email, current, next);
+  const deleteAccount = () => authService.deleteAccount();
 
-            setIsLoading(false)
-        },[])
-
-     
-
-const login = async(email , password)=>{
-    try {
-         const data = await authService.login(email , password)
-
-            localStorage.setItem("token", data.token)
-
-        setUser(data.user)
-    } catch (error) {   
-         throw error
-    }
+  return (
+    <AuthContext.Provider  value={{ user, isLoading, login, signUp, logout, changePassword, deleteAccount }}>
+      {children}
+    </AuthContext.Provider>
+  );
 }
 
-    const logout = ()=>{
-        localStorage.removeItem("token")
-        setUser(null)
-        authService.logout()
-    }
-
-    return(
-        <AuthContext.Provider value={{user , isLoading , login , logout}}>
-            {children}
-        </AuthContext.Provider>
-    )
-
-    }
-
-    export function useAuth(){
-        return useContext(AuthContext)
-    }
-
-   
+export const useAuth = () => useContext(AuthContext);

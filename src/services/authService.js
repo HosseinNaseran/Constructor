@@ -1,33 +1,53 @@
+import { FunctionsHttpError } from "@supabase/supabase-js";
+import { supabase } from "./supabaseClient";
 
+export const authService = {
+  signUp: async (email, password, fullName) => {
+    const { data, error } = await supabase.auth.signUp({
+      email,
+      password,
+      options: { data: { full_name: fullName } },
+    });
+    if (error) throw error;
+    return data;
+  },
 
+  login: async (email, password) => {
+    const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+    if (error) throw error;
+    return data;
+  },
 
-export const authService={
-    login:async(email , password)=>{
-        return new Promise((resolve , reject )=>{
-                setTimeout(() => {
-                    if(email === "admin@gmail.com" && password === "1234"){
-                        const mockUser = {id:1 , name : "Ali" , email : email};
-                        const mockToken = "fake-token-1234"
+  logout: async () => {
+    const { error } = await supabase.auth.signOut();
+    if (error) throw error;
+  },
 
-                        localStorage.setItem("token" , mockToken)
+  changePassword: async (email, currentPassword, newPassword) => {
+    // اول رمز فعلی را تأیید می‌کنیم
+    const { error: verifyError } = await supabase.auth.signInWithPassword({
+      email,
+      password: currentPassword,
+    });
+    if (verifyError) throw new Error("Current password is incorrect.");
 
+    const { error } = await supabase.auth.updateUser({ password: newPassword });
+    if (error) throw error;
+  },
 
-                        resolve({user:mockUser , token :mockToken })
-                    }else{
-                        reject(new Error("invalid email or password"))
-                    }
-                }, 1000);
-        })
-    },
-    logout:()=>{
-        localStorage.removeItem("token")
-    },
-    getCurrentUser:()=>{
-        const token = localStorage.getItem("token")
-
-        if(token){
-                return {id:1 , name:"Ali" , email:"admin@gmail.com"}
+  deleteAccount: async () => {
+    const { error } = await supabase.functions.invoke("delete-account");
+    if (error) {
+      let message = error.message;
+      if (error instanceof FunctionsHttpError) {
+        try {
+          message = (await error.context.json()).error ?? message;
+        } catch {
+          /* ignore */
         }
-        return null
+      }
+      throw new Error(message);
     }
-}
+    await supabase.auth.signOut({ scope: "local" }); 
+  },
+};

@@ -25,7 +25,7 @@ export default function Checkout() {
         items: cartItems,
         total: total,
         address: selectedAddress,
-        status: "Processing", 
+        status: "Processing",
       };
 
       const existingOrders = JSON.parse(localStorage.getItem("orders")) || [];

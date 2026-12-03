@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { getProductsByBrand, getProductsByCategory  } from "../api/product"; 
 import { Link } from "react-router-dom";
+import Spinner from "./Spinner";
 
 
 export default function ProductList({ productIds, category = "" , query=""}) {
@@ -32,7 +33,7 @@ export default function ProductList({ productIds, category = "" , query=""}) {
     fetchProducts();
   }, [category, productIds , query]); 
 
-  if (isLoading) return <p className="text-center py-10">Loading...</p>;
+  if (isLoading) return <div className="flex justify-center py-20 text-blue-600"><Spinner size={32} /></div>;
   
   if (products.length === 0) {
     return <p className="text-center py-10 text-gray-500">No products found in this category.</p>;
