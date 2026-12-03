@@ -5,7 +5,7 @@ import { FiClock, FiCreditCard, FiHeart, FiHome, FiLock, FiMail, FiSettings, FiS
 import { LiaTabletSolid } from "react-icons/lia";
 import { MdAudiotrack } from "react-icons/md";
 import { PiClock, PiClockLight, PiTelevisionSimple } from "react-icons/pi";
-import AdAirpod from "../assets/ad-airpod.jpg";
+import AdAirpod from "../assets/ad-Airpod.jpg";
 import AdIpad from "../assets/ad-ipad.jpg";
 import AdGoogle from "../assets/ad-google.jpg";
 import AdSamsung from "../assets/ad-samsung.jpg";
