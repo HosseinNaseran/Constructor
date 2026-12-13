@@ -1,10 +1,7 @@
-import { BiData, BiLaptop, BiMouse, BiSpeaker } from "react-icons/bi";
-import { BsCpu, BsRouter, BsWatch } from "react-icons/bs";
-import { FaComputer } from "react-icons/fa6";
-import { FiClock, FiCreditCard, FiHeart, FiHome, FiLock, FiMail, FiSettings, FiSmartphone, FiUsers, FiVideo } from "react-icons/fi";
+import { BiLaptop} from "react-icons/bi";
+import { BsCpu, BsWatch } from "react-icons/bs";
+import { FiClock, FiHeart, FiHome, FiLock, FiMail, FiSettings, FiSmartphone} from "react-icons/fi";
 import { LiaTabletSolid } from "react-icons/lia";
-import { MdAudiotrack } from "react-icons/md";
-import { PiClock, PiClockLight, PiTelevisionSimple } from "react-icons/pi";
 import AdAirpod from "../assets/ad-Airpod.jpg";
 import AdIpad from "../assets/ad-ipad.jpg";
 import AdGoogle from "../assets/ad-google.jpg";
@@ -18,68 +15,46 @@ import Galaxys10 from "../assets/Galaxys10.png";
 import SamsungQled4K from "../assets/SamsungQled4K.jpg";
 import PortableSpeaker from "../assets/PortableSpeaker.jpg";
 import MicrosoftSurfaceStudio from "../assets/MicrosoftSurfaceStudio.jpg";
-import { RiFileHistoryFill, RiFileHistoryLine } from "react-icons/ri";
 
 export const brandName = "Constructor";
 export const sidebarItems = [
-  
-  { id: "smartphones", label: "SmartPhones", path: "/catalog/smartphones", icon: FiSmartphone },
+  { id: "smartphones", label: "Smartphones", path: "/catalog/smartphones", icon: FiSmartphone },
   { id: "laptops", label: "Laptops", path: "/catalog/laptops", icon: BiLaptop },
   { id: "tablets", label: "Tablets", path: "/catalog/tablets", icon: LiaTabletSolid },
   { id: "mobile-accessories", label: "Accessories", path: "/catalog/mobile-accessories", icon: BsCpu },
-
-  
-  { id: "computers", label: "Computers", path: "#", icon: FaComputer },
-  { id: "video-games", label: "Video Games", path: "#", icon: FiVideo },
-  { id: "digital-watch", label: "Digital Watch", path: "/catalog/mobile-accessories", icon: BsWatch },
-  { id: "television", label: "Television Set", path: "#", icon: PiTelevisionSimple },
-  { id: "appliances", label: "Appliances", path: "#", icon: BiData },
-  { id: "audio", label: "Audio", path: "/catalog/mobile-accessories", icon: MdAudiotrack },
-  { id: "controls", label: "Controls", path: "/catalog/mobile-accessories", icon: BiMouse },
-  { id: "equipment", label: "Equipment", path: "/catalog/mobile-accessories", icon: BsRouter },
-  { id: "speakers", label: "Speakers", path: "/catalog/mobile-accessories", icon: BiSpeaker },
+  { id: "mens-watches", label: "Men's Watches", path: "/catalog/mens-watches", icon: BsWatch },
+  { id: "womens-watches", label: "Women's Watches", path: "/catalog/womens-watches", icon: BsWatch },
 ];
 
+
 export const techCategories = sidebarItems.filter(item => item.path.startsWith("/catalog"));
+
 export const sidebarPromos = [
   {
-    id: 'promo-1',
-    title: "🔥 Summer Sale!",
-    description: "Up to 50% off on all items",
+    id: "promo-1",
+    title: "🔥 Hot Deals",
+    description: "Biggest discounts on electronics",
     link: "/sale",
     bgColor: "bg-gradient-to-r from-orange-400 to-red-500",
   },
   {
-    id: 'promo-2',
+    id: "promo-2",
     title: "✨ New Arrivals",
     description: "Check out the latest gadgets",
     link: "/new-arrivals",
     bgColor: "bg-gradient-to-r from-blue-400 to-indigo-500",
   },
 ];
-
 export const footerItems = [
-  { id: 1, label: "Corporate sales", path: "#" },
-  { id: 2, label: "Jobs", path: "#" },
-  { id: 3, label: "News", path: "#" },
-  { id: 4, label: "Sales Rules", path: "#" },
-  { id: 5, label: "For partners", path: "#" },
-  { id: 6, label: "Bonus program", path: "#" },
-  { id: 7, label: "Bill Payment Verification", path: "#" },
-  { id: 8, label: "Loans", path: "#" },
-  { id: 9, label: "Delivery", path: "#" },
-  { id: 10, label: "Service centers", path: "#" },
-  { id: 11, label: "How to place an order", path: "#" },
-  { id: 12, label: "Ways of payment", path: "#" },
-  { id: 13, label: "Gift Cards", path: "#" },
-  { id: 14, label: "Warranty service", path: "#" },
-  { id: 15, label: "Order status ", path: "#" },
-  { id: 16, label: "Knowledge base", path: "#" },
-  { id: 17, label: "Feedback", path: "#" },
-  { id: 18, label: "Exchange and return of goods", path: "#" },
-
-
-]
+  { id: 1, label: "Delivery", path: "/info/delivery" },
+  { id: 2, label: "Exchange and return of goods", path: "/info/returns" },
+  { id: 3, label: "Warranty service", path: "/info/warranty" },
+  { id: 4, label: "Ways of payment", path: "/info/payment" },
+  { id: 5, label: "How to place an order", path: "/info/how-to-order" },
+  { id: 6, label: "Order status", path: "/account/orders" },
+  { id: 7, label: "Knowledge base", path: "/info/faq" },
+  { id: 8, label: "Customer service", path: "/support" },
+];
 
 export const bannerItems = [
   { id: 1, name: "Airpod", img: AdAirpod, path: "/catalog/mobile-accessories", span: "col-span-3" },
@@ -134,49 +109,19 @@ export const AtributesFeilds = [
   },
 ];
 export const LocationFields = [
-  {
-    id: "title",
-    label: "Title",
-    type: "text",
-    placeholder: "Home, Work, ...",
-  },
-  {
-    id: "receiver",
-    label: "Receiver Name",
-    type: "text",
-    placeholder: "Brent Cook",
-  },
+  { id: "title", label: "Title", type: "text", placeholder: "Home, Work, ..." },
+  { id: "receiver", label: "Receiver Name", type: "text", placeholder: "Brent Cook" },
   {
     id: "country",
     label: "Country / Region",
     type: "select",
-    options: ["United States", "Canada", "Iran", "UK"],
+    placeholder: "Select country",
+    options: ["United States", "Canada", "United Kingdom", "Germany", "France", "Iran", "Other"],
   },
-  {
-    id: "state",
-    label: "State",
-    type: "select",
-    options: ["Alabama", "California", "New York", "Texas"],
-  },
-  {
-    id: "city",
-    label: "City",
-    type: "select",
-    options: ["Adamsville", "Los Angeles", "New York", "Houston"],
-  },
-  {
-    id: "postalCode",
-    label: "Zip Code",
-    type: "text",
-    placeholder: "72217",
-  },
-  {
-    id: "address",
-    label: "Address",
-    type: "text",
-    placeholder: "121 Blue Hill Rd, Hopewell Junction, NY 12533",
-    colSpan: 2,
-  },
+  { id: "state", label: "State / Province", type: "text", placeholder: "New York" },
+  { id: "city", label: "City", type: "text", placeholder: "Hopewell Junction" },
+  { id: "postalCode", label: "Zip Code", type: "text", placeholder: "12533" },
+  { id: "address", label: "Address", type: "text", placeholder: "121 Blue Hill Rd", colSpan: 2 },
 ];
 
 export const bagItems = [
