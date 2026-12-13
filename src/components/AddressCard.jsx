@@ -1,14 +1,21 @@
 import { FiHome, FiBriefcase } from "react-icons/fi";
 
-export default function AddressCard({ address, onEdit, onRemove, onSetDefault }) {
+export default function AddressCard({
+  address,
+  onEdit,
+  onRemove,
+  onSetDefault,
+}) {
   const Icon = address.type === "home" ? FiHome : FiBriefcase;
 
   return (
     <div
       className={`relative rounded-2xl p-5 bg-white transition-all
-        ${address.isDefault 
-          ? "border-2 border-blue-500 shadow-sm" 
-          : "border border-gray-200 hover:shadow-md"}`}
+        ${
+          address.isDefault
+            ? "border-2 border-blue-500 shadow-sm"
+            : "border border-gray-200 hover:shadow-md"
+        }`}
     >
       <div className="flex items-center justify-between mb-4">
         <div className="flex items-center gap-3">
@@ -19,8 +26,10 @@ export default function AddressCard({ address, onEdit, onRemove, onSetDefault })
         </div>
 
         {address.isDefault && (
-          <span className="bg-green-100 text-green-700 text-[11px] 
-            font-bold px-3 py-1 rounded-full tracking-wide">
+          <span
+            className="bg-green-100 text-green-700 text-[11px] 
+            font-bold px-3 py-1 rounded-full tracking-wide"
+          >
             DEFAULT
           </span>
         )}
@@ -29,7 +38,12 @@ export default function AddressCard({ address, onEdit, onRemove, onSetDefault })
       <div className="space-y-1 text-sm text-gray-500">
         <p className="text-gray-800 font-medium">{address.receiver}</p>
         <p className="whitespace-pre-line">{address.address}</p>
-        <p>{address.postalCode}</p>
+        <p>
+          {[address.city, address.state, address.postalCode]
+            .filter(Boolean)
+            .join(", ")}
+          {address.country ? ` · ${address.country}` : ""}
+        </p>
       </div>
 
       <hr className="my-4 border-gray-100" />
