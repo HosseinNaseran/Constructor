@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/authContext";
 import LoadingButton from "../components/LoadingButton";
 const UserIcon = (props) => (
@@ -47,11 +47,13 @@ const LockIcon = (props) => (
   </svg>
 );
 
-const surface = "bg-[#00000]";
+const surface = "bg-white";
 const raised = "sm:shadow-[9px_9px_16px_#cbced1,-9px_-9px_16px_#ffffff]";
 const pressed =
   "sm:shadow-[inset_5px_5px_10px_#cbced1,inset_-5px_-5px_10px_#ffffff]";
-const activePressed =
+const neuButton =
+  "bg-red-500 text-white hover:bg-red-600 sm:bg-white sm:text-red-500 sm:hover:bg-white sm:hover:text-red-600 " +
+  "sm:shadow-[9px_9px_16px_#cbced1,-9px_-9px_16px_#ffffff] " +
   "sm:active:shadow-[inset_5px_5px_10px_#cbced1,inset_-5px_-5px_10px_#ffffff]";
 
 const InputField = ({ icon: Icon, ...props }) => (
@@ -77,20 +79,34 @@ export default function NeumorphicAuthCard() {
   const [signupEmail, setSignupEmail] = useState("");
   const [signupPassword, setSignupPassword] = useState("");
   const [info, setInfo] = useState("");
-  const { login, signUp } = useAuth();
+  const { login, signUp, requestPasswordReset } = useAuth();
   const navigate = useNavigate();
-
+  const location = useLocation();
+  const redirectTo = location.state?.from?.pathname || "/account";
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError("");
+    setInfo("");
     setIsSubmitting(true);
     try {
-      await login(email, password);
-      navigate("/account");
+      await login(email, password, remember);
+      navigate(redirectTo, { replace: true });
     } catch (err) {
       setError(err.message);
     } finally {
       setIsSubmitting(false);
+    }
+  };
+
+  const handleForgot = async () => {
+    setError("");
+    setInfo("");
+    if (!email.trim()) return setError("Enter your email above first.");
+    try {
+      await requestPasswordReset(email.trim());
+      setInfo("If this email has an account, a reset link is on its way.");
+    } catch (err) {
+      setError(err.message);
     }
   };
 
@@ -101,8 +117,8 @@ export default function NeumorphicAuthCard() {
     setIsSubmitting(true);
     try {
       const data = await signUp(signupEmail, signupPassword, signupName);
-      if (data.session) navigate("/account");
-      else setInfo("ایمیل تأیید برای شما ارسال شد.");
+      if (data.session) navigate(redirectTo, { replace: true });
+      else setInfo("Please check your email to confirm your account.");
     } catch (err) {
       setError(err.message);
     } finally {
@@ -146,6 +162,8 @@ export default function NeumorphicAuthCard() {
                 type="email"
                 placeholder="Email"
                 value={email}
+                required
+                autoComplete="email"
                 onChange={(e) => setEmail(e.target.value)}
               />
               <InputField
@@ -153,6 +171,8 @@ export default function NeumorphicAuthCard() {
                 type="password"
                 placeholder="Password"
                 value={password}
+                required
+                autoComplete="current-password"
                 onChange={(e) => setPassword(e.target.value)}
               />
 
@@ -171,34 +191,36 @@ export default function NeumorphicAuthCard() {
                   </span>
                   Remember me
                 </button>
-                <a
-                  href="#"
+                <button
+                  type="button"
+                  onClick={handleForgot}
                   className="text-gray-500 hover:text-red-500 transition-colors"
                 >
                   Forgot password?
-                </a>
+                </button>
               </div>
               <LoadingButton
                 type="submit"
                 isLoading={isSubmitting}
                 loadingText="Logging in..."
-                className={`w-fit px-30 py-3 rounded-xl sm:rounded-full font-bold text-sm tracking-wider transition-all mb-4 mt-2 
-                   ${isSubmitting ? "opacity-60" : ""}
-        bg-red-500 text-white hover:bg-red-600
-        sm:bg-transparent sm:text-red-500 hover:text-white sm:${surface} sm:${raised} sm:${activePressed}
-      `}
+                className={`w-fit px-20 py-3 rounded-xl sm:rounded-full font-bold text-sm tracking-wider transition-all mb-4 mt-2 ${neuButton}`}
               >
                 Login
               </LoadingButton>
 
               {error && <p className="text-red-500 text-xs mb-2">{error}</p>}
+              {info && (
+                <p className="text-green-600 text-xs mb-2 text-center">
+                  {info}
+                </p>
+              )}
             </form>
 
             <p className="text-[12px] text-gray-600 mt-2">
               Don&apos;t have an account?{" "}
               <button
                 type="button"
-                onClick={() => setIsFlipped(true)}
+                onClick={() => (setError(""), setInfo(""), setIsFlipped(true))}
                 className="text-red-500 font-semibold hover:underline"
               >
                 Sign up
@@ -256,10 +278,7 @@ export default function NeumorphicAuthCard() {
                 type="submit"
                 isLoading={isSubmitting}
                 loadingText="Creating..."
-                className={`w-fit px-20 py-3 rounded-xl sm:rounded-full font-bold text-sm tracking-wider transition-all mb-4 mt-2 
-                             ${isSubmitting ? "opacity-60" : ""}
-                         bg-red-500 text-white hover:bg-red-600
-                          sm:bg-transparent sm:text-red-500 hover:text-white sm:${surface} sm:${raised} sm:${activePressed}`}
+                className={`w-fit px-20 py-3 rounded-xl sm:rounded-full font-bold text-sm tracking-wider transition-all mb-4 mt-2 ${neuButton}`}
               >
                 CREATE ACCOUNT
               </LoadingButton>
