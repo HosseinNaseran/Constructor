@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useState } from "react";
-import { authService } from "../services/authService";
+import { authService, shouldDropSession } from "../services/authService";
 import { supabase } from "../services/supabaseClient";
 
 const AuthContext = createContext();
@@ -9,29 +9,35 @@ export function AuthProvider({ children }) {
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    supabase.auth.getSession().then(({ data }) => {
-      setUser(data.session?.user ?? null);
+    supabase.auth.getSession().then(async ({ data }) => {
+      if (data.session && shouldDropSession()) {
+        await supabase.auth.signOut({ scope: "local" });
+        setUser(null);
+      } else {
+        setUser(data.session?.user ?? null);
+      }
       setIsLoading(false);
     });
 
     const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
       setUser(session?.user ?? null);
     });
-
     return () => subscription.unsubscribe();
   }, []);
 
-  const login = (email, password) => authService.login(email, password);
-  const signUp = (email, password, fullName) => authService.signUp(email, password, fullName);
-  const logout = () => authService.logout();
-  const changePassword = (email, current, next) => authService.changePassword(email, current, next);
-  const deleteAccount = () => authService.deleteAccount();
+  const value = {
+    user,
+    isLoading,
+    login: authService.login,
+    signUp: authService.signUp,
+    logout: authService.logout,
+    changePassword: authService.changePassword,
+    deleteAccount: authService.deleteAccount,
+    requestPasswordReset: authService.requestPasswordReset,
+    resetPassword: authService.resetPassword,
+  };
 
-  return (
-    <AuthContext.Provider  value={{ user, isLoading, login, signUp, logout, changePassword, deleteAccount }}>
-      {children}
-    </AuthContext.Provider>
-  );
+  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
 
 export const useAuth = () => useContext(AuthContext);
