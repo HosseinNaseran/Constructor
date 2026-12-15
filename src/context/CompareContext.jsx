@@ -1,20 +1,11 @@
-import { createContext, useContext, useEffect, useState } from "react";
+import { createContext, useContext } from "react";
+import useLocalStorage from "../hooks/useLocalStorage";
 
 const CompareContext = createContext();
 const MAX_ITEMS = 3;
 
 export function CompareProvider({ children }) {
-  const [items, setItems] = useState(() => {
-    try {
-      return JSON.parse(localStorage.getItem("compare")) || [];
-    } catch {
-      return [];
-    }
-  });
-
-  useEffect(() => {
-    localStorage.setItem("compare", JSON.stringify(items));
-  }, [items]);
+  const [items, setItems] = useLocalStorage("compare", []);
 
   const isInCompare = (id) => items.some((i) => i.id === id);
 
