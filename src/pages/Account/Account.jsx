@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { FiHome } from "react-icons/fi";
-import User from "../../assets/User.png";
+import User from "../../assets/User.webp";
 import Input from "../../components/Input";
 import Section from "../../components/Section";
 import Spinner from "../../components/Spinner";
