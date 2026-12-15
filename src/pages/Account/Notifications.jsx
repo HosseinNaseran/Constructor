@@ -4,27 +4,13 @@ import Spinner from "../../components/Spinner";
 import { useToast } from "../../context/ToastContext";
 import { useLanguage } from "../../context/LanguageContext";
 import { notificationService } from "../../services/accountService";
+import { timeAgo } from "../../utils/time";
 
 export default function Notifications() {
   const { notify } = useToast();
   const { t, lang } = useLanguage();
   const [items, setItems] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
-
-  const timeAgo = (iso) => {
-    const diff = (new Date(iso) - Date.now()) / 1000;
-    const rtf = new Intl.RelativeTimeFormat(lang === "fa" ? "fa" : "en", {
-      numeric: "auto",
-    });
-    for (const [unit, secs] of [
-      ["day", 86400],
-      ["hour", 3600],
-      ["minute", 60],
-    ]) {
-      if (Math.abs(diff) >= secs) return rtf.format(Math.round(diff / secs), unit);
-    }
-    return t("justNow");
-  };
 
   useEffect(() => {
     let ignore = false;
@@ -56,7 +42,9 @@ export default function Notifications() {
           <Spinner size={28} />
         </div>
       ) : items.length === 0 ? (
-        <p className="text-text-muted text-center py-6">{t("noNotifications")}</p>
+        <p className="text-text-muted text-center py-6">
+          {t("noNotifications")}
+        </p>
       ) : (
         <>
           {unread > 0 && (
@@ -85,7 +73,7 @@ export default function Notifications() {
                 </h3>
                 <p className="text-sm text-text-muted">{n.message}</p>
                 <span className="text-xs text-text-muted/80">
-                  {timeAgo(n.created_at)}
+                  {timeAgo(n.created_at, lang, t("justNow"))}
                 </span>
               </div>
             ))}
