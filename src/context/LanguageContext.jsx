@@ -127,7 +127,8 @@ const translations = {
     forgotPassword: "رمز عبور را فراموش کرده‌اید؟",
     loggingIn: "در حال ورود...",
     enterEmailFirst: "ابتدا ایمیل خود را در کادر بالا وارد کنید.",
-    resetLinkSent: "اگر با این ایمیل حسابی وجود داشته باشد، لینک بازیابی ارسال می‌شود.",
+    resetLinkSent:
+      "اگر با این ایمیل حسابی وجود داشته باشد، لینک بازیابی ارسال می‌شود.",
     dontHaveAccount: "حساب کاربری ندارید؟",
     signUp: "ثبت‌نام",
     createAccountTitle: "ساخت حساب کاربری",
@@ -145,8 +146,8 @@ const translations = {
     passwordUpdatedNotify: "رمز عبور به‌روزرسانی شد.",
     invalidResetLink: "این لینک بازیابی نامعتبر یا منقضی شده است.",
     backToLogin: "بازگشت به ورود",
-    
-        // تأیید ایمیل هنگام ثبت‌نام
+
+    // تأیید ایمیل هنگام ثبت‌نام
     verifyEmailTitle: "تأیید ایمیل",
     checkYourInbox: "صندوق ایمیل خود را بررسی کنید",
     sendCodeBtn: "ارسال کد",
@@ -160,8 +161,10 @@ const translations = {
     resendIn: "ارسال مجدد در",
     secondsShort: "ثانیه",
     changeEmail: "تغییر ایمیل",
-    passwordRulesHint: "۸ تا ۳۲ نویسه، شامل حروف انگلیسی بزرگ و کوچک، عدد و نماد.",
-    passwordTooWeak: "رمز عبور باید ۸ تا ۳۲ نویسه و شامل حروف انگلیسی بزرگ و کوچک، عدد و نماد باشد.",
+    passwordRulesHint:
+      "۸ تا ۳۲ نویسه، شامل حروف انگلیسی بزرگ و کوچک، عدد و نماد.",
+    passwordTooWeak:
+      "رمز عبور باید ۸ تا ۳۲ نویسه و شامل حروف انگلیسی بزرگ و کوچک، عدد و نماد باشد.",
 
     // خطاهای احراز هویت
     errRateLimited: "لطفاً یک دقیقه صبر کنید و دوباره تلاش کنید.",
@@ -244,7 +247,8 @@ const translations = {
     // آدرس‌ها و فیلدهای موقعیت
     addressesTitle: "آدرس‌ها",
     savedAddresses: "آدرس‌های ذخیره‌شده",
-    defaultAddressCheckoutNote: "آدرس پیش‌فرض شما به‌صورت خودکار در تسویه حساب انتخاب می‌شود.",
+    defaultAddressCheckoutNote:
+      "آدرس پیش‌فرض شما به‌صورت خودکار در تسویه حساب انتخاب می‌شود.",
     newAddress: "آدرس جدید",
     editAddress: "ویرایش آدرس",
     addressUpdatedNotify: "آدرس به‌روزرسانی شد",
@@ -307,7 +311,24 @@ const translations = {
     // علاقه‌مندی‌ها
     myWishlist: "علاقه‌مندی‌های من",
     savedItems: "آیتم‌های ذخیره‌شده",
-    emptyWishlist: "لیست علاقه‌مندی‌های شما خالی است. همین حالا محصولی اضافه کنید!",
+    emptyWishlist:
+      "لیست علاقه‌مندی‌های شما خالی است. همین حالا محصولی اضافه کنید!",
+
+    // دسته بندی
+
+    sortBy: "مرتب‌سازی",
+    sortFeatured: "منتخب",
+    sortPriceAsc: "قیمت: کم به زیاد",
+    sortPriceDesc: "قیمت: زیاد به کم",
+    sortTopRated: "بیشترین امتیاز",
+    sortDiscount: "بیشترین تخفیف",
+    allBrands: "همه برندها",
+    productsCount: "محصول",
+    noProductsFound: "محصولی پیدا نشد.",
+    previous: "قبلی",
+    next: "بعدی",
+    loadError: "بارگذاری اطلاعات ناموفق بود. دوباره تلاش کنید.",
+    retry: "تلاش مجدد",
   },
 
   en: {
@@ -455,7 +476,7 @@ const translations = {
     invalidResetLink: "This reset link is invalid or has expired.",
     backToLogin: "Back to login",
 
-        // Email verification on sign up
+    // Email verification on sign up
     verifyEmailTitle: "Verify Email",
     checkYourInbox: "Check your inbox",
     sendCodeBtn: "SEND CODE",
@@ -469,8 +490,10 @@ const translations = {
     resendIn: "Resend in",
     secondsShort: "s",
     changeEmail: "Change email",
-    passwordRulesHint: "8–32 characters, upper & lower case, a number and a symbol.",
-    passwordTooWeak: "Password needs 8–32 characters with upper & lower case, a number and a symbol.",
+    passwordRulesHint:
+      "8–32 characters, upper & lower case, a number and a symbol.",
+    passwordTooWeak:
+      "Password needs 8–32 characters with upper & lower case, a number and a symbol.",
 
     // Auth errors
     errRateLimited: "Please wait a minute before requesting another code.",
@@ -554,7 +577,8 @@ const translations = {
     // Addresses & Location Fields
     addressesTitle: "Addresses",
     savedAddresses: "Saved Addresses",
-    defaultAddressCheckoutNote: "Your default address is selected automatically at checkout.",
+    defaultAddressCheckoutNote:
+      "Your default address is selected automatically at checkout.",
     newAddress: "New Address",
     editAddress: "Edit Address",
     addressUpdatedNotify: "Address updated",
@@ -618,6 +642,22 @@ const translations = {
     myWishlist: "My Wishlist",
     savedItems: "Saved Items",
     emptyWishlist: "Your wishlist is empty. Start adding some products!",
+
+    //sort
+
+    sortBy: "Sort by",
+    sortFeatured: "Featured",
+    sortPriceAsc: "Price: low to high",
+    sortPriceDesc: "Price: high to low",
+    sortTopRated: "Top rated",
+    sortDiscount: "Biggest discount",
+    allBrands: "All brands",
+    productsCount: "products",
+    noProductsFound: "No products found.",
+    previous: "Previous",
+    next: "Next",
+    loadError: "Could not load data. Please try again.",
+    retry: "Try again",
   },
 };
 
@@ -654,7 +694,9 @@ export function LanguageProvider({ children }) {
   };
 
   return (
-    <LanguageContext.Provider value={{ lang, setLang, toggleLang, t, getCategoryLabel }}>
+    <LanguageContext.Provider
+      value={{ lang, setLang, toggleLang, t, getCategoryLabel }}
+    >
       {children}
     </LanguageContext.Provider>
   );

@@ -7,20 +7,25 @@ import {
 } from "../api/product";
 import { finalPrice } from "../utils/price";
 import useAsync from "../hooks/useAsync";
+import { useLanguage } from "../context/LanguageContext";
 import ProductCard from "./ProductCard";
-import PageLoader from "./PageLoader";
+import ProductCardSkeleton from "./ProductCardSkeleton";
 import EmptyState from "./EmptyState";
+import ErrorState from "./ErrorState";
 
 const PAGE_SIZE = 12;
+const GRID = "grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5 w-full";
+
 const SORTS = {
-  default: { label: "Featured", fn: null },
-  "price-asc": { label: "Price: low to high", fn: (a, b) => finalPrice(a) - finalPrice(b) },
-  "price-desc": { label: "Price: high to low", fn: (a, b) => finalPrice(b) - finalPrice(a) },
-  rating: { label: "Top rated", fn: (a, b) => b.rating - a.rating },
-  discount: { label: "Biggest discount", fn: (a, b) => b.discountPercentage - a.discountPercentage },
+  default: { labelKey: "sortFeatured", fn: null },
+  "price-asc": { labelKey: "sortPriceAsc", fn: (a, b) => finalPrice(a) - finalPrice(b) },
+  "price-desc": { labelKey: "sortPriceDesc", fn: (a, b) => finalPrice(b) - finalPrice(a) },
+  rating: { labelKey: "sortTopRated", fn: (a, b) => b.rating - a.rating },
+  discount: { labelKey: "sortDiscount", fn: (a, b) => b.discountPercentage - a.discountPercentage },
 };
 
-const selectClass = "border border-gray-300 rounded-full px-4 py-2 text-sm outline-0 bg-white";
+const selectClass =
+  "border border-border-main bg-card text-text-main rounded-full px-4 py-2 text-sm outline-0 cursor-pointer";
 
 const loadProducts = ({ mode, query, category }) => {
   if (mode === "sale") return getSaleProducts();
@@ -33,12 +38,13 @@ function PageButton({ children, ...props }) {
   return (
     <button
       {...props}
-      className="px-4 py-2 rounded-full border border-gray-300 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
+      className="px-4 py-2 rounded-full border border-border-main text-text-main disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
     >
       {children}
     </button>
   );
 }
+
 export default function ProductList({
   items,
   category = "",
@@ -47,11 +53,14 @@ export default function ProductList({
   showControls = true,
   compact = false,
 }) {
+  const { t, lang } = useLanguage();
+  const fmt = (n) => n.toLocaleString(lang === "fa" ? "fa" : "en");
+
   const [sort, setSort] = useState("default");
   const [brand, setBrand] = useState("");
   const [page, setPage] = useState(1);
 
-  const { data: fetched, isLoading } = useAsync(
+  const { data: fetched, isLoading, error, reload } = useAsync(
     () => (items ? Promise.resolve([]) : loadProducts({ mode, query, category })),
     [items, mode, query, category]
   );
@@ -77,18 +86,39 @@ export default function ProductList({
     setPage(1);
   };
 
-  if (!items && isLoading) return <PageLoader />;
-  if (products.length === 0) return <EmptyState message="No products found." />;
+  const goToPage = (next) => {
+    setPage(next);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  if (!items && isLoading) {
+    return (
+      <div className={GRID}>
+        {Array.from({ length: 8 }, (_, i) => (
+          <ProductCardSkeleton key={i} />
+        ))}
+      </div>
+    );
+  }
+  if (!items && error) return <ErrorState onRetry={reload} />;
+  if (products.length === 0) return <EmptyState message={t("noProductsFound")} />;
 
   return (
     <div className={`w-full ${compact ? "" : "pb-16"}`}>
       {showControls && (
         <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
-          <p className="text-sm text-gray-500">{visible.length} products</p>
+          <p className="text-sm text-text-muted">
+            {fmt(visible.length)} {t("productsCount")}
+          </p>
           <div className="flex flex-wrap gap-3">
             {brands.length > 1 && (
-              <select value={brand} onChange={changeFilter(setBrand)} className={selectClass}>
-                <option value="">All brands</option>
+              <select
+                aria-label={t("brand")}
+                value={brand}
+                onChange={changeFilter(setBrand)}
+                className={selectClass}
+              >
+                <option value="">{t("allBrands")}</option>
                 {brands.map((b) => (
                   <option key={b} value={b}>
                     {b}
@@ -96,10 +126,15 @@ export default function ProductList({
                 ))}
               </select>
             )}
-            <select value={sort} onChange={changeFilter(setSort)} className={selectClass}>
-              {Object.entries(SORTS).map(([key, { label }]) => (
+            <select
+              aria-label={t("sortBy")}
+              value={sort}
+              onChange={changeFilter(setSort)}
+              className={selectClass}
+            >
+              {Object.entries(SORTS).map(([key, { labelKey }]) => (
                 <option key={key} value={key}>
-                  {label}
+                  {t(labelKey)}
                 </option>
               ))}
             </select>
@@ -107,7 +142,7 @@ export default function ProductList({
         </div>
       )}
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5 w-full">
+      <div className={GRID}>
         {pageItems.map((p) => (
           <ProductCard key={p.id} product={p} />
         ))}
@@ -115,14 +150,14 @@ export default function ProductList({
 
       {totalPages > 1 && (
         <div className="flex justify-center items-center gap-4 mt-10 text-sm">
-          <PageButton disabled={page === 1} onClick={() => setPage((p) => p - 1)}>
-            Previous
+          <PageButton disabled={page === 1} onClick={() => goToPage(page - 1)}>
+            {t("previous")}
           </PageButton>
-          <span className="text-gray-600">
-            {page} / {totalPages}
+          <span className="text-text-muted">
+            {fmt(page)} / {fmt(totalPages)}
           </span>
-          <PageButton disabled={page === totalPages} onClick={() => setPage((p) => p + 1)}>
-            Next
+          <PageButton disabled={page === totalPages} onClick={() => goToPage(page + 1)}>
+            {t("next")}
           </PageButton>
         </div>
       )}
