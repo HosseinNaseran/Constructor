@@ -10,9 +10,11 @@ import ConnectedServicesContent from "../../components/modal/ConnectedServicesCo
 import ChangePasswordContent from "../../components/modal/ChangePasswordContent";
 import DeleteAccount from "../../components/modal/DeleteAccount";
 import { useAuth } from "../../context/authContext";
+import { useLanguage } from "../../context/LanguageContext";
 
 export default function Privacy() {
   const { logout, deleteAccount } = useAuth();
+  const { t } = useLanguage();
 
   const [activeModal, setActiveModal] = useState(null);
   const [isLoggingOut, setIsLoggingOut] = useState(false);
@@ -25,7 +27,7 @@ export default function Privacy() {
     setActiveModal(null);
     setDeleteError("");
   };
-  
+
   const guardedClose = () => {
     if (!isBusy) closeModal();
   };
@@ -33,7 +35,7 @@ export default function Privacy() {
   const handleLogout = async () => {
     setIsLoggingOut(true);
     try {
-      await logout(); 
+      await logout();
       closeModal();
     } catch (err) {
       alert(err.message);
@@ -49,57 +51,77 @@ export default function Privacy() {
       await deleteAccount();
       closeModal();
     } catch (err) {
-      setDeleteError(err.message || "Something went wrong.");
+      setDeleteError(err.message || t("somethingWentWrong"));
     } finally {
       setIsDeleting(false);
     }
   };
 
   return (
-    <div className="w-full flex flex-col items-center">
-      <h1 className="text-2xl text-gray-600 font-bold mt-7">Privacy</h1>
+    <div className="w-full flex flex-col items-center bg-surface text-text-main">
+      <h1 className="text-2xl text-text-main font-bold mt-7">{t("privacyTitle")}</h1>
 
-      <Section title="Password Management">
+      <Section title={t("passwordManagement")}>
         <Div
-          title="Password"
+          title={t("password")}
           para="******"
           Icon={<BsKey className="w-5 h-5" />}
           onClick={() => setActiveModal("password")}
         />
       </Section>
 
-      <Section title="Privacy">
+      <Section title={t("privacyTitle")}>
         <Div
-          title="Connected Services"
-          para="Services connected to your account"
+          title={t("connectedServices")}
+          para={t("connectedServicesDesc")}
           Icon={<Link2Icon className="w-5 h-5" />}
           onClick={() => setActiveModal("services")}
         />
         <Div
-          title="Logout"
+          title={t("logout")}
           Icon={<RxExit className="w-5 h-5" />}
           onClick={() => setActiveModal("logout")}
         />
         <Div
-          title="Delete Account"
+          title={t("deleteAccount")}
           Icon={<Trash2 className="w-5 h-5" />}
           onClick={() => setActiveModal("delete")}
         />
       </Section>
 
-      <Modal isOpen={activeModal === "password"} onClose={closeModal} title="Change Password">
+      <Modal
+        isOpen={activeModal === "password"}
+        onClose={closeModal}
+        title={t("changePassword")}
+      >
         <ChangePasswordContent onClose={closeModal} />
       </Modal>
 
-      <Modal isOpen={activeModal === "services"} onClose={closeModal} title="Connected Services">
+      <Modal
+        isOpen={activeModal === "services"}
+        onClose={closeModal}
+        title={t("connectedServices")}
+      >
         <ConnectedServicesContent />
       </Modal>
 
-      <Modal isOpen={activeModal === "logout"} onClose={guardedClose} title="Logout">
-        <LogoutContent onCancel={closeModal} onConfirm={handleLogout} isLoading={isLoggingOut} />
+      <Modal
+        isOpen={activeModal === "logout"}
+        onClose={guardedClose}
+        title={t("logout")}
+      >
+        <LogoutContent
+          onCancel={closeModal}
+          onConfirm={handleLogout}
+          isLoading={isLoggingOut}
+        />
       </Modal>
 
-      <Modal isOpen={activeModal === "delete"} onClose={guardedClose} title="Delete Account">
+      <Modal
+        isOpen={activeModal === "delete"}
+        onClose={guardedClose}
+        title={t("deleteAccount")}
+      >
         <DeleteAccount
           onCancel={closeModal}
           onConfirm={handleDelete}

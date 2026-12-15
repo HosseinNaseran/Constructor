@@ -1,24 +1,31 @@
 import { useParams } from "react-router-dom";
 import ProductList from "../components/ProductList";
+import { useLanguage } from "../context/LanguageContext";
 
 export default function ProductsCatalog({ mode = "" }) {
   const { category, query } = useParams();
+  const { t } = useLanguage();
 
   const title =
     mode === "sale"
-      ? "Sale"
+      ? t("sale")
       : mode === "new"
-        ? "New Arrivals"
+        ? t("newArrivals")
         : query
-          ? `Results for “${query}”`
+          ? `${t("resultsFor")} “${query}”`
           : category
             ? category.replace(/-/g, " ")
-            : "All Products";
+            : t("allProducts");
 
   return (
-    <div className="w-full max-w-[1300px] mx-auto px-5 pt-28">
-      <h1 className="text-2xl font-bold text-gray-700 capitalize mb-6">{title}</h1>
-      <ProductList category={category || ""} query={query || ""} mode={mode} />
+    <div className="w-full max-w-[1300px] mx-auto px-5 pt-28 bg-surface text-text-main">
+      <h1 className="text-2xl font-bold capitalize mb-6">{title}</h1>
+      <ProductList
+        key={`${mode}|${category || ""}|${query || ""}`}
+        category={category || ""}
+        query={query || ""}
+        mode={mode}
+      />
     </div>
   );
 }

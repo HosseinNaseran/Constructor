@@ -1,21 +1,77 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --surface: #ffffff;
+  --card: #ffffff;
+  --subtle: #f3f4f6;
+  --border-main: #d1d5db;
+  --text-main: #111827;
+  --text-muted: #4b5563;
+  --ghost-text: #f3f4f6;
+}
+
+.dark {
+  --surface: #0b1120;
+  --card: #111827;
+  --subtle: #1f2937;
+  --border-main: #374151;
+  --text-main: #f9fafb;
+  --text-muted: #9ca3af;
+  --ghost-text: #1f2937;
+}
+
+@theme {
+  --color-brand: #FF5C35;
+  --color-brand-dark: #E04A26;
+  --color-brand-soft: #FFF0EB;
+
+  --color-surface: var(--surface);
+  --color-card: var(--card);
+  --color-subtle: var(--subtle);
+  --color-border-main: var(--border-main);
+  --color-text-main: var(--text-main);
+  --color-text-muted: var(--text-muted);
+  --color-ghost-text: var(--ghost-text);
+}
+
 html, body {
   overflow-x: hidden;
   width: 100%;
   margin: 0;
   padding: 0;
   scrollbar-gutter: stable;
+  background-color: var(--surface);
+  color: var(--text-main);
 }
+
 .product-card:nth-child(-n+4) {
-    @apply bg-black text-white overflow-hidden;
+  @apply bg-black text-white overflow-hidden;
 }
 
 .product-card:nth-child(-n+4)::after {
-    content: "";
-    @apply absolute top-0 z-0 w-full h-30 bg-gradient-to-br from-amber-600 via-amber-500 to-amber-400 text-white text-xs font-bold px-3 py-1 rounded-b-full ;
+  content: "";
+  @apply absolute top-0 z-0 w-full h-30 bg-gradient-to-br from-amber-600 via-amber-500 to-amber-400 text-white text-xs font-bold px-3 py-1 rounded-b-full;
 }
+
 .product-card:nth-child(3)::after {
- content: "";
- @apply bg-gradient-to-br from-purple-600 via-blue-500 to-indigo-400
+  content: "";
+  @apply bg-gradient-to-br from-purple-600 via-blue-500 to-indigo-400;
+}
+@keyframes langFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+    filter: blur(2px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+.lang-animate {
+  animation: langFadeIn 0.35s ease-out;
 }

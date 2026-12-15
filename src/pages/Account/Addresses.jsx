@@ -7,11 +7,21 @@ import Spinner from "../../components/Spinner";
 import { LocationFields } from "../../constants";
 import { addressService } from "../../services/accountService";
 import { useToast } from "../../context/ToastContext";
+import { useLanguage } from "../../context/LanguageContext";
 
-const EMPTY = { title: "", receiver: "", country: "", state: "", city: "", postalCode: "", address: "" };
+const EMPTY = {
+  title: "",
+  receiver: "",
+  country: "",
+  state: "",
+  city: "",
+  postalCode: "",
+  address: "",
+};
 
 export default function Addresses() {
   const { notify } = useToast();
+  const { t } = useLanguage();
   const [addresses, setAddresses] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [showForm, setShowForm] = useState(false);
@@ -59,7 +69,8 @@ export default function Addresses() {
     setFormData(EMPTY);
   };
 
-  const handleChange = (e) => setFormData((f) => ({ ...f, [e.target.name]: e.target.value }));
+  const handleChange = (e) =>
+    setFormData((f) => ({ ...f, [e.target.name]: e.target.value }));
 
   const handleSave = async (e) => {
     e.preventDefault();
@@ -67,7 +78,7 @@ export default function Addresses() {
     try {
       if (editingId) await addressService.update(editingId, formData);
       else await addressService.create(formData, addresses.length === 0);
-      notify(editingId ? "Address updated" : "Address saved");
+      notify(editingId ? t("addressUpdatedNotify") : t("addressSavedNotify"));
       closeForm();
       await load();
     } catch (err) {
@@ -78,7 +89,7 @@ export default function Addresses() {
   };
 
   const handleRemove = async (id) => {
-    if (!window.confirm("Remove this address?")) return;
+    if (!window.confirm(t("removeAddressConfirm"))) return;
     try {
       const target = addresses.find((a) => a.id === id);
       await addressService.remove(id);
@@ -100,19 +111,19 @@ export default function Addresses() {
   };
 
   return (
-    <div className="w-full flex flex-col items-center">
-      <h1 className="text-2xl text-gray-600 font-bold mt-7">Addresses</h1>
+    <div className="w-full flex flex-col items-center bg-surface text-text-main">
+      <h1 className="text-2xl text-text-main font-bold mt-7">{t("addressesTitle")}</h1>
 
-      <Section title="Saved Addresses">
-        <p className="text-sm text-gray-500 mb-6">
-          Your default address is selected automatically at checkout.
+      <Section title={t("savedAddresses")}>
+        <p className="text-sm text-text-muted mb-6">
+          {t("defaultAddressCheckoutNote")}
         </p>
 
         <button
           onClick={openNew}
           className="px-4 py-2.5 border border-blue-600 text-blue-600 rounded-full hover:bg-blue-600 duration-300 hover:text-white cursor-pointer text-sm font-medium"
         >
-          + New Address
+          + {t("newAddress")}
         </button>
 
         {isLoading ? (
@@ -120,7 +131,7 @@ export default function Addresses() {
             <Spinner size={28} />
           </div>
         ) : addresses.length === 0 ? (
-          <p className="text-gray-400 text-sm mt-6">No address saved yet.</p>
+          <p className="text-text-muted text-sm mt-6">{t("noSavedAddress")}</p>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mt-6">
             {addresses.map((address) => (
@@ -137,11 +148,14 @@ export default function Addresses() {
       </Section>
 
       {showForm && (
-        <Section title={editingId ? "Edit Address" : "New Address"}>
+        <Section title={editingId ? t("editAddress") : t("newAddress")}>
           <form onSubmit={handleSave}>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-7">
               {LocationFields.map((field) => (
-                <div key={field.id} className={field.colSpan === 2 ? "md:col-span-2" : ""}>
+                <div
+                  key={field.id}
+                  className={field.colSpan === 2 ? "md:col-span-2" : ""}
+                >
                   <Input
                     id={field.id}
                     name={field.id}
@@ -161,18 +175,18 @@ export default function Addresses() {
               <LoadingButton
                 type="submit"
                 isLoading={isSaving}
-                loadingText="Saving..."
+                loadingText={t("saving")}
                 className="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-6 rounded-full transition-all duration-300 shadow-lg cursor-pointer"
               >
-                Save
+                {t("save")}
               </LoadingButton>
               <button
                 type="button"
                 onClick={closeForm}
                 disabled={isSaving}
-                className="bg-gray-200 hover:bg-gray-300 text-gray-700 font-semibold py-2 px-6 rounded-full transition-all duration-300 cursor-pointer"
+                className="bg-subtle hover:opacity-80 text-text-main border border-border-main font-semibold py-2 px-6 rounded-full transition-all duration-300 cursor-pointer"
               >
-                Cancel
+                {t("cancel")}
               </button>
             </div>
           </form>

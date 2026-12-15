@@ -1,13 +1,16 @@
 import { useState } from "react";
 import { IoIosArrowDown } from "react-icons/io";
 import { MdPerson, MdShoppingCart } from "react-icons/md";
-import { RxHamburgerMenu, RxMagnifyingGlass } from "react-icons/rx";
+import { RxMagnifyingGlass } from "react-icons/rx";
 import { Link, useNavigate } from "react-router-dom";
 import Brand from "./Brand";
 import NavItem from "./NavItem";
 import { useCart } from "../context/CartContext";
 import { useAuth } from "../context/authContext";
+import { useLanguage } from "../context/LanguageContext";
 import { techCategories } from "../constants";
+import { ThemeToggle } from "./ThemeToggle";
+import { LanguageToggle } from "./LanguageToggle";
 
 const SELLERS = ["Apple", "Samsung", "Asus", "Lenovo", "Dell"];
 
@@ -15,15 +18,15 @@ function DropdownMenu({ label, children }) {
   return (
     <li className="relative group">
       <span className="flex items-center gap-2 cursor-pointer py-2">
-        {label} <IoIosArrowDown className="text-gray-400 text-lg" />
+        {label} <IoIosArrowDown className="text-text-muted text-lg" />
       </span>
 
       <div
-        className="absolute left-0 top-full z-50 pt-2 invisible opacity-0 translate-y-2 transition-all duration-300
+        className="absolute start-0 top-full z-50 pt-2 invisible opacity-0 translate-y-2 transition-all duration-300
           group-hover:visible group-hover:opacity-100 group-hover:translate-y-0
           group-focus-within:visible group-focus-within:opacity-100 group-focus-within:translate-y-0"
       >
-        <ul className="bg-white shadow-lg p-2 rounded min-w-[150px]">
+        <ul className="bg-card shadow-lg p-2 rounded min-w-[150px] border border-border-main">
           {children}
         </ul>
       </div>
@@ -31,12 +34,104 @@ function DropdownMenu({ label, children }) {
   );
 }
 
-export default function Navbar({ onToggle }) {
+function HamburgerButton({ isOpen, onClick }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-label="Toggle Menu"
+      aria-expanded={isOpen}
+      className="w-9 h-9 flex items-center justify-center cursor-pointer rounded-lg hover:bg-subtle text-text-main transition-colors"
+    >
+      <svg
+        width="22"
+        height="22"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        className="overflow-visible"
+      >
+        <line
+          x1="4"
+          y1="6"
+          x2="20"
+          y2="6"
+          className="origin-center transition-all duration-200 ease-in-out"
+          style={{
+            transform: isOpen ? "translateY(6px) scaleX(0)" : "translateY(0) scaleX(1)",
+            opacity: isOpen ? 0 : 1,
+          }}
+        />
+        <line
+          x1="4"
+          y1="12"
+          x2="20"
+          y2="12"
+          className="origin-center transition-all duration-150 ease-in-out"
+          style={{
+            transform: isOpen ? "scaleX(0)" : "scaleX(1)",
+            opacity: isOpen ? 0 : 1,
+          }}
+        />
+        <line
+          x1="4"
+          y1="18"
+          x2="20"
+          y2="18"
+          className="origin-center transition-all duration-200 ease-in-out"
+          style={{
+            transform: isOpen ? "translateY(-6px) scaleX(0)" : "translateY(0) scaleX(1)",
+            opacity: isOpen ? 0 : 1,
+          }}
+        />
+        <line
+          x1="5"
+          y1="12"
+          x2="19"
+          y2="12"
+          className="origin-center transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+          style={{
+            transform: isOpen ? "rotate(45deg) scaleX(1)" : "rotate(0deg) scaleX(0)",
+            opacity: isOpen ? 1 : 0,
+            transitionDelay: isOpen ? "100ms" : "0ms",
+          }}
+        />
+        <line
+          x1="5"
+          y1="12"
+          x2="19"
+          y2="12"
+          className="origin-center transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+          style={{
+            transform: isOpen ? "rotate(-45deg) scaleX(1)" : "rotate(0deg) scaleX(0)",
+            opacity: isOpen ? 1 : 0,
+            transitionDelay: isOpen ? "100ms" : "0ms",
+          }}
+        />
+      </svg>
+    </button>
+  );
+}
+
+export default function Navbar({ onToggle, isOpen: externalOpen }) {
   const { cartCount } = useCart();
   const { user } = useAuth();
+  const { t } = useLanguage();
   const [searchTerm, setSearchTerm] = useState("");
   const [showSearch, setShowSearch] = useState(false);
+  const [internalOpen, setInternalOpen] = useState(false);
   const navigate = useNavigate();
+
+  const isMenuOpen = externalOpen !== undefined ? externalOpen : internalOpen;
+
+  const handleMenuToggle = () => {
+    if (externalOpen === undefined) {
+      setInternalOpen((prev) => !prev);
+    }
+    onToggle?.();
+  };
 
   const handleSearch = (e) => {
     e.preventDefault();
@@ -48,11 +143,9 @@ export default function Navbar({ onToggle }) {
   };
 
   return (
-    <nav className="fixed top-0 inset-x-0 z-[60] h-20 bg-white border-b border-gray-300 px-4 md:px-8 xl:px-14 flex items-center justify-between gap-4 text-gray-600 font-medium whitespace-nowrap">
+    <nav className="fixed top-0 inset-x-0 z-[60] h-20 bg-card border-b border-border-main px-4 md:px-8 xl:px-14 flex items-center justify-between gap-4 text-text-muted font-medium whitespace-nowrap">
       <div className="flex items-center gap-4 shrink-0">
-        <button onClick={onToggle} aria-label="Toggle Menu">
-          <RxHamburgerMenu className="text-gray-400 text-2xl" />
-        </button>
+        <HamburgerButton isOpen={isMenuOpen} onClick={handleMenuToggle} />
         <Brand />
       </div>
 
@@ -70,25 +163,25 @@ export default function Navbar({ onToggle }) {
         <li>
           <Link
             to="/sale"
-            className="text-[#FF5C35] hover:opacity-80 transition-opacity"
+            className="text-brand hover:opacity-80 transition-opacity"
           >
-            Sale
+            {t("sale")}
           </Link>
         </li>
         <li>
           <Link
             to="/new-arrivals"
-            className="hover:text-[#FF5C35] transition-colors"
+            className="hover:text-brand transition-colors"
           >
-            New Arrivals
+            {t("newArrivals")}
           </Link>
         </li>
         <li className="hidden xl:block">
           <Link
             to="/support"
-            className="hover:text-[#FF5C35] transition-colors"
+            className="hover:text-brand transition-colors"
           >
-            Customer Service
+            {t("customerService")}
           </Link>
         </li>
       </ul>
@@ -96,13 +189,13 @@ export default function Navbar({ onToggle }) {
       <div className="flex items-center gap-4 md:gap-6 shrink-0">
         <form
           onSubmit={handleSearch}
-          className="hidden xl:flex items-center gap-2 px-4 py-1.5 border border-gray-200 rounded-full focus-within:border-gray-400 transition-colors"
+          className="hidden xl:flex items-center gap-2 px-4 py-1.5 rounded-full focus-within:border-text-muted transition-colors"
         >
-          <RxMagnifyingGlass className="text-gray-400 text-xl" />
+          <RxMagnifyingGlass className="text-text-muted text-xl" />
           <input
             type="search"
-            placeholder="Search goods..."
-            className="outline-0 text-sm w-40"
+            placeholder={t("searchPlaceholder")}
+            className="outline-0 text-sm w-40 bg-transparent text-text-main"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
           />
@@ -113,27 +206,31 @@ export default function Navbar({ onToggle }) {
           aria-label="Search"
           className="xl:hidden"
         >
-          <RxMagnifyingGlass className="text-2xl text-gray-500" />
+          <RxMagnifyingGlass className="text-2xl text-text-muted" />
         </button>
+
+        <LanguageToggle />
+
+        <ThemeToggle />
 
         <Link
           to={user ? "/account" : "/login"}
-          aria-label={user ? "Account" : "Login"}
-          className="flex items-center gap-2 hover:text-[#FF5C35] transition-colors"
+          aria-label={user ? t("account") : t("login")}
+          className="flex items-center gap-2 hover:text-brand transition-colors"
         >
-          <MdPerson className="text-gray-400 text-2xl" />
-          <span className="hidden sm:inline">{user ? "Account" : "Login"}</span>
+          <MdPerson className="text-text-muted text-2xl" />
+          <span className="hidden sm:inline">{user ? t("account") : t("login")}</span>
         </Link>
 
         <Link
           to="/Bag"
-          aria-label="Bag"
-          className="relative flex items-center gap-2 hover:text-[#FF5C35] transition-colors"
+          aria-label={t("bag")}
+          className="relative flex items-center gap-2 hover:text-brand transition-colors"
         >
-          <MdShoppingCart className="text-gray-400 text-2xl" />
-          <span className="hidden sm:inline">Bag</span>
+          <MdShoppingCart className="text-text-muted text-2xl" />
+          <span className="hidden sm:inline">{t("bag")}</span>
           {cartCount > 0 && (
-            <span className="absolute -top-2 -right-3 sm:-right-4 bg-[#FF5C35] text-white text-[10px] font-bold w-5 h-5 flex items-center justify-center rounded-full shadow-sm">
+            <span className="absolute -top-2 -end-3 sm:-end-4 bg-brand text-white text-[10px] font-bold w-5 h-5 flex items-center justify-center rounded-full shadow-sm">
               {cartCount}
             </span>
           )}
@@ -143,14 +240,14 @@ export default function Navbar({ onToggle }) {
       {showSearch && (
         <form
           onSubmit={handleSearch}
-          className="xl:hidden absolute top-full inset-x-0 bg-white border-b border-gray-200 px-4 py-3 flex items-center gap-3 shadow-md"
+          className="xl:hidden absolute top-full inset-x-0 bg-card border-b border-border-main px-4 py-3 flex items-center gap-3 shadow-md"
         >
-          <RxMagnifyingGlass className="text-gray-400 text-xl shrink-0" />
+          <RxMagnifyingGlass className="text-text-muted text-xl shrink-0" />
           <input
             autoFocus
             type="search"
-            placeholder="Search goods..."
-            className="outline-0 text-sm w-full"
+            placeholder={t("searchPlaceholder")}
+            className="outline-0 text-sm w-full bg-transparent text-text-main"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
           />

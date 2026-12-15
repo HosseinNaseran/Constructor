@@ -11,6 +11,7 @@ import { supabase } from "../../services/supabaseClient";
 import { addressService, profileService } from "../../services/accountService";
 import { useAuth } from "../../context/authContext";
 import { useToast } from "../../context/ToastContext";
+import { useLanguage } from "../../context/LanguageContext";
 
 const PROFILE_KEYS = [
   "first_name", "last_name", "phone", "nickname", "about",
@@ -33,6 +34,7 @@ const DEFAULTS = {
 export default function Account() {
   const { user } = useAuth();
   const { notify } = useToast();
+  const { t } = useLanguage();
   const userId = user?.id;
 
   const [form, setForm] = useState(DEFAULTS);
@@ -54,7 +56,7 @@ export default function Account() {
       ]);
       if (ignore) return;
 
-      if (error) notify("Could not load your profile.", "error");
+      if (error) notify(t("profileLoadError"), "error");
       else if (data) {
         const saved = {};
         PROFILE_KEYS.forEach((k) => {
@@ -74,7 +76,7 @@ export default function Account() {
     return () => {
       ignore = true;
     };
-  }, [userId, notify]);
+  }, [userId, notify, t]);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -94,9 +96,9 @@ export default function Account() {
       });
       const { error } = await supabase.from("profiles").upsert(payload);
       if (error) throw error;
-      notify("Profile saved successfully.");
+      notify(t("profileSavedSuccess"));
     } catch {
-      notify("Could not save your profile.", "error");
+      notify(t("profileSaveError"), "error");
     } finally {
       setIsSaving(false);
     }
@@ -106,13 +108,13 @@ export default function Account() {
     const file = e.target.files[0];
     e.target.value = "";
     if (!file) return;
-    if (!file.type.startsWith("image/")) return notify("Please choose an image file.", "error");
-    if (file.size > 2 * 1024 * 1024) return notify("Image must be under 2 MB.", "error");
+    if (!file.type.startsWith("image/")) return notify(t("chooseImageError"), "error");
+    if (file.size > 2 * 1024 * 1024) return notify(t("imageSizeError"), "error");
 
     setIsUploading(true);
     try {
       setPreview(await profileService.uploadAvatar(userId, file));
-      notify("Photo updated.");
+      notify(t("photoUpdatedSuccess"));
     } catch (err) {
       notify(err.message, "error");
     } finally {
@@ -131,26 +133,26 @@ export default function Account() {
   }
 
   return (
-    <div className="w-full flex flex-col items-center">
-      <h1 className="text-2xl text-gray-600 font-bold mt-7">Account</h1>
+    <div className="w-full flex flex-col items-center bg-surface text-text-main">
+      <h1 className="text-2xl text-text-main font-bold mt-7">{t("account")}</h1>
 
-      <Section title="Account Profile">
+      <Section title={t("accountProfile")}>
         <div className="mb-6 md:mb-10">
           <div className="flex flex-col md:flex-row gap-6 md:gap-10 items-center">
-            <div className="relative flex justify-center">
+            <div className="relative flex justify-center shrink-0">
               <img
                 src={preview}
                 alt="User"
-                className="w-28 h-28 md:w-40 md:h-40 object-cover rounded-full border-4 border-gray-50 shadow-sm"
+                className="w-28 h-28 md:w-40 md:h-40 object-cover rounded-full border-4 border-subtle shadow-sm"
               />
-              <div className="absolute -bottom-2 bg-black rounded-full py-1.5 px-3 text-white text-[10px] md:text-[12px] shadow-md">
+              <div className="absolute -bottom-2 bg-card border border-border-main rounded-full py-1.5 px-3 text-text-main text-[10px] md:text-[12px] shadow-md">
                 <button
                   type="button"
                   onClick={() => uploadRef.current.click()}
                   disabled={isUploading}
                   className="cursor-pointer font-bold disabled:opacity-60"
                 >
-                  {isUploading ? "Uploading..." : "Change"}
+                  {isUploading ? t("uploading") : t("changePhoto")}
                 </button>
                 <input
                   type="file"
@@ -163,11 +165,11 @@ export default function Account() {
             </div>
 
             <div className="flex gap-2 flex-col w-full">
-              <h2 className="text-sm md:text-base text-gray-600 font-medium">About me</h2>
+              <h2 className="text-sm md:text-base text-text-muted font-medium">{t("aboutMe")}</h2>
               <textarea
-                className="w-full max-h-40 border-gray-200 border rounded-xl md:rounded-2xl outline-0 p-3 md:p-4 text-sm focus:border-blue-400 transition-colors bg-gray-50 focus:bg-white"
+                className="w-full max-h-40 border-border-main border rounded-xl md:rounded-2xl outline-0 p-3 md:p-4 text-sm text-text-main placeholder:text-text-muted/70 focus:border-blue-400 transition-colors bg-subtle focus:bg-card"
                 name="about"
-                placeholder="Write something about yourself..."
+                placeholder={t("aboutPlaceholder")}
                 value={form.about}
                 onChange={handleChange}
               />
@@ -180,7 +182,7 @@ export default function Account() {
             <Input
               key={field.id}
               id={field.id}
-              label={field.label}
+              label={t(field.id) !== field.id ? t(field.id) : field.label}
               type={field.type}
               placeholder={field.placeholder}
               value={field.id === "email" ? (user?.email ?? "") : form[field.id]}
@@ -191,13 +193,13 @@ export default function Account() {
         </div>
       </Section>
 
-      <Section title="Attributes">
+      <Section title={t("attributes")}>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-7">
           {AtributesFeilds.map((field) => {
             if (field.type === "group") {
               return (
                 <div key={field.id} className="flex flex-col gap-2 col-span-2">
-                  <label className="text-gray-600 font-medium">{field.label}</label>
+                  <label className="text-text-muted font-medium">{field.label}</label>
                   <div className="flex gap-3">
                     {field.fields.map((sub) => (
                       <div key={sub.id} className="flex-1">
@@ -233,33 +235,34 @@ export default function Account() {
         </div>
       </Section>
 
-      <Section title="Default Address">
+      <Section title={t("defaultAddress")}>
         {defaultAddress ? (
-          <div className="border border-gray-200 rounded-2xl p-5">
+          <div className="border border-border-main bg-card rounded-2xl p-5">
             <div className="flex items-center gap-2 mb-3">
               <FiHome className="text-blue-600" />
-              <h3 className="font-semibold text-gray-800">{defaultAddress.title}</h3>
-              <span className="bg-green-100 text-green-700 text-[10px] font-bold px-2 py-0.5 rounded-full">
-                DEFAULT
+              <h3 className="font-semibold text-text-main">{defaultAddress.title}</h3>
+              <span className="bg-green-100 dark:bg-green-950/60 text-green-700 dark:text-green-400 text-[10px] font-bold px-2 py-0.5 rounded-full">
+                {t("defaultBadge")}
               </span>
             </div>
-            <p className="text-sm text-gray-500">{defaultAddress.receiver}</p>
-            <p className="text-sm text-gray-500 whitespace-pre-line">{defaultAddress.address}</p>
-            <p className="text-sm text-gray-500">
+            <p className="text-sm text-text-muted">{defaultAddress.receiver}</p>
+            <p className="text-sm text-text-muted whitespace-pre-line">{defaultAddress.address}</p>
+            <p className="text-sm text-text-muted">
               {[defaultAddress.city, defaultAddress.state, defaultAddress.postalCode].filter(Boolean).join(", ")}
             </p>
             <Link
               to="/account/addresses"
-              className="inline-block mt-4 text-sm text-blue-600 hover:text-blue-800 font-medium"
+              className="inline-flex items-center gap-1 mt-4 text-sm text-blue-600 hover:underline font-medium"
             >
-              Manage Addresses →
+              <span>{t("manageAddresses")}</span>
+              <span className="rtl:rotate-180">→</span>
             </Link>
           </div>
         ) : (
-          <div className="text-sm text-gray-400">
-            No address saved yet.{" "}
+          <div className="text-sm text-text-muted">
+            {t("noSavedAddress")}{" "}
             <Link to="/account/addresses" className="text-blue-600 hover:underline">
-              Add one
+              {t("addOne")}
             </Link>
           </div>
         )}
@@ -269,10 +272,10 @@ export default function Account() {
         <LoadingButton
           onClick={handleSave}
           isLoading={isSaving}
-          loadingText="Saving..."
+          loadingText={t("saving")}
           className="w-full sm:w-48 bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 rounded-full shadow-lg cursor-pointer"
         >
-          Save Changes
+          {t("saveChanges")}
         </LoadingButton>
       </div>
     </div>
