@@ -1,4 +1,4 @@
-import "./App.css";
+import "./index.css";
 import Footer from "./components/Footer";
 import Navbar from "./components/Navbar";
 import Sidebar from "./components/Sidebar";
@@ -74,15 +74,17 @@ function App() {
                       path="/search/:query"
                       element={<ProductsCatalog />}
                     />
-                    <Route path="/login" element={<NeumorphicAuthCard />} />
                     <Route path="/support" element={<Support />} />
+                    <Route path="/info/:slug" element={<InfoPage />} />
+                    <Route path="/login" element={<NeumorphicAuthCard />} />
+                    <Route path="/reset-password" element={<ResetPassword />} />
+
                     <Route element={<ProtectedRoute />}>
                       <Route path="/account" element={<AccountLayout />}>
                         <Route index element={<Account />} />
                         <Route path="orders" element={<Orders />} />
                         <Route path="privacy" element={<Privacy />} />
                         <Route path="addresses" element={<Addresses />} />
-                        <Route path="payment" element={<Payment />} />
                         <Route
                           path="notifications"
                           element={<Notifications />}
@@ -90,14 +92,9 @@ function App() {
                         <Route path="wishlist" element={<Wishlist />} />
                       </Route>
                       <Route path="/checkout" element={<Checkout />} />
-
-                      <Route
-                        path="/reset-password"
-                        element={<ResetPassword />}
-                      />
-                      <Route path="/info/:slug" element={<InfoPage />} />
-                      <Route path="/Bag" element={<Bag />} />
+                      <Route path="/bag" element={<Bag />} />
                     </Route>
+
                     <Route path="*" element={<NotFound />} />
                   </Routes>
                 </div>
