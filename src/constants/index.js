@@ -10,19 +10,19 @@ import {
   FiSmartphone,
 } from "react-icons/fi";
 import { LiaTabletSolid } from "react-icons/lia";
-import AdAirpod from "../assets/ad-Airpod.jpg";
-import AdIpad from "../assets/ad-ipad.jpg";
-import AdGoogle from "../assets/ad-google.jpg";
-import AdSamsung from "../assets/ad-samsung.jpg";
-import AdStadia from "../assets/ad-stadia.jpg";
-import ProDisplayXDR from "../assets/ProDisplayXDR.png";
-import ProDisplayXDRCase from "../assets/ProDisplayXDRCase.png";
-import GamepadXboxOneX from "../assets/GamepadXboxOneX.png";
-import IpadPro11 from "../assets/IpadPro11.png";
-import Galaxys10 from "../assets/Galaxys10.png";
-import SamsungQled4K from "../assets/SamsungQled4K.jpg";
-import PortableSpeaker from "../assets/PortableSpeaker.jpg";
-import MicrosoftSurfaceStudio from "../assets/MicrosoftSurfaceStudio.jpg";
+import AdAirpod from "../assets/ad-Airpod.webp";
+import AdIpad from "../assets/ad-ipad.webp";
+import AdGoogle from "../assets/ad-google.webp";
+import AdSamsung from "../assets/ad-samsung.webp";
+import AdStadia from "../assets/ad-stadia.webp";
+import ProDisplayXDR from "../assets/ProDisplayXDR.webp";
+import ProDisplayXDRCase from "../assets/ProDisplayXDRCase.webp";
+import GamepadXboxOneX from "../assets/GamepadXboxOneX.webp";
+import IpadPro11 from "../assets/IpadPro11.webp";
+import Galaxys10 from "../assets/Galaxys10.webp";
+import SamsungQled4K from "../assets/SamsungQled4K.webp";
+import PortableSpeaker from "../assets/PortableSpeaker.webp";
+import MicrosoftSurfaceStudio from "../assets/MicrosoftSurfaceStudio.webp";
 
 export const brandName = "Constructor";
 

@@ -11,6 +11,8 @@ export default function ProductGallery({ images }) {
         <img 
           src={selectedImage} 
           alt="Product" 
+          fetchPriority="high" 
+          decoding="async"
           className="max-w-full max-h-full object-contain drop-shadow-xl" 
         />
       </div>
@@ -28,7 +30,7 @@ export default function ProductGallery({ images }) {
               }
             `}
           >
-            <img src={img} alt={`thumb-${index}`} className="max-w-full max-h-full object-contain" />
+            <img src={img} alt={`thumb-${index}`} loading="lazy" decoding="async" className="max-w-full max-h-full object-contain" />
           </button>
         ))}
       </div>
