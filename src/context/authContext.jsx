@@ -25,19 +25,9 @@ export function AuthProvider({ children }) {
     return () => subscription.unsubscribe();
   }, []);
 
-  const value = {
-    user,
-    isLoading,
-    login: authService.login,
-    signUp: authService.signUp,
-    logout: authService.logout,
-    changePassword: authService.changePassword,
-    deleteAccount: authService.deleteAccount,
-    requestPasswordReset: authService.requestPasswordReset,
-    resetPassword: authService.resetPassword,
-  };
-
-  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
+  return (
+    <AuthContext.Provider value={{ user, isLoading, ...authService }}>{children}</AuthContext.Provider>
+  );
 }
 
 export const useAuth = () => useContext(AuthContext);
