@@ -1,27 +1,25 @@
 import { useState } from "react";
-import { FiCheck, FiX } from "react-icons/fi";
 import Input from "../Input";
 import LoadingButton from "../LoadingButton";
+import PasswordRules from "../PasswordRules";
 import { useAuth } from "../../context/authContext";
+import { isStrongPassword } from "../../utils/password";
+
+const FIELDS = [
+  { id: "current", label: "Current Password *", placeholder: "Enter current password", autoComplete: "current-password" },
+  { id: "next", label: "New Password *", placeholder: "Enter new password", autoComplete: "new-password" },
+  { id: "confirm", label: "Confirm Password *", placeholder: "Confirm new password", autoComplete: "new-password" },
+];
 
 export default function ChangePassword({ onClose }) {
   const { user, changePassword } = useAuth();
-
-  const [currentPassword, setCurrentPassword] = useState("");
-  const [newPassword, setNewPassword] = useState("");
-  const [confirmPassword, setConfirmPassword] = useState("");
+  const [form, setForm] = useState({ current: "", next: "", confirm: "" });
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState(false);
 
-  const hasMinLength = newPassword.length >= 8;
-  const hasMaxLength = newPassword.length <= 32;
-  const hasUpperLower = /[a-z]/.test(newPassword) && /[A-Z]/.test(newPassword);
-  const hasSymbol = /[!@#$%^&*(),.?":{}|<>]/.test(newPassword);
-  const hasNumber = /\d/.test(newPassword);
-
-  const allValid = hasMinLength && hasMaxLength && hasUpperLower && hasSymbol && hasNumber;
-  const canSubmit = allValid && newPassword === confirmPassword && currentPassword.length > 0;
+  const canSubmit =
+    form.current.length > 0 && isStrongPassword(form.next) && form.next === form.confirm;
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -30,7 +28,7 @@ export default function ChangePassword({ onClose }) {
     setError("");
     setIsLoading(true);
     try {
-      await changePassword(user.email, currentPassword, newPassword);
+      await changePassword(user.email, form.current, form.next);
       setSuccess(true);
       setTimeout(onClose, 1200);
     } catch (err) {
@@ -40,69 +38,28 @@ export default function ChangePassword({ onClose }) {
     }
   };
 
-  const rules = [
-    { label: "At least 8 characters", valid: hasMinLength },
-    { label: "At most 32 characters", valid: hasMaxLength },
-    { label: "Contains upper & lowercase", valid: hasUpperLower },
-    { label: "Contains a symbol (!@#$%^&*)", valid: hasSymbol },
-    { label: "Contains a number", valid: hasNumber },
-  ];
-
   return (
     <form onSubmit={handleSubmit}>
       <p className="text-sm text-gray-500 text-center mb-6 leading-6">
-        Your password must be 8 to 32 characters and include uppercase,
-        lowercase, numbers, and symbols.
+        Your password must be 8 to 32 characters and include uppercase, lowercase, numbers, and symbols.
       </p>
 
-      <Input
-        id="currentPassword"
-        type="password"
-        autoComplete="current-password"
-        label="Current Password *"
-        placeholder="Enter current password"
-        value={currentPassword}
-        onChange={(e) => setCurrentPassword(e.target.value)}
-        disabled={isLoading}
-        className="mb-4"
-      />
+      {FIELDS.map(({ id, ...rest }) => (
+        <div key={id}>
+          <Input
+            id={id}
+            type="password"
+            value={form[id]}
+            onChange={(e) => setForm((f) => ({ ...f, [id]: e.target.value }))}
+            disabled={isLoading}
+            className="mb-4"
+            {...rest}
+          />
+          {id === "next" && <PasswordRules password={form.next} />}
+        </div>
+      ))}
 
-      <Input
-        id="newPassword"
-        type="password"
-        autoComplete="new-password"
-        label="New Password *"
-        placeholder="Enter new password"
-        value={newPassword}
-        onChange={(e) => setNewPassword(e.target.value)}
-        disabled={isLoading}
-      />
-
-      <div className="mt-3 mb-5 space-y-1.5">
-        {rules.map((rule) => (
-          <div
-            key={rule.label}
-            className={`flex items-center gap-2 text-xs ${rule.valid ? "text-green-600" : "text-gray-400"}`}
-          >
-            {rule.valid ? <FiCheck size={14} /> : <FiX size={14} />}
-            <span>{rule.label}</span>
-          </div>
-        ))}
-      </div>
-
-      <Input
-        id="confirmPassword"
-        type="password"
-        autoComplete="new-password"
-        label="Confirm Password *"
-        placeholder="Confirm new password"
-        value={confirmPassword}
-        onChange={(e) => setConfirmPassword(e.target.value)}
-        disabled={isLoading}
-        className="mb-4"
-      />
-
-      {confirmPassword && newPassword !== confirmPassword && (
+      {form.confirm && form.next !== form.confirm && (
         <p className="text-xs text-red-500 mb-4">Passwords do not match.</p>
       )}
       {error && <p className="text-xs text-red-500 mb-4">{error}</p>}
@@ -110,12 +67,11 @@ export default function ChangePassword({ onClose }) {
 
       <LoadingButton
         type="submit"
+        variant="primary"
         isLoading={isLoading}
         loadingText="Changing..."
         disabled={!canSubmit || success}
-        className={`w-full py-3 rounded-xl font-semibold transition-colors ${
-          canSubmit ? "bg-blue-600 text-white hover:bg-blue-700 cursor-pointer" : "bg-orange-200 text-white"
-        }`}
+        className="w-full py-3 rounded-xl font-semibold transition-colors"
       >
         Change Password
       </LoadingButton>
