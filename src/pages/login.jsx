@@ -1,139 +1,195 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
+import { FiKey, FiLock, FiMail, FiUser } from "react-icons/fi";
 import { useAuth } from "../context/authContext";
+import { useLanguage } from "../context/LanguageContext";
 import LoadingButton from "../components/LoadingButton";
-const UserIcon = (props) => (
-  <svg
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    {...props}
-  >
-    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
-    <circle cx="12" cy="7" r="4" />
-  </svg>
-);
+import useCountdown from "../hooks/useCountdown";
+import { isStrongPassword } from "../utils/password";
 
-const MailIcon = (props) => (
-  <svg
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    {...props}
-  >
-    <rect x="2" y="4" width="20" height="16" rx="2" />
-    <path d="m22 6-10 7L2 6" />
-  </svg>
-);
+const RESEND_SECONDS = 60;
 
-const LockIcon = (props) => (
-  <svg
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    {...props}
-  >
-    <rect x="3" y="11" width="18" height="11" rx="2" />
-    <path d="M7 11V7a5 5 0 0 1 10 0v4" />
-  </svg>
-);
+const AUTH_ERRORS = {
+  rate_limited: "errRateLimited",
+  otp_send_failed: "errOtpSend",
+  otp_invalid: "errOtpInvalid",
+  password_set_failed: "errPasswordSet",
+  invalid_credentials: "errInvalidCredentials",
+};
 
-const surface = "bg-white";
-const raised = "sm:shadow-[9px_9px_16px_#cbced1,-9px_-9px_16px_#ffffff]";
-const pressed =
-  "sm:shadow-[inset_5px_5px_10px_#cbced1,inset_-5px_-5px_10px_#ffffff]";
-const neuButton =
-  "bg-red-500 text-white hover:bg-red-600 sm:bg-white sm:text-red-500 sm:hover:bg-white sm:hover:text-red-600 " +
+const surface = "bg-surface text-text-main";
+const cardSurface = "bg-card text-text-main";
+const raised =
   "sm:shadow-[9px_9px_16px_#cbced1,-9px_-9px_16px_#ffffff] " +
-  "sm:active:shadow-[inset_5px_5px_10px_#cbced1,inset_-5px_-5px_10px_#ffffff]";
+  "dark:sm:shadow-[9px_9px_18px_rgba(0,0,0,0.65),-9px_-9px_18px_rgba(255,255,255,0.04)]";
+const pressed =
+  "sm:shadow-[inset_5px_5px_10px_#cbced1,inset_-5px_-5px_10px_#ffffff] " +
+  "dark:sm:shadow-[inset_5px_5px_10px_rgba(0,0,0,0.65),inset_-5px_-5px_10px_rgba(255,255,255,0.04)]";
+const neuButton =
+  "bg-red-500 text-white hover:bg-red-600 sm:bg-card sm:text-red-500 sm:hover:bg-card sm:hover:text-red-400 " +
+  "sm:shadow-[9px_9px_16px_#cbced1,-9px_-9px_16px_#ffffff] " +
+  "dark:sm:shadow-[9px_9px_18px_rgba(0,0,0,0.65),-9px_-9px_18px_rgba(255,255,255,0.04)] " +
+  "sm:active:shadow-[inset_5px_5px_10px_#cbced1,inset_-5px_-5px_10px_#ffffff] " +
+  "dark:sm:active:shadow-[inset_5px_5px_10px_rgba(0,0,0,0.65),inset_-5px_-5px_10px_rgba(255,255,255,0.04)]";
 
-const InputField = ({ icon: Icon, ...props }) => (
-  <div
-    className={`w-full h-12 flex items-center gap-3 rounded-xl px-4 mb-4 bg-white border border-gray-200 sm:bg-transparent sm:border-0 sm:rounded-full sm:px-5 ${pressed}`}
-  >
-    <Icon className="text-gray-500 shrink-0 w-5 h-5" />
-    <input
+
+const field = (state, setState, key, transform = (v) => v) => ({
+  value: state[key],
+  onChange: (e) => setState((s) => ({ ...s, [key]: transform(e.target.value) })),
+});
+
+function InputField({ icon: Icon, ...props }) {
+  return (
+    <div
+      className={`w-full h-12 flex items-center gap-3 rounded-xl px-4 mb-4 bg-card border border-border-main sm:bg-transparent sm:border-0 sm:rounded-full sm:px-5 ${pressed}`}
+    >
+      <Icon className="text-text-muted shrink-0 w-5 h-5" />
+      <input
+        {...props}
+        className="w-full h-full bg-transparent outline-none text-sm text-text-main placeholder:text-text-muted"
+      />
+    </div>
+  );
+}
+
+function SubmitButton({ isLoading, loadingText, ...props }) {
+  return (
+    <LoadingButton
+      type="submit"
+      isLoading={isLoading}
+      loadingText={loadingText}
+      className={`w-fit px-14 py-3 rounded-xl sm:rounded-full font-bold text-sm tracking-wider transition-all mb-4 mt-2 ${neuButton}`}
       {...props}
-      className="w-full h-full bg-transparent outline-none text-sm text-gray-700 placeholder-gray-500"
     />
-  </div>
-);
+  );
+}
+
+function LinkButton({ className = "", ...props }) {
+  return (
+    <button
+      type="button"
+      {...props}
+      className={`text-red-500 font-semibold hover:underline cursor-pointer disabled:opacity-50 disabled:no-underline disabled:cursor-not-allowed ${className}`}
+    />
+  );
+}
+
+function Messages({ error, info }) {
+  return (
+    <>
+      {error && <p className="text-red-500 text-xs mb-2 text-center">{error}</p>}
+      {info && (
+        <p className="text-green-600 dark:text-green-400 text-xs mb-2 text-center">{info}</p>
+      )}
+    </>
+  );
+}
+
+function AuthFace({ title, subtitle, back = false, active, footer, children }) {
+  return (
+    <div
+      className={`absolute inset-0 rounded-3xl sm:rounded-full ${cardSurface} ${raised} flex flex-col items-center justify-center p-6 overflow-hidden sm:overflow-visible ${
+        back ? "sm:px-10 md:px-11" : "sm:px-12 md:px-20"
+      }`}
+      style={{
+        backfaceVisibility: "hidden",
+        transform: back ? "rotateY(180deg)" : undefined,
+        pointerEvents: active ? "auto" : "none",
+      }}
+    >
+      <h2 className="text-2xl sm:text-3xl font-extrabold text-text-main">{title}</h2>
+      <p className="text-xs text-text-muted mb-6">{subtitle}</p>
+      {children}
+      <p className="text-[12px] text-text-muted mt-2">{footer}</p>
+    </div>
+  );
+}
 
 export default function NeumorphicAuthCard() {
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [error, setError] = useState("");
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [isFlipped, setIsFlipped] = useState(false);
-  const [remember, setRemember] = useState(false);
-  const [signupName, setSignupName] = useState("");
-  const [signupEmail, setSignupEmail] = useState("");
-  const [signupPassword, setSignupPassword] = useState("");
-  const [info, setInfo] = useState("");
-  const { login, signUp, requestPasswordReset } = useAuth();
+  const { login, startSignUp, verifySignUp, requestPasswordReset } = useAuth();
+  const { t } = useLanguage();
   const navigate = useNavigate();
   const location = useLocation();
   const redirectTo = location.state?.from?.pathname || "/account";
-  const handleSubmit = async (e) => {
+  const resend = useCountdown();
+
+  const [isFlipped, setIsFlipped] = useState(false);
+  const [step, setStep] = useState("details"); // "details" | "verify"
+  const [error, setError] = useState("");
+  const [info, setInfo] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [remember, setRemember] = useState(false);
+  const [loginForm, setLoginForm] = useState({ email: "", password: "" });
+  const [signup, setSignup] = useState({ name: "", email: "", password: "", code: "" });
+
+  const errorText = (err) => (AUTH_ERRORS[err.code] ? t(AUTH_ERRORS[err.code]) : err.message);
+
+  const flip = (toSignup) => {
+    setError("");
+    setInfo("");
+    setStep("details");
+    setIsFlipped(toSignup);
+  };
+
+  
+  const submit = (action) => async (e) => {
     e.preventDefault();
     setError("");
     setInfo("");
     setIsSubmitting(true);
     try {
-      await login(email, password, remember);
-      navigate(redirectTo, { replace: true });
+      await action();
     } catch (err) {
-      setError(err.message);
+      setError(errorText(err));
     } finally {
       setIsSubmitting(false);
     }
   };
 
-  const handleForgot = async () => {
-    setError("");
-    setInfo("");
-    if (!email.trim()) return setError("Enter your email above first.");
-    try {
-      await requestPasswordReset(email.trim());
-      setInfo("If this email has an account, a reset link is on its way.");
-    } catch (err) {
-      setError(err.message);
-    }
+  const handleLogin = submit(async () => {
+    await login(loginForm.email, loginForm.password, remember);
+    navigate(redirectTo, { replace: true });
+  });
+
+  const handleForgot = submit(async () => {
+    if (!loginForm.email.trim()) throw new Error(t("enterEmailFirst"));
+    await requestPasswordReset(loginForm.email);
+    setInfo(t("resetLinkSent"));
+  });
+
+  const sendCode = async () => {
+    await startSignUp(signup.email, signup.name);
+    resend.start(RESEND_SECONDS);
   };
 
-  const handleSignUp = async (e) => {
-    e.preventDefault();
-    setError("");
-    setInfo("");
-    setIsSubmitting(true);
-    try {
-      const data = await signUp(signupEmail, signupPassword, signupName);
-      if (data.session) navigate(redirectTo, { replace: true });
-      else setInfo("Please check your email to confirm your account.");
-    } catch (err) {
-      setError(err.message);
-    } finally {
-      setIsSubmitting(false);
-    }
-  };
+  const handleSendCode = submit(async () => {
+    if (!isStrongPassword(signup.password)) throw new Error(t("passwordTooWeak"));
+    await sendCode();
+    setSignup((s) => ({ ...s, code: "" }));
+    setInfo(t("codeSentInfo"));
+    setStep("verify");
+  });
+
+  const handleResend = submit(async () => {
+    await sendCode();
+    setInfo(t("codeResent"));
+  });
+
+  const handleVerify = submit(async () => {
+    await verifySignUp({
+      email: signup.email,
+      code: signup.code,
+      password: signup.password,
+      fullName: signup.name,
+    });
+    navigate(redirectTo, { replace: true });
+  });
+
+  const isVerifyStep = step === "verify";
 
   return (
-    <div
-      className={`h-dvh w-full flex items-center justify-center p-4 ${surface}`}
-    >
-      <div
-        style={{ perspective: "1000px" }}
-        className="w-full max-w-md flex justify-center"
-      >
+    <div className={`min-h-dvh w-full flex items-center justify-center p-4 pt-24 ${surface}`}>
+      <div style={{ perspective: "1000px" }} className="w-full max-w-md flex justify-center">
         <div
           className="relative w-90 sm:min-w-125 sm:w-105 md:w-120 min-h-125 sm:h-120 transition-transform duration-700 ease-in-out"
           style={{
@@ -142,172 +198,158 @@ export default function NeumorphicAuthCard() {
           }}
         >
           {/* ---------- Front: Login ---------- */}
-          <div
-            className={`absolute inset-0 rounded-3xl sm:rounded-full ${surface} ${raised} flex flex-col items-center justify-center p-6 sm:px-12 md:px-20 overflow-hidden sm:overflow-visible`}
-            style={{ backfaceVisibility: "hidden" }}
+          <AuthFace
+            title={t("login")}
+            subtitle={t("signInToAccount")}
+            active={!isFlipped}
+            footer={
+              <>
+                {t("dontHaveAccount")}{" "}
+                <LinkButton onClick={() => flip(true)}>{t("signUp")}</LinkButton>
+              </>
+            }
           >
-            <form
-              onSubmit={handleSubmit}
-              className="w-full flex flex-col items-center"
-            >
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-gray-700">
-                Login
-              </h2>
-              <p className="text-xs text-gray-500 mb-6">
-                Sign in to your account
-              </p>
-
+            <form onSubmit={handleLogin} className="w-full flex flex-col items-center">
               <InputField
-                icon={MailIcon}
+                icon={FiMail}
                 type="email"
-                placeholder="Email"
-                value={email}
+                placeholder={t("email")}
                 required
                 autoComplete="email"
-                onChange={(e) => setEmail(e.target.value)}
+                {...field(loginForm, setLoginForm, "email")}
               />
               <InputField
-                icon={LockIcon}
+                icon={FiLock}
                 type="password"
-                placeholder="Password"
-                value={password}
+                placeholder={t("password")}
                 required
                 autoComplete="current-password"
-                onChange={(e) => setPassword(e.target.value)}
+                {...field(loginForm, setLoginForm, "password")}
               />
 
               <div className="w-full flex items-center justify-between mb-6 text-[11px]">
                 <button
                   type="button"
                   onClick={() => setRemember((r) => !r)}
-                  className="flex items-center gap-2 text-gray-600"
+                  className="flex items-center gap-2 text-text-muted cursor-pointer"
                 >
                   <span
-                    className={`relative w-8 h-4 rounded-full transition-colors duration-200 ${remember ? "bg-red-500" : "bg-gray-300"} ${pressed}`}
+                    className={`relative w-8 h-4 rounded-full transition-colors duration-200 ${
+                      remember ? "bg-red-500" : "bg-subtle"
+                    } ${pressed}`}
                   >
                     <span
-                      className={`absolute top-0.5 left-0.5 w-3 h-3 rounded-full bg-white shadow transition-transform duration-200 ${remember ? "translate-x-4" : ""}`}
+                      className={`absolute top-0.5 start-0.5 w-3 h-3 rounded-full bg-white shadow transition-transform duration-200 ${
+                        remember ? "ltr:translate-x-4 rtl:-translate-x-4" : ""
+                      }`}
                     />
                   </span>
-                  Remember me
+                  {t("rememberMe")}
                 </button>
                 <button
                   type="button"
                   onClick={handleForgot}
-                  className="text-gray-500 hover:text-red-500 transition-colors"
+                  className="text-text-muted hover:text-red-500 transition-colors cursor-pointer"
                 >
-                  Forgot password?
+                  {t("forgotPassword")}
                 </button>
               </div>
-              <LoadingButton
-                type="submit"
-                isLoading={isSubmitting}
-                loadingText="Logging in..."
-                className={`w-fit px-20 py-3 rounded-xl sm:rounded-full font-bold text-sm tracking-wider transition-all mb-4 mt-2 ${neuButton}`}
-              >
-                Login
-              </LoadingButton>
 
-              {error && <p className="text-red-500 text-xs mb-2">{error}</p>}
-              {info && (
-                <p className="text-green-600 text-xs mb-2 text-center">
-                  {info}
-                </p>
-              )}
+              <SubmitButton isLoading={isSubmitting} loadingText={t("loggingIn")}>
+                {t("login")}
+              </SubmitButton>
+              <Messages error={error} info={info} />
             </form>
-
-            <p className="text-[12px] text-gray-600 mt-2">
-              Don&apos;t have an account?{" "}
-              <button
-                type="button"
-                onClick={() => (setError(""), setInfo(""), setIsFlipped(true))}
-                className="text-red-500 font-semibold hover:underline"
-              >
-                Sign up
-              </button>
-            </p>
-          </div>
+          </AuthFace>
 
           {/* ---------- Back: Sign Up ---------- */}
-          <div
-            className={`absolute inset-0 rounded-3xl sm:rounded-full ${surface} ${raised} flex flex-col items-center justify-center p-6 sm:px-10 md:px-11 overflow-hidden sm:overflow-visible`}
-            style={{
-              backfaceVisibility: "hidden",
-              transform: "rotateY(180deg)",
-              pointerEvents: isFlipped ? "auto" : "none",
-            }}
+          <AuthFace
+            back
+            title={isVerifyStep ? t("verifyEmailTitle") : t("createAccountTitle")}
+            subtitle={isVerifyStep ? t("checkYourInbox") : t("createYourAccount")}
+            active={isFlipped}
+            footer={
+              <>
+                {t("alreadyHaveAccount")}{" "}
+                <LinkButton onClick={() => flip(false)}>{t("login")}</LinkButton>
+              </>
+            }
           >
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-gray-700">
-              Sign Up
-            </h2>
-            <p className="text-xs text-gray-500 mb-6">Create your account</p>
-
-            <form
-              onSubmit={handleSignUp}
-              className="w-full flex flex-col items-center"
-            >
-              <InputField
-                icon={UserIcon}
-                type="text"
-                placeholder="Full name"
-                autoComplete="name"
-                value={signupName}
-                onChange={(e) => setSignupName(e.target.value)}
-              />
-              <InputField
-                icon={MailIcon}
-                type="email"
-                placeholder="Email"
-                autoComplete="email"
-                required
-                value={signupEmail}
-                onChange={(e) => setSignupEmail(e.target.value)}
-              />
-              <InputField
-                icon={LockIcon}
-                type="password"
-                placeholder="Password (min 6)"
-                autoComplete="new-password"
-                required
-                minLength={6}
-                value={signupPassword}
-                onChange={(e) => setSignupPassword(e.target.value)}
-              />
-
-              <LoadingButton
-                type="submit"
-                isLoading={isSubmitting}
-                loadingText="Creating..."
-                className={`w-fit px-20 py-3 rounded-xl sm:rounded-full font-bold text-sm tracking-wider transition-all mb-4 mt-2 ${neuButton}`}
-              >
-                CREATE ACCOUNT
-              </LoadingButton>
-
-              {error && (
-                <p className="text-red-500 text-xs mb-2 text-center">{error}</p>
-              )}
-              {info && (
-                <p className="text-green-600 text-xs mb-2 text-center">
-                  {info}
+            {!isVerifyStep ? (
+              <form onSubmit={handleSendCode} className="w-full flex flex-col items-center">
+                <InputField
+                  icon={FiUser}
+                  type="text"
+                  placeholder={t("fullName")}
+                  autoComplete="name"
+                  required
+                  {...field(signup, setSignup, "name")}
+                />
+                <InputField
+                  icon={FiMail}
+                  type="email"
+                  placeholder={t("email")}
+                  autoComplete="email"
+                  required
+                  {...field(signup, setSignup, "email")}
+                />
+                <InputField
+                  icon={FiLock}
+                  type="password"
+                  placeholder={t("password")}
+                  autoComplete="new-password"
+                  required
+                  {...field(signup, setSignup, "password")}
+                />
+                <p className="text-[10px] text-text-muted mb-2 text-center">
+                  {t("passwordRulesHint")}
                 </p>
-              )}
-            </form>
 
-            <p className="text-[12px] text-gray-600">
-              Already have an account?{" "}
-              <button
-                type="button"
-                onClick={() => {
-                  setIsFlipped(false);
-                  setError("");
-                  setInfo("");
-                }}
-                className="text-red-500 font-semibold hover:underline"
-              >
-                Login
-              </button>
-            </p>
-          </div>
+                <SubmitButton isLoading={isSubmitting} loadingText={t("sendingCode")}>
+                  {t("sendCodeBtn")}
+                </SubmitButton>
+                <Messages error={error} info={info} />
+              </form>
+            ) : (
+              <form onSubmit={handleVerify} className="w-full flex flex-col items-center">
+                <p className="text-xs text-text-muted text-center mb-1">{t("enterCodeSentTo")}</p>
+                <p dir="ltr" className="text-xs font-bold text-text-main text-center mb-4 break-all">
+                  {signup.email.trim()}
+                </p>
+                <InputField
+                  icon={FiKey}
+                  type="text"
+                  dir="ltr"
+                  inputMode="numeric"
+                  autoComplete="one-time-code"
+                  maxLength={6}
+                  placeholder="000000"
+                  required
+                  {...field(signup, setSignup, "code", (v) => v.replace(/\D/g, ""))}
+                />
+
+                <SubmitButton
+                  isLoading={isSubmitting}
+                  loadingText={t("verifying")}
+                  disabled={signup.code.length !== 6}
+                >
+                  {t("verifyAndCreateBtn")}
+                </SubmitButton>
+                <Messages error={error} info={info} />
+
+                <div className="flex gap-4 text-[12px] text-text-muted">
+                  <LinkButton onClick={handleResend} disabled={resend.seconds > 0 || isSubmitting}>
+                    {resend.seconds > 0
+                      ? `${t("resendIn")} ${resend.seconds} ${t("secondsShort")}`
+                      : t("resendCode")}
+                  </LinkButton>
+                  <LinkButton onClick={() => setStep("details")} disabled={isSubmitting}>
+                    {t("changeEmail")}
+                  </LinkButton>
+                </div>
+              </form>
+            )}
+          </AuthFace>
         </div>
       </div>
     </div>
