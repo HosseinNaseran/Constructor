@@ -41,7 +41,7 @@ function HamburgerButton({ isOpen, onClick }) {
       onClick={onClick}
       aria-label="Toggle Menu"
       aria-expanded={isOpen}
-      className="w-9 h-9 flex items-center justify-center cursor-pointer rounded-lg hover:bg-subtle text-text-main transition-colors"
+      className="w-8 h-8 sm:w-9 sm:h-9 shrink-0 flex items-center justify-center cursor-pointer rounded-lg hover:bg-subtle text-text-main transition-colors"
     >
       <svg
         width="22"
@@ -143,10 +143,12 @@ export default function Navbar({ onToggle, isOpen: externalOpen }) {
   };
 
   return (
-    <nav className="fixed top-0 inset-x-0 z-[60] h-20 bg-card border-b border-border-main px-4 md:px-8 xl:px-14 flex items-center justify-between gap-4 text-text-muted font-medium whitespace-nowrap">
-      <div className="flex items-center gap-4 shrink-0">
+    <nav className="fixed top-0 inset-x-0 z-[60] h-20 bg-card border-b border-border-main px-2.5 sm:px-4 md:px-8 xl:px-14 flex items-center justify-between gap-1.5 sm:gap-4 text-text-muted font-medium whitespace-nowrap">
+      <div className="flex items-center gap-1.5 sm:gap-4 shrink-0 min-w-0">
         <HamburgerButton isOpen={isMenuOpen} onClick={handleMenuToggle} />
-        <Brand />
+        <div className="shrink-0">
+          <Brand />
+        </div>
       </div>
 
       <ul className="hidden lg:flex items-center gap-6 xl:gap-12">
@@ -186,7 +188,7 @@ export default function Navbar({ onToggle, isOpen: externalOpen }) {
         </li>
       </ul>
 
-      <div className="flex items-center gap-4 md:gap-6 shrink-0">
+      <div className="flex items-center gap-1.5 sm:gap-3.5 md:gap-6 shrink-0">
         <form
           onSubmit={handleSearch}
           className="hidden xl:flex items-center gap-2 px-4 py-1.5 rounded-full focus-within:border-text-muted transition-colors"
@@ -202,11 +204,12 @@ export default function Navbar({ onToggle, isOpen: externalOpen }) {
         </form>
 
         <button
+          type="button"
           onClick={() => setShowSearch((s) => !s)}
           aria-label="Search"
-          className="xl:hidden"
+          className="xl:hidden p-1 sm:p-1.5 rounded-lg hover:bg-subtle transition-colors shrink-0"
         >
-          <RxMagnifyingGlass className="text-2xl text-text-muted" />
+          <RxMagnifyingGlass className="text-lg sm:text-2xl text-text-muted" />
         </button>
 
         <LanguageToggle />
@@ -216,21 +219,21 @@ export default function Navbar({ onToggle, isOpen: externalOpen }) {
         <Link
           to={user ? "/account" : "/login"}
           aria-label={user ? t("account") : t("login")}
-          className="flex items-center gap-2 hover:text-brand transition-colors"
+          className="flex items-center gap-2 hover:text-brand transition-colors p-1 sm:p-0 shrink-0"
         >
-          <MdPerson className="text-text-muted text-2xl" />
+          <MdPerson className="text-text-muted text-lg sm:text-2xl" />
           <span className="hidden sm:inline">{user ? t("account") : t("login")}</span>
         </Link>
 
         <Link
           to="/Bag"
           aria-label={t("bag")}
-          className="relative flex items-center gap-2 hover:text-brand transition-colors"
+          className="relative flex items-center gap-2 hover:text-brand transition-colors p-1 sm:p-0 shrink-0"
         >
-          <MdShoppingCart className="text-text-muted text-2xl" />
+          <MdShoppingCart className="text-text-muted text-lg sm:text-2xl" />
           <span className="hidden sm:inline">{t("bag")}</span>
           {cartCount > 0 && (
-            <span className="absolute -top-2 -end-3 sm:-end-4 bg-brand text-white text-[10px] font-bold w-5 h-5 flex items-center justify-center rounded-full shadow-sm">
+            <span className="absolute -top-1 -end-1 sm:-top-2 sm:-end-3 bg-brand text-white text-[10px] font-bold min-w-4 h-4 sm:w-5 sm:h-5 px-1 flex items-center justify-center rounded-full shadow-sm">
               {cartCount}
             </span>
           )}

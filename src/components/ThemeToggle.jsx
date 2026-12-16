@@ -56,19 +56,19 @@ export function ThemeToggle() {
       onClick={handleToggle}
       aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
       title={dark ? "Light Mode" : "Dark Mode"}
-      className="relative w-12 h-6 rounded-full bg-subtle border border-border-main p-0.5 flex items-center cursor-pointer transition-colors duration-300 hover:border-brand/60"
+      className="relative w-10 sm:w-12 h-5.5 sm:h-6 rounded-full bg-subtle border border-border-main p-0.5 flex items-center cursor-pointer transition-colors duration-300 hover:border-brand/60 shrink-0"
     >
       <span
-        className={`w-5 h-5 rounded-full bg-brand text-white flex items-center justify-center shadow-sm transform transition-transform duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] ${
+        className={`w-4.5 sm:w-5 h-4.5 sm:h-5 rounded-full bg-brand text-white flex items-center justify-center shadow-sm transform transition-transform duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] ${
           dark
-            ? "ltr:translate-x-[22px] rtl:-translate-x-[22px] rotate-360"
+            ? "ltr:translate-x-[17px] sm:ltr:translate-x-[22px] rtl:-translate-x-[17px] sm:rtl:-translate-x-[22px] rotate-360"
             : "translate-x-0 rotate-0"
         }`}
       >
         {dark ? (
-          <MdDarkMode className="text-xs" />
+          <MdDarkMode className="text-[11px] sm:text-xs" />
         ) : (
-          <MdLightMode className="text-xs" />
+          <MdLightMode className="text-[11px] sm:text-xs" />
         )}
       </span>
     </button>
