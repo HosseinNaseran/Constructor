@@ -36,6 +36,15 @@ const translations = {
     footerOrderStatus: "وضعیت سفارش",
     footerFaq: "پایگاه دانش",
 
+    // فوتر
+    footerDelivery: "ارسال کالا",
+    footerReturns: "تعویض و بازگشت کالا",
+    footerWarranty: "خدمات گارانتی",
+    footerPayment: "روش‌های پرداخت",
+    footerHowToOrder: "نحوه ثبت سفارش",
+    footerOrderStatus: "وضعیت سفارش",
+    footerFaq: "پایگاه دانش",
+
     // دسته‌بندی‌ها
     catSmartphones: "گوشی هوشمند",
     catLaptops: "لپ‌تاپ",
@@ -471,6 +480,15 @@ const translations = {
     menuTitle: "Menu",
     collapse: "Collapse section",
     expand: "Expand section",
+
+    // Footer
+    footerDelivery: "Delivery",
+    footerReturns: "Exchange and return of goods",
+    footerWarranty: "Warranty service",
+    footerPayment: "Ways of payment",
+    footerHowToOrder: "How to place an order",
+    footerOrderStatus: "Order status",
+    footerFaq: "Knowledge base",
 
     // Footer
     footerDelivery: "Delivery",
