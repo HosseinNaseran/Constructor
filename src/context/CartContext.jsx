@@ -39,7 +39,7 @@ export function CartProvider({ children }) {
   const userId = user?.id;
   const [cartItems, setCartItems] = useState(readGuest);
 
-  // لود سبد: مهمان ← localStorage ، کاربر ← دیتابیس (+ ادغام سبد مهمان)
+
   useEffect(() => {
     if (!userId) {
       setCartItems(readGuest());
