@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import useDocumentTitle from "../hooks/useDocumentTitle";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import {
   FiHeart,
@@ -42,6 +43,8 @@ export default function ProductDetail() {
   const [alertOpen, setAlertOpen] = useState(false);
   const [targetPrice, setTargetPrice] = useState("");
   const [isSavingAlert, setIsSavingAlert] = useState(false);
+
+  useDocumentTitle(product?.title ?? null);
 
   useEffect(() => {
     let ignore = false;
