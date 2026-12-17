@@ -14,6 +14,7 @@ import EmptyState from "./EmptyState";
 import ErrorState from "./ErrorState";
 
 const PAGE_SIZE = 12;
+const NO_PRODUCTS = []; // stable reference so useMemo deps do not change every render
 const GRID = "grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5 w-full";
 
 const SORTS = {
@@ -65,7 +66,7 @@ export default function ProductList({
     [items, mode, query, category]
   );
 
-  const products = items ?? fetched ?? [];
+  const products = items ?? fetched ?? NO_PRODUCTS;
 
   const brands = useMemo(
     () => [...new Set(products.map((p) => p.brand).filter(Boolean))].sort(),
