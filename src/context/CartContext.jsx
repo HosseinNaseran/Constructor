@@ -42,6 +42,8 @@ export function CartProvider({ children }) {
   // لود سبد: مهمان ← localStorage ، کاربر ← دیتابیس (+ ادغام سبد مهمان)
   useEffect(() => {
     if (!userId) {
+      // switching to the guest cart (logout) must re-read it from localStorage
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setCartItems(readGuest());
       return;
     }

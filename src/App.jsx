@@ -5,6 +5,9 @@ import Footer from "./components/Footer";
 import Navbar from "./components/Navbar";
 import Sidebar from "./components/Sidebar";
 import ScrollToTop from "./components/ScrollToTop";
+import DocumentTitle from "./components/DocumentTitle";
+import { RouteErrorBoundary } from "./components/ErrorBoundary";
+import { useLanguage } from "./context/LanguageContext";
 import ProtectedRoute from "./components/ProtectedRoute";
 import PageLoader from "./components/PageLoader";
 import { AuthProvider } from "./context/authContext";
@@ -34,6 +37,7 @@ const Checkout = lazy(() => import("./pages/Checkout"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 
 function App() {
+  const { t } = useLanguage();
   const [isOpen, setIsOpen] = useState(false);
   const toggleMenu = () => setIsOpen((o) => !o);
   const closeMenu = () => {
@@ -46,11 +50,19 @@ function App() {
         <CartProvider>
           <WishlistProvider>
             <CompareProvider>
+              <a
+                href="#main-content"
+                className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:start-2 focus:z-[100] focus:bg-brand focus:text-white focus:px-4 focus:py-2 focus:rounded-lg"
+              >
+                {t("skipToContent")}
+              </a>
               <Navbar onToggle={toggleMenu} />
               <div className="flex w-full">
                 <Sidebar isOpen={isOpen} onClose={closeMenu} />
-                <div className="flex-1 transition-all justify-center flex duration-300 overflow-hidden">
+                <div id="main-content" tabIndex={-1} className="flex-1 transition-all justify-center flex duration-300 overflow-hidden outline-none">
                   <ScrollToTop />
+                  <DocumentTitle />
+                  <RouteErrorBoundary>
                   <Suspense fallback={<PageLoader className="py-32" />}>
                     <Routes>
                       <Route path="/" element={<Home />} />
@@ -82,6 +94,7 @@ function App() {
                       <Route path="*" element={<NotFound />} />
                     </Routes>
                   </Suspense>
+                  </RouteErrorBoundary>
                 </div>
               </div>
               <Footer />

@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
 
-// asyncFn یک تابع بدون آرگومان است که Promise برمی‌گرداند؛ deps مثل useEffect
 export default function useAsync(asyncFn, deps = []) {
   const [data, setData] = useState(null);
   const [error, setError] = useState("");
@@ -9,6 +8,8 @@ export default function useAsync(asyncFn, deps = []) {
 
   useEffect(() => {
     let ignore = false;
+    // resetting loading/error when deps change is intentional here
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setIsLoading(true);
     setError("");
     asyncFn()

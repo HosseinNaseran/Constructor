@@ -1,9 +1,10 @@
-import { useCallback, useEffect, useState } from "react";
+import { useState } from "react";
 import Section from "../../components/Section";
 import Input from "../../components/Input";
 import AddressCard from "../../components/AddressCard";
 import LoadingButton from "../../components/LoadingButton";
 import Spinner from "../../components/Spinner";
+import useAsync from "../../hooks/useAsync";
 import { LocationFields } from "../../constants";
 import { addressService } from "../../services/accountService";
 import { useToast } from "../../context/ToastContext";
@@ -22,26 +23,12 @@ const EMPTY = {
 export default function Addresses() {
   const { notify } = useToast();
   const { t } = useLanguage();
-  const [addresses, setAddresses] = useState([]);
-  const [isLoading, setIsLoading] = useState(true);
+  const { data, error, isLoading, reload } = useAsync(addressService.list, []);
+  const addresses = data ?? [];
   const [showForm, setShowForm] = useState(false);
   const [editingId, setEditingId] = useState(null);
   const [formData, setFormData] = useState(EMPTY);
   const [isSaving, setIsSaving] = useState(false);
-
-  const load = useCallback(async () => {
-    try {
-      setAddresses(await addressService.list());
-    } catch (err) {
-      notify(err.message, "error");
-    } finally {
-      setIsLoading(false);
-    }
-  }, [notify]);
-
-  useEffect(() => {
-    load();
-  }, [load]);
 
   const openNew = () => {
     setEditingId(null);
@@ -80,7 +67,7 @@ export default function Addresses() {
       else await addressService.create(formData, addresses.length === 0);
       notify(editingId ? t("addressUpdatedNotify") : t("addressSavedNotify"));
       closeForm();
-      await load();
+      reload();
     } catch (err) {
       notify(err.message, "error");
     } finally {
@@ -95,7 +82,7 @@ export default function Addresses() {
       await addressService.remove(id);
       const rest = addresses.filter((a) => a.id !== id);
       if (target?.isDefault && rest.length) await addressService.setDefault(rest[0].id);
-      await load();
+      reload();
     } catch (err) {
       notify(err.message, "error");
     }
@@ -104,7 +91,7 @@ export default function Addresses() {
   const handleSetDefault = async (id) => {
     try {
       await addressService.setDefault(id);
-      await load();
+      reload();
     } catch (err) {
       notify(err.message, "error");
     }
@@ -130,6 +117,8 @@ export default function Addresses() {
           <div className="flex justify-center py-10 text-blue-600">
             <Spinner size={28} />
           </div>
+        ) : error ? (
+          <p className="text-red-500 text-sm mt-6">{error}</p>
         ) : addresses.length === 0 ? (
           <p className="text-text-muted text-sm mt-6">{t("noSavedAddress")}</p>
         ) : (
