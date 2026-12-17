@@ -1,4 +1,5 @@
 import LoadingButton from "./LoadingButton";
+import { useLanguage } from "../context/LanguageContext";
 
 export default function ConfirmActions({
   onCancel,
@@ -8,6 +9,8 @@ export default function ConfirmActions({
   loadingLabel,
   confirmDisabled = false,
 }) {
+  const { t } = useLanguage();
+
   return (
     <div className="flex gap-10">
       <button
@@ -15,7 +18,7 @@ export default function ConfirmActions({
         disabled={isLoading}
         className="flex-1 bg-white hover:bg-gray-50 rounded-2xl shadow py-2 px-4 cursor-pointer disabled:opacity-60"
       >
-        Cancel
+        {t("cancel")}
       </button>
       <LoadingButton
         variant="danger"

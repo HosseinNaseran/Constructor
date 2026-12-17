@@ -6,22 +6,23 @@ import PageLoader from "../components/PageLoader";
 import EmptyState from "../components/EmptyState";
 import PasswordRules from "../components/PasswordRules";
 import { useAuth } from "../context/authContext";
+import { useLanguage } from "../context/LanguageContext";
 import { useToast } from "../context/ToastContext";
 import { isStrongPassword } from "../utils/password";
 
 export default function ResetPassword() {
   const { user, resetPassword } = useAuth();
   const { notify } = useToast();
+  const { t } = useLanguage();
   const navigate = useNavigate();
   const [password, setPassword] = useState("");
   const [confirm, setConfirm] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [waited, setWaited] = useState(false);
 
-  
   useEffect(() => {
-    const t = setTimeout(() => setWaited(true), 2000);
-    return () => clearTimeout(t);
+    const timer = setTimeout(() => setWaited(true), 2000);
+    return () => clearTimeout(timer);
   }, []);
 
   const canSubmit = isStrongPassword(password) && password === confirm;
@@ -32,7 +33,7 @@ export default function ResetPassword() {
     setIsLoading(true);
     try {
       await resetPassword(password);
-      notify("Password updated.");
+      notify(t("passwordUpdatedNotify"));
       navigate("/account", { replace: true });
     } catch (err) {
       notify(err.message, "error");
@@ -46,9 +47,9 @@ export default function ResetPassword() {
     return (
       <EmptyState
         className="py-32 mt-20"
-        message="This reset link is invalid or has expired."
+        message={t("resetLinkInvalidOrExpired")}
         actionTo="/login"
-        actionLabel="Back to login"
+        actionLabel={t("backToLogin")}
       />
     );
 
@@ -57,11 +58,11 @@ export default function ResetPassword() {
       onSubmit={handleSubmit}
       className="w-full max-w-md mx-auto mt-32 p-8 bg-white rounded-2xl shadow-lg"
     >
-      <h1 className="text-2xl font-bold text-gray-700 mb-5">Set a new password</h1>
+      <h1 className="text-2xl font-bold text-gray-700 mb-5">{t("setNewPasswordTitle")}</h1>
       <Input
         id="new_password"
         type="password"
-        label="New password"
+        label={t("newPasswordLabel")}
         autoComplete="new-password"
         value={password}
         onChange={(e) => setPassword(e.target.value)}
@@ -70,7 +71,7 @@ export default function ResetPassword() {
       <Input
         id="confirm_password"
         type="password"
-        label="Confirm password"
+        label={t("confirmPasswordLabel")}
         autoComplete="new-password"
         value={confirm}
         onChange={(e) => setConfirm(e.target.value)}
@@ -80,11 +81,11 @@ export default function ResetPassword() {
         type="submit"
         variant="primary"
         isLoading={isLoading}
-        loadingText="Saving..."
+        loadingText={t("saving")}
         disabled={!canSubmit}
         className="w-full font-semibold py-3 rounded-xl"
       >
-        Update password
+        {t("updatePassword")}
       </LoadingButton>
     </form>
   );

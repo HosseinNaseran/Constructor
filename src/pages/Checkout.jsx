@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useCart } from "../context/CartContext";
 import { useAuth } from "../context/authContext";
+import { useLanguage } from "../context/LanguageContext";
 import { useToast } from "../context/ToastContext";
 import { supabase } from "../services/supabaseClient";
 import { addressService, orderService } from "../services/accountService";
@@ -13,8 +14,8 @@ import PageLoader from "../components/PageLoader";
 import EmptyState from "../components/EmptyState";
 
 const CONTACT_FIELDS = [
-  { id: "name", label: "Full name", type: "text" },
-  { id: "phone", label: "Phone", type: "tel", placeholder: "+1 000 000" },
+  { id: "name", labelKey: "fullName", type: "text" },
+  { id: "phone", labelKey: "phone", type: "tel", placeholder: "+1 000 000" },
 ];
 
 const loadCheckoutData = async (userId) => {
@@ -35,6 +36,7 @@ export default function Checkout() {
   const { cartItems, totalAmount, clearCart } = useCart();
   const { user } = useAuth();
   const { notify } = useToast();
+  const { t } = useLanguage();
   const navigate = useNavigate();
 
   const { data, error, isLoading } = useAsync(() => loadCheckoutData(user.id), [user.id]);
@@ -48,9 +50,9 @@ export default function Checkout() {
     return (
       <EmptyState
         className="py-32 mt-20"
-        message="Your bag is empty."
+        message={t("bagEmpty")}
         actionTo="/catalog"
-        actionLabel="Continue shopping"
+        actionLabel={t("continueShopping")}
       />
     );
 
@@ -60,9 +62,9 @@ export default function Checkout() {
     addresses.find((a) => a.id === selectedId) ?? addresses.find((a) => a.isDefault) ?? addresses[0];
 
   const handlePlaceOrder = async () => {
-    if (!selected) return notify("Please select a shipping address.", "error");
+    if (!selected) return notify(t("selectShippingAddress"), "error");
     if (!contact.name.trim() || !contact.phone.trim())
-      return notify("Please enter your name and phone number.", "error");
+      return notify(t("enterNameAndPhone"), "error");
 
     setIsPlacing(true);
     try {
@@ -71,7 +73,7 @@ export default function Checkout() {
         contact: { name: contact.name.trim(), phone: contact.phone.trim(), email: user.email },
       });
       clearCart();
-      notify("Order placed successfully!");
+      notify(t("orderPlacedSuccess"));
       navigate("/account/orders");
     } catch (err) {
       notify(err.message, "error");
@@ -82,33 +84,36 @@ export default function Checkout() {
 
   return (
     <div className="w-full max-w-4xl mx-auto px-5 py-10 mt-20">
-      <h1 className="text-3xl font-bold text-gray-800 mb-10">Checkout</h1>
+      <h1 className="text-3xl font-bold text-gray-800 mb-10">{t("checkoutTitle")}</h1>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
         <div className="space-y-6">
-          <Card title="Contact" className="space-y-4">
-            {CONTACT_FIELDS.map(({ id, ...rest }) => (
+          <Card title={t("contactSection")} className="space-y-4">
+            {CONTACT_FIELDS.map(({ id, labelKey, ...rest }) => (
               <Input
                 key={id}
                 id={`contact_${id}`}
+                label={t(labelKey)}
                 value={contact[id]}
                 onChange={(e) => setEdits((s) => ({ ...s, [id]: e.target.value }))}
                 {...rest}
               />
             ))}
-            <p className="text-xs text-gray-400">Order updates will be sent to {user.email}</p>
+            <p className="text-xs text-gray-400">
+              {t("orderUpdatesSentTo")} {user.email}
+            </p>
           </Card>
 
           <Card
-            title="Shipping Address"
+            title={t("shippingAddressSection")}
             action={
               <Link to="/account/addresses" className="text-sm text-blue-600 hover:underline">
-                {addresses.length ? "Manage" : "Add address"}
+                {addresses.length ? t("manage") : t("addAddress")}
               </Link>
             }
           >
             {addresses.length === 0 ? (
-              <p className="text-sm text-gray-500">You have no saved address yet.</p>
+              <p className="text-sm text-gray-500">{t("noSavedAddress")}</p>
             ) : (
               <div className="space-y-3">
                 {addresses.map((a) => (
@@ -139,15 +144,15 @@ export default function Checkout() {
             )}
           </Card>
 
-          <Card title="Payment Method">
+          <Card title={t("paymentMethodSection")}>
             <div className="flex items-center gap-3 p-4 border border-blue-200 bg-blue-50 rounded-xl">
               <input type="radio" checked readOnly className="w-4 h-4 accent-blue-600" />
-              <span className="font-medium text-gray-800">Pay on delivery</span>
+              <span className="font-medium text-gray-800">{t("payOnDelivery")}</span>
             </div>
           </Card>
         </div>
 
-        <Card title="Order Summary" className="h-fit">
+        <Card title={t("orderSummarySection")} className="h-fit">
           <div className="space-y-3 mb-6">
             {cartItems.map((item) => (
               <div key={item.id} className="flex justify-between gap-4 text-sm">
@@ -159,17 +164,17 @@ export default function Checkout() {
             ))}
           </div>
           <div className="border-t border-gray-200 pt-4 flex justify-between items-center mb-6">
-            <span className="font-bold text-gray-800">Total</span>
+            <span className="font-bold text-gray-800">{t("total")}</span>
             <span className="font-bold text-xl text-blue-600">${totalAmount.toFixed(2)}</span>
           </div>
           <LoadingButton
             variant="primary"
             onClick={handlePlaceOrder}
             isLoading={isPlacing}
-            loadingText="Placing order..."
+            loadingText={t("placingOrder")}
             className="w-full font-bold py-4 rounded-xl shadow-lg"
           >
-            Place Order
+            {t("placeOrder")}
           </LoadingButton>
         </Card>
       </div>

@@ -2,12 +2,14 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import LoadingButton from "./LoadingButton";
 import { useAuth } from "../context/authContext";
+import { useLanguage } from "../context/LanguageContext";
 import { useToast } from "../context/ToastContext";
 import { questionService } from "../services/accountService";
 
 export default function ProductQA({ productId }) {
   const { user } = useAuth();
   const { notify } = useToast();
+  const { t } = useLanguage();
   const [questions, setQuestions] = useState([]);
   const [text, setText] = useState("");
   const [isSending, setIsSending] = useState(false);
@@ -27,7 +29,7 @@ export default function ProductQA({ productId }) {
 
   const submit = async (e) => {
     e.preventDefault();
-    if (text.trim().length < 5) return notify("Please write a longer question.", "error");
+    if (text.trim().length < 5) return notify(t("questionTooShort"), "error");
     setIsSending(true);
     try {
       await questionService.ask({
@@ -36,7 +38,7 @@ export default function ProductQA({ productId }) {
         question: text,
       });
       setText("");
-      notify("Question sent. We’ll answer it soon.");
+      notify(t("questionSent"));
       await load();
     } catch (err) {
       notify(err.message, "error");
@@ -53,33 +55,34 @@ export default function ProductQA({ productId }) {
             value={text}
             onChange={(e) => setText(e.target.value)}
             maxLength={500}
-            placeholder="Ask a question about this product..."
+            placeholder={t("askQuestionPlaceholder")}
             className="flex-1 border border-gray-300 rounded-full px-5 py-2.5 text-sm outline-0 focus:border-blue-400"
           />
           <LoadingButton
             type="submit"
             isLoading={isSending}
-            loadingText="Sending..."
+            loadingText={t("sending")}
             className="bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm px-6 py-2.5 rounded-full cursor-pointer"
           >
-            Ask
+            {t("ask")}
           </LoadingButton>
         </form>
       ) : (
         <p className="text-sm text-gray-500">
+          {t("loginToAskPrefix")}{" "}
           <Link
             to="/login"
             state={{ from: { pathname: `/product/${productId}` } }}
             className="text-blue-600 hover:underline"
           >
-            Log in
+            {t("loginToAskLink")}
           </Link>{" "}
-          to ask a question.
+          {t("loginToAskSuffix")}
         </p>
       )}
 
       {questions.length === 0 ? (
-        <p className="text-sm text-gray-500">No questions yet. Be the first to ask!</p>
+        <p className="text-sm text-gray-500">{t("noQuestionsYet")}</p>
       ) : (
         <ul className="space-y-5">
           {questions.map((q) => (
@@ -90,7 +93,7 @@ export default function ProductQA({ productId }) {
               {q.answer ? (
                 <p className="text-gray-500 mt-1 pl-4 border-l-2 border-orange-300">{q.answer}</p>
               ) : (
-                <p className="text-gray-400 mt-1 pl-4 text-xs">Waiting for an answer</p>
+                <p className="text-gray-400 mt-1 pl-4 text-xs">{t("waitingForAnswer")}</p>
               )}
             </li>
           ))}

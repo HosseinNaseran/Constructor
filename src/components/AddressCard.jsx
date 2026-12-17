@@ -1,4 +1,5 @@
 import { FiHome, FiBriefcase } from "react-icons/fi";
+import { useLanguage } from "../context/LanguageContext";
 
 export default function AddressCard({
   address,
@@ -6,6 +7,7 @@ export default function AddressCard({
   onRemove,
   onSetDefault,
 }) {
+  const { t } = useLanguage();
   const Icon = address.type === "home" ? FiHome : FiBriefcase;
 
   return (
@@ -30,7 +32,7 @@ export default function AddressCard({
             className="bg-green-100 text-green-700 text-[11px] 
             font-bold px-3 py-1 rounded-full tracking-wide"
           >
-            DEFAULT
+            {t("defaultBadge")}
           </span>
         )}
       </div>
@@ -54,7 +56,7 @@ export default function AddressCard({
           className="text-sm font-medium text-blue-600 
             hover:text-purple-800 transition-colors cursor-pointer"
         >
-          Edit
+          {t("editAction")}
         </button>
 
         <button
@@ -62,7 +64,7 @@ export default function AddressCard({
           className="text-sm font-medium text-gray-500 
             hover:text-red-500 transition-colors cursor-pointer"
         >
-          Remove
+          {t("remove")}
         </button>
 
         {!address.isDefault && (
@@ -70,9 +72,9 @@ export default function AddressCard({
             onClick={() => onSetDefault(address.id)}
             className="text-sm font-medium text-gray-500 
               hover:text-blue-600 transition-colors cursor-pointer 
-              ml-auto"
+              ms-auto"
           >
-            Set as default
+            {t("setAsDefault")}
           </button>
         )}
       </div>

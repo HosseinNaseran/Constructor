@@ -3,16 +3,33 @@ import Input from "../Input";
 import LoadingButton from "../LoadingButton";
 import PasswordRules from "../PasswordRules";
 import { useAuth } from "../../context/authContext";
+import { useLanguage } from "../../context/LanguageContext";
 import { isStrongPassword } from "../../utils/password";
 
 const FIELDS = [
-  { id: "current", label: "Current Password *", placeholder: "Enter current password", autoComplete: "current-password" },
-  { id: "next", label: "New Password *", placeholder: "Enter new password", autoComplete: "new-password" },
-  { id: "confirm", label: "Confirm Password *", placeholder: "Confirm new password", autoComplete: "new-password" },
+  {
+    id: "current",
+    labelKey: "currentPasswordLabel",
+    placeholderKey: "currentPasswordPlaceholder",
+    autoComplete: "current-password",
+  },
+  {
+    id: "next",
+    labelKey: "newPasswordLabel",
+    placeholderKey: "newPasswordPlaceholder",
+    autoComplete: "new-password",
+  },
+  {
+    id: "confirm",
+    labelKey: "confirmPasswordLabel",
+    placeholderKey: "confirmPasswordPlaceholder",
+    autoComplete: "new-password",
+  },
 ];
 
 export default function ChangePassword({ onClose }) {
   const { user, changePassword } = useAuth();
+  const { t } = useLanguage();
   const [form, setForm] = useState({ current: "", next: "", confirm: "" });
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState("");
@@ -41,14 +58,16 @@ export default function ChangePassword({ onClose }) {
   return (
     <form onSubmit={handleSubmit}>
       <p className="text-sm text-gray-500 text-center mb-6 leading-6">
-        Your password must be 8 to 32 characters and include uppercase, lowercase, numbers, and symbols.
+        {t("passwordRulesHint")}
       </p>
 
-      {FIELDS.map(({ id, ...rest }) => (
+      {FIELDS.map(({ id, labelKey, placeholderKey, ...rest }) => (
         <div key={id}>
           <Input
             id={id}
             type="password"
+            label={t(labelKey)}
+            placeholder={t(placeholderKey)}
             value={form[id]}
             onChange={(e) => setForm((f) => ({ ...f, [id]: e.target.value }))}
             disabled={isLoading}
@@ -60,20 +79,20 @@ export default function ChangePassword({ onClose }) {
       ))}
 
       {form.confirm && form.next !== form.confirm && (
-        <p className="text-xs text-red-500 mb-4">Passwords do not match.</p>
+        <p className="text-xs text-red-500 mb-4">{t("passwordMismatchError")}</p>
       )}
       {error && <p className="text-xs text-red-500 mb-4">{error}</p>}
-      {success && <p className="text-xs text-green-600 mb-4">Password changed successfully.</p>}
+      {success && <p className="text-xs text-green-600 mb-4">{t("passwordChangedSuccess")}</p>}
 
       <LoadingButton
         type="submit"
         variant="primary"
         isLoading={isLoading}
-        loadingText="Changing..."
+        loadingText={t("changingPassword")}
         disabled={!canSubmit || success}
         className="w-full py-3 rounded-xl font-semibold transition-colors"
       >
-        Change Password
+        {t("changePassword")}
       </LoadingButton>
     </form>
   );
