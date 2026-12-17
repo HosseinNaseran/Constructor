@@ -75,3 +75,10 @@ html, body {
 .lang-animate {
   animation: langFadeIn 0.35s ease-out;
 }
+
+/* visible keyboard focus for links and buttons (inputs keep their own focus styles) */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+}

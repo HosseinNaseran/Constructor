@@ -24,6 +24,7 @@ const translations = {
     menuTitle: "منو",
     collapse: "بستن بخش",
     expand: "باز کردن بخش",
+    skipToContent: "رفتن به محتوای اصلی",
 
     // دسته‌بندی‌ها
     catSmartphones: "گوشی هوشمند",
@@ -354,6 +355,7 @@ const translations = {
     menuTitle: "Menu",
     collapse: "Collapse section",
     expand: "Expand section",
+    skipToContent: "Skip to main content",
 
     // Categories
     catSmartphones: "Smartphones",
