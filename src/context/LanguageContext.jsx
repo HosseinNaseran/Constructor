@@ -7,6 +7,7 @@ const translations = {
     // عمومی و نوبار
     sale: "حراج",
     newArrivals: "تازه‌ها",
+    brands: "برندها",
     promoHotDealsDesc: "بیشترین تخفیف‌ها روی کالای دیجیتال",
     promoNewArrivalsDesc: "جدیدترین گجت‌ها را ببینید",
     customerService: "پشتیبانی",
@@ -22,28 +23,12 @@ const translations = {
     browseProducts: "مشاهده محصولات",
     startShopping: "شروع خرید",
     cancel: "انصراف",
+    close: "بستن",
     save: "ذخیره",
     menuTitle: "منو",
     collapse: "بستن بخش",
     expand: "باز کردن بخش",
-
-    // فوتر
-    footerDelivery: "ارسال کالا",
-    footerReturns: "تعویض و بازگشت کالا",
-    footerWarranty: "خدمات گارانتی",
-    footerPayment: "روش‌های پرداخت",
-    footerHowToOrder: "نحوه ثبت سفارش",
-    footerOrderStatus: "وضعیت سفارش",
-    footerFaq: "پایگاه دانش",
-
-    // فوتر
-    footerDelivery: "ارسال کالا",
-    footerReturns: "تعویض و بازگشت کالا",
-    footerWarranty: "خدمات گارانتی",
-    footerPayment: "روش‌های پرداخت",
-    footerHowToOrder: "نحوه ثبت سفارش",
-    footerOrderStatus: "وضعیت سفارش",
-    footerFaq: "پایگاه دانش",
+    skipToContent: "رفتن به محتوای اصلی",
 
     // فوتر
     footerDelivery: "ارسال کالا",
@@ -186,11 +171,17 @@ const translations = {
     alreadyHaveAccount: "قبلاً ثبت‌نام کرده‌اید؟",
     setNewPassword: "تنظیم رمز عبور جدید",
     setNewPasswordTitle: "تنظیم رمز عبور جدید",
+    currentPasswordLabel: "رمز عبور فعلی",
+    currentPasswordPlaceholder: "رمز عبور فعلی خود را وارد کنید",
     newPassword: "رمز عبور جدید",
     newPasswordLabel: "رمز عبور جدید",
+    newPasswordPlaceholder: "رمز عبور جدید را وارد کنید",
     confirmPassword: "تکرار رمز عبور",
     confirmPasswordLabel: "تکرار رمز عبور",
+    confirmPasswordPlaceholder: "رمز عبور جدید را تکرار کنید",
     updatePassword: "به‌روزرسانی رمز عبور",
+    passwordChangedSuccess: "رمز عبور با موفقیت تغییر کرد.",
+    changingPassword: "در حال تغییر رمز عبور...",
     passwordMin8Error: "رمز عبور باید حداقل ۸ کاراکتر باشد.",
     passwordMismatchError: "رمزهای عبور یکسان نیستند.",
     passwordUpdatedNotify: "رمز عبور به‌روزرسانی شد.",
@@ -462,14 +453,24 @@ const translations = {
     infoPrivacyDataHeading: "اطلاعات شما",
     infoPrivacyDataBody:
       "اطلاعاتی که وارد می‌کنید (پروفایل، آدرس‌ها، سفارش‌ها) فقط برای اداره حساب کاربری و انجام سفارش‌های شما نگهداری می‌شود. این متن را با سیاست حریم خصوصی نهایی خود جایگزین کنید.",
+    brandApple: "اپل",
+    brandSamsung: "سامسونگ",
+    brandAsus: "ایسوس",
+    brandLenovo: "لنوو",
+    brandDell: "دل",
   },
 
   en: {
     dir: "ltr",
-
+    brandApple: "Apple",
+    brandSamsung: "Samsung",
+    brandAsus: "Asus",
+    brandLenovo: "Lenovo",
+    brandDell: "Dell",
     // General & Navbar
     sale: "Sale",
     newArrivals: "New Arrivals",
+    brands: "Brands",
     promoHotDealsDesc: "Biggest discounts on electronics",
     promoNewArrivalsDesc: "Check out the latest gadgets",
     customerService: "Customer Service",
@@ -485,28 +486,12 @@ const translations = {
     browseProducts: "Browse products",
     startShopping: "Start shopping",
     cancel: "Cancel",
+    close: "Close",
     save: "Save",
     menuTitle: "Menu",
     collapse: "Collapse section",
     expand: "Expand section",
-
-    // Footer
-    footerDelivery: "Delivery",
-    footerReturns: "Exchange and return of goods",
-    footerWarranty: "Warranty service",
-    footerPayment: "Ways of payment",
-    footerHowToOrder: "How to place an order",
-    footerOrderStatus: "Order status",
-    footerFaq: "Knowledge base",
-
-    // Footer
-    footerDelivery: "Delivery",
-    footerReturns: "Exchange and return of goods",
-    footerWarranty: "Warranty service",
-    footerPayment: "Ways of payment",
-    footerHowToOrder: "How to place an order",
-    footerOrderStatus: "Order status",
-    footerFaq: "Knowledge base",
+    skipToContent: "Skip to main content",
 
     // Footer
     footerDelivery: "Delivery",
@@ -648,11 +633,17 @@ const translations = {
     alreadyHaveAccount: "Already have an account?",
     setNewPassword: "Set a new password",
     setNewPasswordTitle: "Set a new password",
+    currentPasswordLabel: "Current password",
+    currentPasswordPlaceholder: "Enter your current password",
     newPassword: "New password",
     newPasswordLabel: "New password",
+    newPasswordPlaceholder: "Enter a new password",
     confirmPassword: "Confirm password",
     confirmPasswordLabel: "Confirm password",
+    confirmPasswordPlaceholder: "Confirm your new password",
     updatePassword: "Update password",
+    passwordChangedSuccess: "Password changed successfully.",
+    changingPassword: "Changing password...",
     passwordMin8Error: "Password must be at least 8 characters.",
     passwordMismatchError: "Passwords do not match.",
     passwordUpdatedNotify: "Password updated.",
@@ -951,7 +942,8 @@ export function LanguageProvider({ children }) {
     setLang((prev) => (prev === "en" ? "fa" : "en"));
   };
 
-  const t = (key) => translations[lang]?.[key] || translations.en[key] || key;
+  const t = (key, fallback) =>
+    translations[lang]?.[key] ?? translations.en[key] ?? fallback ?? key;
 
   const getCategoryLabel = (category = "") => {
     const key = CATEGORY_KEY_MAP[category];

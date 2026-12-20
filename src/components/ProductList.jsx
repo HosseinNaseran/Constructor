@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   getNewProducts,
   getProductsByCategory,
@@ -14,7 +14,8 @@ import EmptyState from "./EmptyState";
 import ErrorState from "./ErrorState";
 
 const PAGE_SIZE = 12;
-const GRID = "grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5 w-full";
+const GRID =
+  "grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5 w-full items-stretch";
 
 const SORTS = {
   default: { labelKey: "sortFeatured", fn: null },
@@ -25,7 +26,7 @@ const SORTS = {
 };
 
 const selectClass =
-  "border border-border-main bg-card text-text-main rounded-full px-4 py-2 text-sm outline-0 cursor-pointer";
+  "bg-card/85 backdrop-blur-md rounded-full px-4 py-2 text-sm text-text-main outline-0 cursor-pointer border border-border-main/70 hover:border-brand/60 transition-colors";
 
 const loadProducts = ({ mode, query, category }) => {
   if (mode === "sale") return getSaleProducts();
@@ -37,8 +38,9 @@ const loadProducts = ({ mode, query, category }) => {
 function PageButton({ children, ...props }) {
   return (
     <button
+      type="button"
       {...props}
-      className="px-4 py-2 rounded-full border border-border-main text-text-main disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed"
+      className="liquid-glass px-4 py-2 rounded-full text-text-main border border-border-main/60 hover:bg-subtle/80 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed transition-colors"
     >
       {children}
     </button>
@@ -60,6 +62,12 @@ export default function ProductList({
   const [brand, setBrand] = useState("");
   const [page, setPage] = useState(1);
 
+  useEffect(() => {
+    setPage(1);
+    setBrand("");
+    setSort("default");
+  }, [items, mode, query, category]);
+
   const { data: fetched, isLoading, error, reload } = useAsync(
     () => (items ? Promise.resolve([]) : loadProducts({ mode, query, category })),
     [items, mode, query, category]
@@ -79,7 +87,8 @@ export default function ProductList({
   }, [products, brand, sort]);
 
   const totalPages = Math.max(1, Math.ceil(visible.length / PAGE_SIZE));
-  const pageItems = visible.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
+  const safePage = Math.min(page, totalPages);
+  const pageItems = visible.slice((safePage - 1) * PAGE_SIZE, safePage * PAGE_SIZE);
 
   const changeFilter = (setter) => (e) => {
     setter(e.target.value);
@@ -150,13 +159,16 @@ export default function ProductList({
 
       {totalPages > 1 && (
         <div className="flex justify-center items-center gap-4 mt-10 text-sm">
-          <PageButton disabled={page === 1} onClick={() => goToPage(page - 1)}>
+          <PageButton disabled={safePage === 1} onClick={() => goToPage(safePage - 1)}>
             {t("previous")}
           </PageButton>
           <span className="text-text-muted">
-            {fmt(page)} / {fmt(totalPages)}
+            {fmt(safePage)} / {fmt(totalPages)}
           </span>
-          <PageButton disabled={page === totalPages} onClick={() => goToPage(page + 1)}>
+          <PageButton
+            disabled={safePage === totalPages}
+            onClick={() => goToPage(safePage + 1)}
+          >
             {t("next")}
           </PageButton>
         </div>

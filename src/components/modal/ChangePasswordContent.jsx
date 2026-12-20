@@ -56,8 +56,8 @@ export default function ChangePassword({ onClose }) {
   };
 
   return (
-    <form onSubmit={handleSubmit}>
-      <p className="text-sm text-gray-500 text-center mb-6 leading-6">
+    <form onSubmit={handleSubmit} className="text-text-main">
+      <p className="text-sm text-text-muted text-center mb-6 leading-6">
         {t("passwordRulesHint")}
       </p>
 
@@ -79,10 +79,20 @@ export default function ChangePassword({ onClose }) {
       ))}
 
       {form.confirm && form.next !== form.confirm && (
-        <p className="text-xs text-red-500 mb-4">{t("passwordMismatchError")}</p>
+        <p className="text-xs text-red-500 dark:text-red-400 mb-4">
+          {t("passwordMismatchError")}
+        </p>
       )}
-      {error && <p className="text-xs text-red-500 mb-4">{error}</p>}
-      {success && <p className="text-xs text-green-600 mb-4">{t("passwordChangedSuccess")}</p>}
+      {error && (
+        <p className="text-xs text-red-500 dark:text-red-400 mb-4">
+          {t(error, error)}
+        </p>
+      )}
+      {success && (
+        <p className="text-xs text-green-600 dark:text-green-400 mb-4">
+          {t("passwordChangedSuccess")}
+        </p>
+      )}
 
       <LoadingButton
         type="submit"

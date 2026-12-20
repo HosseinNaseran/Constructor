@@ -12,7 +12,13 @@ import { techCategories } from "../constants";
 import { ThemeToggle } from "./ThemeToggle";
 import { LanguageToggle } from "./LanguageToggle";
 
-const SELLERS = ["Apple", "Samsung", "Asus", "Lenovo", "Dell"];
+const SELLERS = [
+  { id: "apple", key: "brandApple", label: "Apple" },
+  { id: "samsung", key: "brandSamsung", label: "Samsung" },
+  { id: "asus", key: "brandAsus", label: "Asus" },
+  { id: "lenovo", key: "brandLenovo", label: "Lenovo" },
+  { id: "dell", key: "brandDell", label: "Dell" },
+];
 
 function DropdownMenu({ label, children }) {
   return (
@@ -26,7 +32,7 @@ function DropdownMenu({ label, children }) {
           group-hover:visible group-hover:opacity-100 group-hover:translate-y-0
           group-focus-within:visible group-focus-within:opacity-100 group-focus-within:translate-y-0"
       >
-        <ul className="bg-card shadow-lg p-2 rounded min-w-[150px] border border-border-main">
+        <ul className="liquid-glass shadow-lg p-2 rounded-2xl min-w-[170px] border border-border-main/60">
           {children}
         </ul>
       </div>
@@ -34,14 +40,14 @@ function DropdownMenu({ label, children }) {
   );
 }
 
-function HamburgerButton({ isOpen, onClick }) {
+function HamburgerButton({ isOpen, onClick, ariaLabel }) {
   return (
     <button
       type="button"
       onClick={onClick}
-      aria-label="Toggle Menu"
+      aria-label={ariaLabel}
       aria-expanded={isOpen}
-      className="w-8 h-8 sm:w-9 sm:h-9 shrink-0 flex items-center justify-center cursor-pointer rounded-lg hover:bg-subtle text-text-main transition-colors"
+      className="w-8 h-8 sm:w-9 sm:h-9 shrink-0 flex items-center justify-center cursor-pointer rounded-lg hover:bg-subtle/80 text-text-main transition-colors"
     >
       <svg
         width="22"
@@ -118,7 +124,7 @@ function HamburgerButton({ isOpen, onClick }) {
 export default function Navbar({ onToggle, isOpen: externalOpen }) {
   const { cartCount } = useCart();
   const { user } = useAuth();
-  const { t } = useLanguage();
+  const { t, getCategoryLabel } = useLanguage();
   const [searchTerm, setSearchTerm] = useState("");
   const [showSearch, setShowSearch] = useState(false);
   const [internalOpen, setInternalOpen] = useState(false);
@@ -143,23 +149,41 @@ export default function Navbar({ onToggle, isOpen: externalOpen }) {
   };
 
   return (
-    <nav className="fixed top-0 inset-x-0 z-[60] h-20 bg-card border-b border-border-main px-2.5 sm:px-4 md:px-8 xl:px-14 flex items-center justify-between gap-1.5 sm:gap-4 text-text-muted font-medium whitespace-nowrap">
+    <nav className="fixed top-0 inset-x-0 z-[60] h-20 border-b border-border-main/60 px-2.5 sm:px-4 md:px-8 xl:px-14 flex items-center justify-between gap-1.5 sm:gap-4 text-text-muted font-medium whitespace-nowrap">
+      {/* لایه پس‌زمینه شیشه‌ای جدا تا منوهای کشویی و سرچ موبایل بریده نشوند */}
+      <div
+        aria-hidden="true"
+        className="liquid-glass absolute inset-0 -z-10 rounded-none border-0 pointer-events-none"
+      />
+
       <div className="flex items-center gap-1.5 sm:gap-4 shrink-0 min-w-0">
-        <HamburgerButton isOpen={isMenuOpen} onClick={handleMenuToggle} />
+        <HamburgerButton
+          isOpen={isMenuOpen}
+          onClick={handleMenuToggle}
+          ariaLabel={t("menuTitle", "Toggle Menu")}
+        />
         <div className="shrink-0">
           <Brand />
         </div>
       </div>
 
       <ul className="hidden lg:flex items-center gap-6 xl:gap-12">
-        <DropdownMenu label="Categories">
+        <DropdownMenu label={t("category", "Categories")}>
           {techCategories.slice(0, 4).map((cat) => (
-            <NavItem key={cat.id} label={cat.label} path={cat.path} />
+            <NavItem
+              key={cat.id}
+              label={getCategoryLabel(cat.id) || cat.label}
+              path={cat.path}
+            />
           ))}
         </DropdownMenu>
-        <DropdownMenu label="Brands">
+        <DropdownMenu label={t("brands", "Brands")}>
           {SELLERS.map((s) => (
-            <NavItem key={s} label={s} path={`/search/${s}`} />
+            <NavItem
+              key={s.id}
+              label={t(s.key, s.label)}
+              path={`/search/${encodeURIComponent(s.label)}`}
+            />
           ))}
         </DropdownMenu>
         <li>
@@ -191,7 +215,7 @@ export default function Navbar({ onToggle, isOpen: externalOpen }) {
       <div className="flex items-center gap-1.5 sm:gap-3.5 md:gap-6 shrink-0">
         <form
           onSubmit={handleSearch}
-          className="hidden xl:flex items-center gap-2 px-4 py-1.5 rounded-full focus-within:border-text-muted transition-colors"
+          className="hidden xl:flex items-center gap-2 px-4 py-1.5 rounded-full bg-subtle/60 border border-border-main/60 focus-within:border-text-muted transition-colors"
         >
           <RxMagnifyingGlass className="text-text-muted text-xl" />
           <input
@@ -206,8 +230,8 @@ export default function Navbar({ onToggle, isOpen: externalOpen }) {
         <button
           type="button"
           onClick={() => setShowSearch((s) => !s)}
-          aria-label="Search"
-          className="xl:hidden p-1 sm:p-1.5 rounded-lg hover:bg-subtle transition-colors shrink-0"
+          aria-label={t("searchPlaceholder", "Search")}
+          className="xl:hidden p-1 sm:p-1.5 rounded-lg hover:bg-subtle/80 transition-colors shrink-0 cursor-pointer"
         >
           <RxMagnifyingGlass className="text-lg sm:text-2xl text-text-muted" />
         </button>
@@ -243,7 +267,7 @@ export default function Navbar({ onToggle, isOpen: externalOpen }) {
       {showSearch && (
         <form
           onSubmit={handleSearch}
-          className="xl:hidden absolute top-full inset-x-0 bg-card border-b border-border-main px-4 py-3 flex items-center gap-3 shadow-md"
+          className="xl:hidden liquid-glass absolute top-full inset-x-0 rounded-none border-x-0 border-t-0 border-b border-border-main/60 px-4 py-3 flex items-center gap-3 shadow-md"
         >
           <RxMagnifyingGlass className="text-text-muted text-xl shrink-0" />
           <input

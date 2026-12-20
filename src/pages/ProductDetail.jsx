@@ -30,7 +30,7 @@ export default function ProductDetail() {
   const navigate = useNavigate();
   const { user } = useAuth();
   const { notify } = useToast();
-  const { t } = useLanguage();
+  const { t, getCategoryLabel } = useLanguage();
   const { addToCart } = useCart();
   const { toggleWishlist, isInWishlist } = useWishlist();
   const { items: compareItems, isInCompare, toggleCompare } = useCompare();
@@ -132,7 +132,7 @@ export default function ProductDetail() {
             to={`/catalog/${product.category}`}
             className="hover:text-text-main"
           >
-            {product.category.replace(/-/g, " ")}
+            {getCategoryLabel(product.category)}
           </Link>
           <span className="rtl:rotate-180">›</span>
           <span className="text-brand font-medium line-clamp-1">
@@ -213,21 +213,23 @@ export default function ProductDetail() {
               aria-label={t("toggleWishlist")}
               className={`w-full sm:w-14 h-12 sm:h-14 flex items-center justify-center rounded-xl transition-colors cursor-pointer ${
                 isInWishlist(product.id)
-                  ? "bg-red-50 dark:bg-red-950/40 text-red-500"
-                  : "bg-card text-brand border border-border-main hover:bg-subtle"
+                  ? "bg-red-50 dark:bg-red-950/40 text-red-500 border border-red-200 dark:border-red-900/50"
+                  : "liquid-glass text-brand hover:bg-subtle/80"
               }`}
             >
-              {isInWishlist(product.id) ? (
-                <FaHeart size={22} />
-              ) : (
-                <FiHeart size={24} />
-              )}
+              <span className="relative z-10 flex items-center justify-center">
+                {isInWishlist(product.id) ? (
+                  <FaHeart size={22} />
+                ) : (
+                  <FiHeart size={24} />
+                )}
+              </span>
             </button>
           </div>
 
-          <div className="border border-border-main bg-card rounded-2xl p-4 md:p-6 flex flex-col sm:flex-row mb-6">
-            <div className="flex-1 border-b sm:border-b-0 sm:border-e border-border-main pb-4 sm:pb-0 sm:pe-6 mb-4 sm:mb-0">
-              <div className="w-10 h-10 bg-subtle rounded-lg flex items-center justify-center text-text-muted mb-3">
+          <div className="liquid-glass rounded-2xl p-4 md:p-6 flex flex-col sm:flex-row mb-6">
+            <div className="relative z-10 flex-1 border-b sm:border-b-0 sm:border-e border-border-main/60 pb-4 sm:pb-0 sm:pe-6 mb-4 sm:mb-0">
+              <div className="w-10 h-10 bg-subtle/80 rounded-lg flex items-center justify-center text-text-muted mb-3">
                 <FiTruck size={20} />
               </div>
               <p className="text-xs text-text-muted mb-1">{t("shippingLabel")}</p>
@@ -245,8 +247,8 @@ export default function ProductDetail() {
                   (inStock ? t("inStock") : t("outOfStock"))}
               </p>
             </div>
-            <div className="flex-1 sm:ps-6">
-              <div className="w-10 h-10 bg-subtle rounded-lg flex items-center justify-center text-text-muted mb-3">
+            <div className="relative z-10 flex-1 sm:ps-6">
+              <div className="w-10 h-10 bg-subtle/80 rounded-lg flex items-center justify-center text-text-muted mb-3">
                 <FiRotateCcw size={20} />
               </div>
               <p className="text-xs text-text-muted mb-1">{t("returnsLabel")}</p>
@@ -259,9 +261,9 @@ export default function ProductDetail() {
             </div>
           </div>
 
-          <div className="border border-border-main rounded-2xl p-4 md:p-5 flex items-center gap-3 bg-card">
-            <FiMessageSquare size={20} className="text-text-muted shrink-0" />
-            <p className="text-xs md:text-sm text-text-muted">
+          <div className="liquid-glass rounded-2xl p-4 md:p-5 flex items-center gap-3">
+            <FiMessageSquare size={20} className="relative z-10 text-text-muted shrink-0" />
+            <p className="relative z-10 text-xs md:text-sm text-text-muted">
               {t("needHelp")}{" "}
               <button
                 onClick={() => navigate("/support")}
@@ -296,7 +298,7 @@ export default function ProductDetail() {
                 </li>
                 <li>
                   <span className="text-text-main">{t("category")}:</span>{" "}
-                  {product.category}
+                  {getCategoryLabel(product.category)}
                 </li>
                 <li>
                   <span className="text-text-main">{t("stock")}:</span>{" "}
@@ -391,14 +393,14 @@ export default function ProductDetail() {
             step="0.01"
             value={targetPrice}
             onChange={(e) => setTargetPrice(e.target.value)}
-            className="border border-border-main bg-card text-text-main rounded-2xl px-4 py-2 outline-0 focus:border-blue-400"
+            className="border border-border-main/70 bg-white/60 dark:bg-white/10 text-text-main rounded-2xl px-4 py-2.5 outline-0 focus:border-brand transition-colors"
             placeholder={t("targetPricePlaceholder")}
           />
           <LoadingButton
             type="submit"
             isLoading={isSavingAlert}
             loadingText={t("saving")}
-            className="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 rounded-xl cursor-pointer"
+            className="bg-brand hover:bg-brand-dark text-white font-semibold py-3 rounded-xl cursor-pointer transition-colors"
           >
             {t("saveAlert")}
           </LoadingButton>

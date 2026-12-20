@@ -36,14 +36,14 @@ export default function ResetPassword() {
       notify(t("passwordUpdatedNotify"));
       navigate("/account", { replace: true });
     } catch (err) {
-      notify(err.message, "error");
+      notify(t(err.message, err.message), "error");
     } finally {
       setIsLoading(false);
     }
   };
 
-  if (!user && !waited) return <PageLoader className="py-32" />;
-  if (!user)
+  if (!user && !waited) return <PageLoader className="py-32 bg-surface" />;
+  if (!user) {
     return (
       <EmptyState
         className="py-32 mt-20"
@@ -52,13 +52,14 @@ export default function ResetPassword() {
         actionLabel={t("backToLogin")}
       />
     );
+  }
 
   return (
     <form
       onSubmit={handleSubmit}
-      className="w-full max-w-md mx-auto mt-32 p-8 bg-white rounded-2xl shadow-lg"
+      className="w-full max-w-md mx-auto mt-32 p-8 bg-card text-text-main border border-border-main rounded-2xl shadow-lg"
     >
-      <h1 className="text-2xl font-bold text-gray-700 mb-5">{t("setNewPasswordTitle")}</h1>
+      <h1 className="text-2xl font-bold text-text-main mb-5">{t("setNewPasswordTitle")}</h1>
       <Input
         id="new_password"
         type="password"

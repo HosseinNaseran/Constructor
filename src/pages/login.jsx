@@ -18,20 +18,19 @@ const AUTH_ERRORS = {
 };
 
 const surface = "bg-surface text-text-main";
-const cardSurface = "bg-card text-text-main";
+const cardSurface = "bg-card dark:bg-white/[0.04] text-text-main";
 const raised =
   "sm:shadow-[9px_9px_16px_#cbced1,-9px_-9px_16px_#ffffff] " +
-  "dark:sm:shadow-[9px_9px_18px_rgba(0,0,0,0.65),-9px_-9px_18px_rgba(255,255,255,0.04)]";
+  "dark:sm:shadow-[9px_9px_18px_rgba(0,0,0,0.62),-9px_-9px_18px_rgba(255,255,255,0.06)]";
 const pressed =
   "sm:shadow-[inset_5px_5px_10px_#cbced1,inset_-5px_-5px_10px_#ffffff] " +
-  "dark:sm:shadow-[inset_5px_5px_10px_rgba(0,0,0,0.65),inset_-5px_-5px_10px_rgba(255,255,255,0.04)]";
+  "dark:sm:shadow-[inset_5px_5px_10px_rgba(0,0,0,0.62),inset_-5px_-5px_10px_rgba(255,255,255,0.06)]";
 const neuButton =
-  "bg-red-500 text-white hover:bg-red-600 sm:bg-card sm:text-red-500 sm:hover:bg-card sm:hover:text-red-400 " +
+  "bg-red-500 text-white hover:bg-red-600 sm:bg-card dark:sm:bg-white/[0.05] sm:text-red-500 sm:hover:bg-card dark:sm:hover:bg-white/[0.07] sm:hover:text-red-400 " +
   "sm:shadow-[9px_9px_16px_#cbced1,-9px_-9px_16px_#ffffff] " +
-  "dark:sm:shadow-[9px_9px_18px_rgba(0,0,0,0.65),-9px_-9px_18px_rgba(255,255,255,0.04)] " +
+  "dark:sm:shadow-[9px_9px_18px_rgba(0,0,0,0.62),-9px_-9px_18px_rgba(255,255,255,0.06)] " +
   "sm:active:shadow-[inset_5px_5px_10px_#cbced1,inset_-5px_-5px_10px_#ffffff] " +
-  "dark:sm:active:shadow-[inset_5px_5px_10px_rgba(0,0,0,0.65),inset_-5px_-5px_10px_rgba(255,255,255,0.04)]";
-
+  "dark:sm:active:shadow-[inset_5px_5px_10px_rgba(0,0,0,0.62),inset_-5px_-5px_10px_rgba(255,255,255,0.06)]";
 
 const field = (state, setState, key, transform = (v) => v) => ({
   value: state[key],
@@ -131,7 +130,6 @@ export default function NeumorphicAuthCard() {
     setIsFlipped(toSignup);
   };
 
-  
   const submit = (action) => async (e) => {
     e.preventDefault();
     setError("");
