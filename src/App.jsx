@@ -47,7 +47,7 @@ function App() {
           <WishlistProvider>
             <CompareProvider>
               <Navbar onToggle={toggleMenu} />
-              <div className="flex w-full">
+              <div className="flex w-full min-h-dvh">
                 <Sidebar isOpen={isOpen} onClose={closeMenu} />
                 <div className="flex-1 transition-all justify-center flex duration-300 overflow-hidden">
                   <ScrollToTop />
