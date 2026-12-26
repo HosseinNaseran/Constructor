@@ -34,7 +34,8 @@ const neuButton =
 
 const field = (state, setState, key, transform = (v) => v) => ({
   value: state[key],
-  onChange: (e) => setState((s) => ({ ...s, [key]: transform(e.target.value) })),
+  onChange: (e) =>
+    setState((s) => ({ ...s, [key]: transform(e.target.value) })),
 });
 
 function InputField({ icon: Icon, ...props }) {
@@ -76,9 +77,13 @@ function LinkButton({ className = "", ...props }) {
 function Messages({ error, info }) {
   return (
     <>
-      {error && <p className="text-red-500 text-xs mb-2 text-center">{error}</p>}
+      {error && (
+        <p className="text-red-500 text-xs mb-2 text-center">{error}</p>
+      )}
       {info && (
-        <p className="text-green-600 dark:text-green-400 text-xs mb-2 text-center">{info}</p>
+        <p className="text-green-600 dark:text-green-400 text-xs mb-2 text-center">
+          {info}
+        </p>
       )}
     </>
   );
@@ -92,11 +97,14 @@ function AuthFace({ title, subtitle, back = false, active, footer, children }) {
       }`}
       style={{
         backfaceVisibility: "hidden",
-        transform: back ? "rotateY(180deg)" : undefined,
+        WebkitBackfaceVisibility: "hidden",
+        transform: `rotateY(${back ? 180 : 0}deg) translateZ(1px)`,
         pointerEvents: active ? "auto" : "none",
       }}
     >
-      <h2 className="text-2xl sm:text-3xl font-extrabold text-text-main">{title}</h2>
+      <h2 className="text-2xl sm:text-3xl font-extrabold text-text-main">
+        {title}
+      </h2>
       <p className="text-xs text-text-muted mb-6">{subtitle}</p>
       {children}
       <p className="text-[12px] text-text-muted mt-2">{footer}</p>
@@ -119,9 +127,15 @@ export default function NeumorphicAuthCard() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [remember, setRemember] = useState(false);
   const [loginForm, setLoginForm] = useState({ email: "", password: "" });
-  const [signup, setSignup] = useState({ name: "", email: "", password: "", code: "" });
+  const [signup, setSignup] = useState({
+    name: "",
+    email: "",
+    password: "",
+    code: "",
+  });
 
-  const errorText = (err) => (AUTH_ERRORS[err.code] ? t(AUTH_ERRORS[err.code]) : err.message);
+  const errorText = (err) =>
+    AUTH_ERRORS[err.code] ? t(AUTH_ERRORS[err.code]) : err.message;
 
   const flip = (toSignup) => {
     setError("");
@@ -161,7 +175,8 @@ export default function NeumorphicAuthCard() {
   };
 
   const handleSendCode = submit(async () => {
-    if (!isStrongPassword(signup.password)) throw new Error(t("passwordTooWeak"));
+    if (!isStrongPassword(signup.password))
+      throw new Error(t("passwordTooWeak"));
     await sendCode();
     setSignup((s) => ({ ...s, code: "" }));
     setInfo(t("codeSentInfo"));
@@ -186,8 +201,13 @@ export default function NeumorphicAuthCard() {
   const isVerifyStep = step === "verify";
 
   return (
-    <div className={`min-h-dvh w-full flex items-center justify-center p-4 pt-24 ${surface}`}>
-      <div style={{ perspective: "1000px" }} className="w-full max-w-md flex justify-center">
+    <div
+      className={`min-h-dvh w-full flex items-center justify-center p-4 pt-24 ${surface}`}
+    >
+      <div
+        style={{ perspective: "1000px" }}
+        className="w-full max-w-md flex justify-center"
+      >
         <div
           className="relative w-90 sm:min-w-125 sm:w-105 md:w-120 min-h-125 sm:h-120 transition-transform duration-700 ease-in-out"
           style={{
@@ -203,11 +223,16 @@ export default function NeumorphicAuthCard() {
             footer={
               <>
                 {t("dontHaveAccount")}{" "}
-                <LinkButton onClick={() => flip(true)}>{t("signUp")}</LinkButton>
+                <LinkButton onClick={() => flip(true)}>
+                  {t("signUp")}
+                </LinkButton>
               </>
             }
           >
-            <form onSubmit={handleLogin} className="w-full flex flex-col items-center">
+            <form
+              onSubmit={handleLogin}
+              className="w-full flex flex-col items-center"
+            >
               <InputField
                 icon={FiMail}
                 type="email"
@@ -253,7 +278,10 @@ export default function NeumorphicAuthCard() {
                 </button>
               </div>
 
-              <SubmitButton isLoading={isSubmitting} loadingText={t("loggingIn")}>
+              <SubmitButton
+                isLoading={isSubmitting}
+                loadingText={t("loggingIn")}
+              >
                 {t("login")}
               </SubmitButton>
               <Messages error={error} info={info} />
@@ -263,18 +291,27 @@ export default function NeumorphicAuthCard() {
           {/* ---------- Back: Sign Up ---------- */}
           <AuthFace
             back
-            title={isVerifyStep ? t("verifyEmailTitle") : t("createAccountTitle")}
-            subtitle={isVerifyStep ? t("checkYourInbox") : t("createYourAccount")}
+            title={
+              isVerifyStep ? t("verifyEmailTitle") : t("createAccountTitle")
+            }
+            subtitle={
+              isVerifyStep ? t("checkYourInbox") : t("createYourAccount")
+            }
             active={isFlipped}
             footer={
               <>
                 {t("alreadyHaveAccount")}{" "}
-                <LinkButton onClick={() => flip(false)}>{t("login")}</LinkButton>
+                <LinkButton onClick={() => flip(false)}>
+                  {t("login")}
+                </LinkButton>
               </>
             }
           >
             {!isVerifyStep ? (
-              <form onSubmit={handleSendCode} className="w-full flex flex-col items-center">
+              <form
+                onSubmit={handleSendCode}
+                className="w-full flex flex-col items-center"
+              >
                 <InputField
                   icon={FiUser}
                   type="text"
@@ -303,15 +340,26 @@ export default function NeumorphicAuthCard() {
                   {t("passwordRulesHint")}
                 </p>
 
-                <SubmitButton isLoading={isSubmitting} loadingText={t("sendingCode")}>
+                <SubmitButton
+                  isLoading={isSubmitting}
+                  loadingText={t("sendingCode")}
+                >
                   {t("sendCodeBtn")}
                 </SubmitButton>
                 <Messages error={error} info={info} />
               </form>
             ) : (
-              <form onSubmit={handleVerify} className="w-full flex flex-col items-center">
-                <p className="text-xs text-text-muted text-center mb-1">{t("enterCodeSentTo")}</p>
-                <p dir="ltr" className="text-xs font-bold text-text-main text-center mb-4 break-all">
+              <form
+                onSubmit={handleVerify}
+                className="w-full flex flex-col items-center"
+              >
+                <p className="text-xs text-text-muted text-center mb-1">
+                  {t("enterCodeSentTo")}
+                </p>
+                <p
+                  dir="ltr"
+                  className="text-xs font-bold text-text-main text-center mb-4 break-all"
+                >
                   {signup.email.trim()}
                 </p>
                 <InputField
@@ -323,7 +371,9 @@ export default function NeumorphicAuthCard() {
                   maxLength={6}
                   placeholder="000000"
                   required
-                  {...field(signup, setSignup, "code", (v) => v.replace(/\D/g, ""))}
+                  {...field(signup, setSignup, "code", (v) =>
+                    v.replace(/\D/g, ""),
+                  )}
                 />
 
                 <SubmitButton
@@ -336,12 +386,18 @@ export default function NeumorphicAuthCard() {
                 <Messages error={error} info={info} />
 
                 <div className="flex gap-4 text-[12px] text-text-muted">
-                  <LinkButton onClick={handleResend} disabled={resend.seconds > 0 || isSubmitting}>
+                  <LinkButton
+                    onClick={handleResend}
+                    disabled={resend.seconds > 0 || isSubmitting}
+                  >
                     {resend.seconds > 0
                       ? `${t("resendIn")} ${resend.seconds} ${t("secondsShort")}`
                       : t("resendCode")}
                   </LinkButton>
-                  <LinkButton onClick={() => setStep("details")} disabled={isSubmitting}>
+                  <LinkButton
+                    onClick={() => setStep("details")}
+                    disabled={isSubmitting}
+                  >
                     {t("changeEmail")}
                   </LinkButton>
                 </div>
